@@ -1,0 +1,1883 @@
+{
+  "schemaVersion": "1.0",
+  "project": {
+    "id": "weekend-app-demo",
+    "name": "拾野 · 周末体验",
+    "version": "1.0"
+  },
+  "startPageId": "discover",
+  "pages": [
+    {
+      "id": "discover",
+      "title": "发现",
+      "module": "周末体验",
+      "path": "pages/discover.html",
+      "viewport": {
+        "kind": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "specPath": "intermediate/page-specs/discover.json",
+      "markers": [
+        {
+          "id": "discover-note-1",
+          "title": "品牌与问候",
+          "scope": "module",
+          "moduleId": "app-brand",
+          "content": "展示内容\n展示拾野品牌与周末短句，不请求实时定位或天气。",
+          "requirementRefs": [
+            "REQ-001",
+            "REQ-009"
+          ],
+          "covers": [
+            "section:app-brand"
+          ],
+          "requiredDimensions": [
+            "content"
+          ],
+          "ruleSources": [
+            {
+              "dimension": "content",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-001",
+                "REQ-009"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            }
+          ],
+          "anchor": {
+            "anchorId": "app-brand",
+            "offset": {
+              "x": 8,
+              "y": 8
+            },
+            "fallback": {
+              "x": 8,
+              "y": 10,
+              "coordinateSpace": "reference-viewport-percent"
+            },
+            "bindingStatus": "bound"
+          }
+        },
+        {
+          "id": "discover-note-2",
+          "title": "体验搜索",
+          "scope": "module",
+          "moduleId": "discover-search",
+          "content": "展示内容\n输入体验标题关键词，空值表示全部。\n\n交互逻辑\n输入后即时更新体验列表，保留当前分类；返回恢复条件与滚动。",
+          "requirementRefs": [
+            "REQ-001",
+            "REQ-006"
+          ],
+          "covers": [
+            "section:discover-search",
+            "field:discover-keyword",
+            "action:search-experience"
+          ],
+          "requiredDimensions": [
+            "content",
+            "interaction"
+          ],
+          "ruleSources": [
+            {
+              "dimension": "content",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-001",
+                "REQ-006"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            },
+            {
+              "dimension": "interaction",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-001",
+                "REQ-006"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            }
+          ],
+          "anchor": {
+            "anchorId": "discover-search",
+            "offset": {
+              "x": 8,
+              "y": 8
+            },
+            "fallback": {
+              "x": 8,
+              "y": 16,
+              "coordinateSpace": "reference-viewport-percent"
+            },
+            "bindingStatus": "bound"
+          }
+        },
+        {
+          "id": "discover-note-3",
+          "title": "周末推荐",
+          "scope": "module",
+          "moduleId": "featured-experience",
+          "content": "展示内容\n固定推荐溪谷徒步，展示大图、栏目标签、主题短句和入口。\n\n数据规则\n固定 1 项，无自动轮播。\n\n交互逻辑\n整张卡片进入溪谷徒步详情，图片与文字分层。",
+          "requirementRefs": [
+            "REQ-001",
+            "REQ-002"
+          ],
+          "covers": [
+            "section:featured-experience",
+            "action:open-featured"
+          ],
+          "requiredDimensions": [
+            "content",
+            "data",
+            "interaction"
+          ],
+          "ruleSources": [
+            {
+              "dimension": "content",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-001",
+                "REQ-002"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            },
+            {
+              "dimension": "data",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-001",
+                "REQ-002"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            },
+            {
+              "dimension": "interaction",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-001",
+                "REQ-002"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            }
+          ],
+          "anchor": {
+            "anchorId": "featured-experience",
+            "offset": {
+              "x": 8,
+              "y": 8
+            },
+            "fallback": {
+              "x": 8,
+              "y": 22,
+              "coordinateSpace": "reference-viewport-percent"
+            },
+            "bindingStatus": "bound"
+          }
+        },
+        {
+          "id": "discover-note-4",
+          "title": "活动分类",
+          "scope": "module",
+          "moduleId": "experience-categories",
+          "content": "展示内容\n分类为全部/徒步/露营/手作；默认全部，当前项高亮。\n\n交互逻辑\n点击后与关键词取交集，结果区更新；推荐位保持。",
+          "requirementRefs": [
+            "REQ-001"
+          ],
+          "covers": [
+            "section:experience-categories",
+            "field:category",
+            "action:switch-category"
+          ],
+          "requiredDimensions": [
+            "content",
+            "interaction"
+          ],
+          "ruleSources": [
+            {
+              "dimension": "content",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-001"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            },
+            {
+              "dimension": "interaction",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-001"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            }
+          ],
+          "anchor": {
+            "anchorId": "experience-categories",
+            "offset": {
+              "x": 8,
+              "y": 8
+            },
+            "fallback": {
+              "x": 8,
+              "y": 28,
+              "coordinateSpace": "reference-viewport-percent"
+            },
+            "bindingStatus": "bound"
+          }
+        },
+        {
+          "id": "discover-note-5",
+          "title": "体验列表",
+          "scope": "module",
+          "moduleId": "experience-list",
+          "content": "展示内容\n初始化 6 项体验，卡片含本地场景图、名称、时长、难度、单价和收藏。\n\n数据规则\n图像为 3 张原创场景照片的构图复用，不代表真实活动。\n\n交互逻辑\n卡片进入自己的活动详情，收藏独立操作且跨页同步；无结果可清除条件，保存失败保持原值。",
+          "requirementRefs": [
+            "REQ-001",
+            "REQ-007",
+            "REQ-009"
+          ],
+          "covers": [
+            "section:experience-list",
+            "action:open-experience",
+            "action:favorite"
+          ],
+          "requiredDimensions": [
+            "content",
+            "data",
+            "interaction"
+          ],
+          "ruleSources": [
+            {
+              "dimension": "content",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-001",
+                "REQ-007",
+                "REQ-009"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            },
+            {
+              "dimension": "data",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-001",
+                "REQ-007",
+                "REQ-009"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            },
+            {
+              "dimension": "interaction",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-001",
+                "REQ-007",
+                "REQ-009"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            }
+          ],
+          "anchor": {
+            "anchorId": "experience-list",
+            "offset": {
+              "x": 8,
+              "y": 8
+            },
+            "fallback": {
+              "x": 8,
+              "y": 34,
+              "coordinateSpace": "reference-viewport-percent"
+            },
+            "bindingStatus": "bound"
+          }
+        },
+        {
+          "id": "discover-note-6",
+          "title": "底部导航",
+          "scope": "module",
+          "moduleId": "bottom-navigation",
+          "content": "展示内容\n固定发现与行程双入口，当前页面高亮。\n\n交互逻辑\n切换页面保留搜索筛选、收藏和预约。",
+          "requirementRefs": [
+            "REQ-006"
+          ],
+          "covers": [
+            "section:bottom-navigation",
+            "action:nav-trips"
+          ],
+          "requiredDimensions": [
+            "content",
+            "interaction"
+          ],
+          "ruleSources": [
+            {
+              "dimension": "content",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-006"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            },
+            {
+              "dimension": "interaction",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-006"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            }
+          ],
+          "anchor": {
+            "anchorId": "bottom-navigation",
+            "offset": {
+              "x": 8,
+              "y": 8
+            },
+            "fallback": {
+              "x": 8,
+              "y": 40,
+              "coordinateSpace": "reference-viewport-percent"
+            },
+            "bindingStatus": "bound"
+          }
+        }
+      ],
+      "states": [
+        {
+          "id": "normal",
+          "applicable": true,
+          "description": "显示当前页面的业务内容与主要操作。"
+        },
+        {
+          "id": "empty",
+          "applicable": true,
+          "description": "无匹配体验、有效活动、可用场次或行程记录时保留导航和恢复入口。"
+        },
+        {
+          "id": "error",
+          "applicable": true,
+          "description": "本地读取或保存失败时提示重试；失败不产生成功结果，不丢失当前输入。"
+        },
+        {
+          "id": "loading",
+          "applicable": false,
+          "description": "本地同步读取，不单独展示加载状态。"
+        },
+        {
+          "id": "forbidden",
+          "applicable": false,
+          "description": "虚构公开案例不包含登录权限模型。"
+        },
+        {
+          "id": "expired",
+          "applicable": false,
+          "description": "固定演示时间线，不根据系统日期失效。"
+        }
+      ]
+    },
+    {
+      "id": "experience-detail",
+      "title": "活动详情",
+      "module": "周末体验",
+      "path": "pages/experience-detail.html",
+      "viewport": {
+        "kind": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "specPath": "intermediate/page-specs/experience-detail.json",
+      "markers": [
+        {
+          "id": "experience-detail-note-1",
+          "title": "活动图片与顶部操作",
+          "scope": "module",
+          "moduleId": "experience-gallery",
+          "content": "展示内容\n3 个手动取景构图，原图为本活动原创场景照片；展示图片计数、返回和收藏。\n\n交互逻辑\n不自动轮播，点击切换图片构图；返回恢复发现页条件与位置，收藏与列表同步。",
+          "requirementRefs": [
+            "REQ-002",
+            "REQ-006"
+          ],
+          "covers": [
+            "section:experience-gallery",
+            "action:change-photo",
+            "action:back-discover",
+            "action:detail-favorite"
+          ],
+          "requiredDimensions": [
+            "content",
+            "interaction"
+          ],
+          "ruleSources": [
+            {
+              "dimension": "content",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-002",
+                "REQ-006"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            },
+            {
+              "dimension": "interaction",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-002",
+                "REQ-006"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            }
+          ],
+          "anchor": {
+            "anchorId": "experience-gallery",
+            "offset": {
+              "x": 8,
+              "y": 8
+            },
+            "fallback": {
+              "x": 8,
+              "y": 10,
+              "coordinateSpace": "reference-viewport-percent"
+            },
+            "bindingStatus": "bound"
+          }
+        },
+        {
+          "id": "experience-detail-note-2",
+          "title": "活动摘要",
+          "scope": "module",
+          "moduleId": "experience-summary",
+          "content": "展示内容\n按 ID 展示活动标题、短说明、单价、时长、活动范围与难度；与发现卡片同源。",
+          "requirementRefs": [
+            "REQ-002"
+          ],
+          "covers": [
+            "section:experience-summary"
+          ],
+          "requiredDimensions": [
+            "content"
+          ],
+          "ruleSources": [
+            {
+              "dimension": "content",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-002"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            }
+          ],
+          "anchor": {
+            "anchorId": "experience-summary",
+            "offset": {
+              "x": 8,
+              "y": 8
+            },
+            "fallback": {
+              "x": 8,
+              "y": 16,
+              "coordinateSpace": "reference-viewport-percent"
+            },
+            "bindingStatus": "bound"
+          }
+        },
+        {
+          "id": "experience-detail-note-3",
+          "title": "活动介绍",
+          "scope": "module",
+          "moduleId": "experience-intro",
+          "content": "展示内容\n展示该活动的独立内容，说明活动体验与适用节奏。",
+          "requirementRefs": [
+            "REQ-002"
+          ],
+          "covers": [
+            "section:experience-intro"
+          ],
+          "requiredDimensions": [
+            "content"
+          ],
+          "ruleSources": [
+            {
+              "dimension": "content",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-002"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            }
+          ],
+          "anchor": {
+            "anchorId": "experience-intro",
+            "offset": {
+              "x": 8,
+              "y": 8
+            },
+            "fallback": {
+              "x": 8,
+              "y": 22,
+              "coordinateSpace": "reference-viewport-percent"
+            },
+            "bindingStatus": "bound"
+          }
+        },
+        {
+          "id": "experience-detail-note-4",
+          "title": "行程安排",
+          "scope": "module",
+          "moduleId": "experience-itinerary",
+          "content": "展示内容\n以时间线展示集合、活动、休息与返程，各活动使用自己的时间与内容。",
+          "requirementRefs": [
+            "REQ-002"
+          ],
+          "covers": [
+            "section:experience-itinerary"
+          ],
+          "requiredDimensions": [
+            "content"
+          ],
+          "ruleSources": [
+            {
+              "dimension": "content",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-002"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            }
+          ],
+          "anchor": {
+            "anchorId": "experience-itinerary",
+            "offset": {
+              "x": 8,
+              "y": 8
+            },
+            "fallback": {
+              "x": 8,
+              "y": 28,
+              "coordinateSpace": "reference-viewport-percent"
+            },
+            "bindingStatus": "bound"
+          }
+        },
+        {
+          "id": "experience-detail-note-5",
+          "title": "费用包含",
+          "scope": "module",
+          "moduleId": "experience-inclusions",
+          "content": "展示内容\n展示组织领队、公共装备/手作工具及基础保险等虚构方案内容，单价为每人费用。",
+          "requirementRefs": [
+            "REQ-002"
+          ],
+          "covers": [
+            "section:experience-inclusions"
+          ],
+          "requiredDimensions": [
+            "content"
+          ],
+          "ruleSources": [
+            {
+              "dimension": "content",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-002"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            }
+          ],
+          "anchor": {
+            "anchorId": "experience-inclusions",
+            "offset": {
+              "x": 8,
+              "y": 8
+            },
+            "fallback": {
+              "x": 8,
+              "y": 34,
+              "coordinateSpace": "reference-viewport-percent"
+            },
+            "bindingStatus": "bound"
+          }
+        },
+        {
+          "id": "experience-detail-note-6",
+          "title": "装备建议",
+          "scope": "module",
+          "moduleId": "experience-equipment",
+          "content": "展示内容\n展示该活动独立装备清单，按准备需求逐项阅读。",
+          "requirementRefs": [
+            "REQ-002"
+          ],
+          "covers": [
+            "section:experience-equipment"
+          ],
+          "requiredDimensions": [
+            "content"
+          ],
+          "ruleSources": [
+            {
+              "dimension": "content",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-002"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            }
+          ],
+          "anchor": {
+            "anchorId": "experience-equipment",
+            "offset": {
+              "x": 8,
+              "y": 8
+            },
+            "fallback": {
+              "x": 8,
+              "y": 40,
+              "coordinateSpace": "reference-viewport-percent"
+            },
+            "bindingStatus": "bound"
+          }
+        },
+        {
+          "id": "experience-detail-note-7",
+          "title": "预约与出行须知",
+          "scope": "module",
+          "moduleId": "experience-notice",
+          "content": "展示内容\n展示虚构集合点、自身情况评估、领队安排与天气调整提醒；不提供真实地图或对真实活动的承诺。",
+          "requirementRefs": [
+            "REQ-002",
+            "REQ-009"
+          ],
+          "covers": [
+            "section:experience-notice"
+          ],
+          "requiredDimensions": [
+            "content"
+          ],
+          "ruleSources": [
+            {
+              "dimension": "content",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-002",
+                "REQ-009"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            }
+          ],
+          "anchor": {
+            "anchorId": "experience-notice",
+            "offset": {
+              "x": 8,
+              "y": 8
+            },
+            "fallback": {
+              "x": 8,
+              "y": 46,
+              "coordinateSpace": "reference-viewport-percent"
+            },
+            "bindingStatus": "bound"
+          }
+        },
+        {
+          "id": "experience-detail-note-8",
+          "title": "预约操作栏",
+          "scope": "module",
+          "moduleId": "reserve-actions",
+          "content": "展示内容\n底部固定单价和预约入口；所有场次满额时显示暂无可约场次并禁用。\n\n交互逻辑\n有名额进入当前活动预约表单；无有效活动 ID 不提供预约。",
+          "requirementRefs": [
+            "REQ-002",
+            "REQ-008"
+          ],
+          "covers": [
+            "section:reserve-actions",
+            "action:open-booking"
+          ],
+          "requiredDimensions": [
+            "content",
+            "interaction"
+          ],
+          "ruleSources": [
+            {
+              "dimension": "content",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-002",
+                "REQ-008"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            },
+            {
+              "dimension": "interaction",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-002",
+                "REQ-008"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            }
+          ],
+          "anchor": {
+            "anchorId": "reserve-actions",
+            "offset": {
+              "x": 8,
+              "y": 8
+            },
+            "fallback": {
+              "x": 8,
+              "y": 52,
+              "coordinateSpace": "reference-viewport-percent"
+            },
+            "bindingStatus": "bound"
+          }
+        }
+      ],
+      "states": [
+        {
+          "id": "normal",
+          "applicable": true,
+          "description": "显示当前页面的业务内容与主要操作。"
+        },
+        {
+          "id": "empty",
+          "applicable": true,
+          "description": "无匹配体验、有效活动、可用场次或行程记录时保留导航和恢复入口。"
+        },
+        {
+          "id": "error",
+          "applicable": true,
+          "description": "本地读取或保存失败时提示重试；失败不产生成功结果，不丢失当前输入。"
+        },
+        {
+          "id": "loading",
+          "applicable": false,
+          "description": "本地同步读取，不单独展示加载状态。"
+        },
+        {
+          "id": "forbidden",
+          "applicable": false,
+          "description": "虚构公开案例不包含登录权限模型。"
+        },
+        {
+          "id": "expired",
+          "applicable": false,
+          "description": "固定演示时间线，不根据系统日期失效。"
+        }
+      ]
+    },
+    {
+      "id": "booking",
+      "title": "确认预约",
+      "module": "周末体验",
+      "path": "pages/booking.html",
+      "viewport": {
+        "kind": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "specPath": "intermediate/page-specs/booking.json",
+      "markers": [
+        {
+          "id": "booking-note-1",
+          "title": "预约页头部",
+          "scope": "module",
+          "moduleId": "booking-header",
+          "content": "展示内容\n显示确认预约与返回按钮。\n\n交互逻辑\n返回当前活动详情；保留场次和人数。",
+          "requirementRefs": [
+            "REQ-006"
+          ],
+          "covers": [
+            "section:booking-header",
+            "action:back-detail"
+          ],
+          "requiredDimensions": [
+            "content",
+            "interaction"
+          ],
+          "ruleSources": [
+            {
+              "dimension": "content",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-006"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            },
+            {
+              "dimension": "interaction",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-006"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            }
+          ],
+          "anchor": {
+            "anchorId": "booking-header",
+            "offset": {
+              "x": 8,
+              "y": 8
+            },
+            "fallback": {
+              "x": 8,
+              "y": 10,
+              "coordinateSpace": "reference-viewport-percent"
+            },
+            "bindingStatus": "bound"
+          }
+        },
+        {
+          "id": "booking-note-2",
+          "title": "预约活动摘要",
+          "scope": "module",
+          "moduleId": "booking-summary",
+          "content": "展示内容\n展示当前活动缩略图、标题、时长、难度与每人单价。",
+          "requirementRefs": [
+            "REQ-003"
+          ],
+          "covers": [
+            "section:booking-summary"
+          ],
+          "requiredDimensions": [
+            "content"
+          ],
+          "ruleSources": [
+            {
+              "dimension": "content",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-003"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            }
+          ],
+          "anchor": {
+            "anchorId": "booking-summary",
+            "offset": {
+              "x": 8,
+              "y": 8
+            },
+            "fallback": {
+              "x": 8,
+              "y": 16,
+              "coordinateSpace": "reference-viewport-percent"
+            },
+            "bindingStatus": "bound"
+          }
+        },
+        {
+          "id": "booking-note-3",
+          "title": "场次选择",
+          "scope": "module",
+          "moduleId": "booking-slots",
+          "content": "展示内容\n默认第一个有名额场次，日期卡展示星期、日期、时间和剩余量；满额项禁用。\n\n数据规则\n主活动日期 2026-05-16/17/23，初始剩余 6/2/0；本地演示日期不随系统时间失效。\n\n交互逻辑\n切换后保留人数，若超过剩余量则降低至上限并提示。",
+          "requirementRefs": [
+            "REQ-003",
+            "REQ-007"
+          ],
+          "covers": [
+            "section:booking-slots",
+            "field:slot",
+            "action:select-slot"
+          ],
+          "requiredDimensions": [
+            "content",
+            "data",
+            "interaction"
+          ],
+          "ruleSources": [
+            {
+              "dimension": "content",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-003",
+                "REQ-007"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            },
+            {
+              "dimension": "data",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-003",
+                "REQ-007"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            },
+            {
+              "dimension": "interaction",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-003",
+                "REQ-007"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            }
+          ],
+          "anchor": {
+            "anchorId": "booking-slots",
+            "offset": {
+              "x": 8,
+              "y": 8
+            },
+            "fallback": {
+              "x": 8,
+              "y": 22,
+              "coordinateSpace": "reference-viewport-percent"
+            },
+            "bindingStatus": "bound"
+          }
+        },
+        {
+          "id": "booking-note-4",
+          "title": "出行人数",
+          "scope": "module",
+          "moduleId": "booking-people",
+          "content": "展示内容\n展示人数与加减按钮，默认 1 人，最多 4 人并受剩余名额约束。\n\n交互逻辑\n边界按钮禁用；变化后明细和底部金额即时同步。",
+          "requirementRefs": [
+            "REQ-003"
+          ],
+          "covers": [
+            "section:booking-people",
+            "field:people",
+            "action:change-people"
+          ],
+          "requiredDimensions": [
+            "content",
+            "interaction"
+          ],
+          "ruleSources": [
+            {
+              "dimension": "content",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-003"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            },
+            {
+              "dimension": "interaction",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-003"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            }
+          ],
+          "anchor": {
+            "anchorId": "booking-people",
+            "offset": {
+              "x": 8,
+              "y": 8
+            },
+            "fallback": {
+              "x": 8,
+              "y": 28,
+              "coordinateSpace": "reference-viewport-percent"
+            },
+            "bindingStatus": "bound"
+          }
+        },
+        {
+          "id": "booking-note-5",
+          "title": "费用明细",
+          "scope": "module",
+          "moduleId": "booking-prices",
+          "content": "展示内容\n显示每人价格、人数、其他费用 0 与合计，无隐藏费用。\n\n数据规则\n以整数元计算；总额为单价乘人数，不存在支付结果。\n\n交互逻辑\n随场次人数实时计算；单价 168 元时两人为 336 元。",
+          "requirementRefs": [
+            "REQ-003"
+          ],
+          "covers": [
+            "section:booking-prices"
+          ],
+          "requiredDimensions": [
+            "content",
+            "data",
+            "interaction"
+          ],
+          "ruleSources": [
+            {
+              "dimension": "content",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-003"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            },
+            {
+              "dimension": "data",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-003"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            },
+            {
+              "dimension": "interaction",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-003"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            }
+          ],
+          "anchor": {
+            "anchorId": "booking-prices",
+            "offset": {
+              "x": 8,
+              "y": 8
+            },
+            "fallback": {
+              "x": 8,
+              "y": 34,
+              "coordinateSpace": "reference-viewport-percent"
+            },
+            "bindingStatus": "bound"
+          }
+        },
+        {
+          "id": "booking-note-6",
+          "title": "预约须知与确认",
+          "scope": "module",
+          "moduleId": "booking-agreement",
+          "content": "展示内容\n提供须知摘要、未预勾选的同意框及完整须知入口。\n\n交互逻辑\n缺少同意时就地提示；打开须知后不自动勾选。",
+          "requirementRefs": [
+            "REQ-004",
+            "REQ-009"
+          ],
+          "covers": [
+            "section:booking-agreement",
+            "field:agreement",
+            "action:read-notice"
+          ],
+          "requiredDimensions": [
+            "content",
+            "interaction"
+          ],
+          "ruleSources": [
+            {
+              "dimension": "content",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-004",
+                "REQ-009"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            },
+            {
+              "dimension": "interaction",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-004",
+                "REQ-009"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            }
+          ],
+          "anchor": {
+            "anchorId": "booking-agreement",
+            "offset": {
+              "x": 8,
+              "y": 8
+            },
+            "fallback": {
+              "x": 8,
+              "y": 40,
+              "coordinateSpace": "reference-viewport-percent"
+            },
+            "bindingStatus": "bound"
+          }
+        },
+        {
+          "id": "booking-note-7",
+          "title": "完整预约须知",
+          "scope": "module",
+          "moduleId": "notice-detail",
+          "content": "展示内容\n说明出行准备、取消方式与天气调整；信息为虚构产品方案，不代表真实服务。\n\n交互逻辑\n关闭返回表单，保留已选日期人数与勾选。",
+          "requirementRefs": [
+            "REQ-004",
+            "REQ-009"
+          ],
+          "covers": [
+            "section:notice-detail",
+            "action:close-notice"
+          ],
+          "requiredDimensions": [
+            "content",
+            "interaction"
+          ],
+          "ruleSources": [
+            {
+              "dimension": "content",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-004",
+                "REQ-009"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            },
+            {
+              "dimension": "interaction",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-004",
+                "REQ-009"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            }
+          ],
+          "anchor": {
+            "anchorId": "notice-detail",
+            "offset": {
+              "x": 8,
+              "y": 8
+            },
+            "fallback": {
+              "x": 8,
+              "y": 46,
+              "coordinateSpace": "reference-viewport-percent"
+            },
+            "bindingStatus": "bound",
+            "previewTriggerId": "notice-detail",
+            "previewOffset": {
+              "x": 14,
+              "y": 52
+            }
+          }
+        },
+        {
+          "id": "booking-note-8",
+          "title": "提交预约",
+          "scope": "module",
+          "moduleId": "booking-actions",
+          "content": "展示内容\n底部展示人数总额与提交预约按钮；无场次或提交中禁用。\n\n交互逻辑\n校验须知与名额；350ms 本地处理期间防重复。成功原子扣名额并写唯一预约，再进入行程；失败不扣名额、不跳转且保留输入。",
+          "requirementRefs": [
+            "REQ-003",
+            "REQ-004",
+            "REQ-007",
+            "REQ-008"
+          ],
+          "covers": [
+            "section:booking-actions",
+            "action:submit-booking"
+          ],
+          "requiredDimensions": [
+            "content",
+            "interaction"
+          ],
+          "ruleSources": [
+            {
+              "dimension": "content",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-003",
+                "REQ-004",
+                "REQ-007",
+                "REQ-008"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            },
+            {
+              "dimension": "interaction",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-003",
+                "REQ-004",
+                "REQ-007",
+                "REQ-008"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            }
+          ],
+          "anchor": {
+            "anchorId": "booking-actions",
+            "offset": {
+              "x": 8,
+              "y": 8
+            },
+            "fallback": {
+              "x": 8,
+              "y": 52,
+              "coordinateSpace": "reference-viewport-percent"
+            },
+            "bindingStatus": "bound"
+          }
+        }
+      ],
+      "states": [
+        {
+          "id": "normal",
+          "applicable": true,
+          "description": "显示当前页面的业务内容与主要操作。"
+        },
+        {
+          "id": "empty",
+          "applicable": true,
+          "description": "无匹配体验、有效活动、可用场次或行程记录时保留导航和恢复入口。"
+        },
+        {
+          "id": "error",
+          "applicable": true,
+          "description": "本地读取或保存失败时提示重试；失败不产生成功结果，不丢失当前输入。"
+        },
+        {
+          "id": "loading",
+          "applicable": true,
+          "description": "本地预约提交处理中禁用重复提交，不提前显示成功。"
+        },
+        {
+          "id": "forbidden",
+          "applicable": false,
+          "description": "虚构公开案例不包含登录权限模型。"
+        },
+        {
+          "id": "expired",
+          "applicable": false,
+          "description": "固定演示时间线，不根据系统日期失效。"
+        }
+      ]
+    },
+    {
+      "id": "trips",
+      "title": "我的行程",
+      "module": "周末体验",
+      "path": "pages/trips.html",
+      "viewport": {
+        "kind": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "specPath": "intermediate/page-specs/trips.json",
+      "markers": [
+        {
+          "id": "trips-note-1",
+          "title": "行程页头部",
+          "scope": "module",
+          "moduleId": "trips-heading",
+          "content": "展示内容\n展示我的小小出走与短说明。",
+          "requirementRefs": [
+            "REQ-005"
+          ],
+          "covers": [
+            "section:trips-heading"
+          ],
+          "requiredDimensions": [
+            "content"
+          ],
+          "ruleSources": [
+            {
+              "dimension": "content",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-005"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            }
+          ],
+          "anchor": {
+            "anchorId": "trips-heading",
+            "offset": {
+              "x": 8,
+              "y": 8
+            },
+            "fallback": {
+              "x": 8,
+              "y": 10,
+              "coordinateSpace": "reference-viewport-percent"
+            },
+            "bindingStatus": "bound"
+          }
+        },
+        {
+          "id": "trips-note-2",
+          "title": "行程筛选",
+          "scope": "module",
+          "moduleId": "trip-filters",
+          "content": "展示内容\n固定全部/待出发/已取消；待出发对应 reserved。\n\n交互逻辑\n点击筛选列表并保存；无结果保留筛选与去发现入口。",
+          "requirementRefs": [
+            "REQ-005"
+          ],
+          "covers": [
+            "section:trip-filters",
+            "field:trip-filter",
+            "action:filter-trips"
+          ],
+          "requiredDimensions": [
+            "content",
+            "interaction"
+          ],
+          "ruleSources": [
+            {
+              "dimension": "content",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-005"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            },
+            {
+              "dimension": "interaction",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-005"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            }
+          ],
+          "anchor": {
+            "anchorId": "trip-filters",
+            "offset": {
+              "x": 8,
+              "y": 8
+            },
+            "fallback": {
+              "x": 8,
+              "y": 16,
+              "coordinateSpace": "reference-viewport-percent"
+            },
+            "bindingStatus": "bound"
+          }
+        },
+        {
+          "id": "trips-note-3",
+          "title": "预约成功反馈",
+          "scope": "module",
+          "moduleId": "booking-success",
+          "content": "展示内容\n从成功提交进入时定位新记录并展示一次确认反馈。\n\n交互逻辑\n同一会话刷新不重复显示；不声称已支付或已发送消息。",
+          "requirementRefs": [
+            "REQ-004"
+          ],
+          "covers": [
+            "section:booking-success"
+          ],
+          "requiredDimensions": [
+            "content",
+            "interaction"
+          ],
+          "ruleSources": [
+            {
+              "dimension": "content",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-004"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            },
+            {
+              "dimension": "interaction",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-004"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            }
+          ],
+          "anchor": {
+            "anchorId": "booking-success",
+            "offset": {
+              "x": 8,
+              "y": 8
+            },
+            "fallback": {
+              "x": 8,
+              "y": 22,
+              "coordinateSpace": "reference-viewport-percent"
+            },
+            "bindingStatus": "bound"
+          }
+        },
+        {
+          "id": "trips-note-4",
+          "title": "预约行程列表",
+          "scope": "module",
+          "moduleId": "trip-list",
+          "content": "展示内容\n按创建时间降序，卡片展示活动图、日期、人数、金额、状态和编号；初始化一条湖畔预约。\n\n交互逻辑\n查看行程打开对应详情；搜索状态无记录可去发现。",
+          "requirementRefs": [
+            "REQ-005",
+            "REQ-007"
+          ],
+          "covers": [
+            "section:trip-list",
+            "action:open-trip"
+          ],
+          "requiredDimensions": [
+            "content",
+            "interaction"
+          ],
+          "ruleSources": [
+            {
+              "dimension": "content",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-005",
+                "REQ-007"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            },
+            {
+              "dimension": "interaction",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-005",
+                "REQ-007"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            }
+          ],
+          "anchor": {
+            "anchorId": "trip-list",
+            "offset": {
+              "x": 8,
+              "y": 8
+            },
+            "fallback": {
+              "x": 8,
+              "y": 28,
+              "coordinateSpace": "reference-viewport-percent"
+            },
+            "bindingStatus": "bound"
+          }
+        },
+        {
+          "id": "trips-note-5",
+          "title": "底部导航",
+          "scope": "module",
+          "moduleId": "bottom-navigation",
+          "content": "展示内容\n发现与行程双入口，当前为行程。\n\n交互逻辑\n回发现恢复原搜索、分类和滚动。",
+          "requirementRefs": [
+            "REQ-006"
+          ],
+          "covers": [
+            "section:bottom-navigation",
+            "action:back-discover"
+          ],
+          "requiredDimensions": [
+            "content",
+            "interaction"
+          ],
+          "ruleSources": [
+            {
+              "dimension": "content",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-006"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            },
+            {
+              "dimension": "interaction",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-006"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            }
+          ],
+          "anchor": {
+            "anchorId": "bottom-navigation",
+            "offset": {
+              "x": 8,
+              "y": 8
+            },
+            "fallback": {
+              "x": 8,
+              "y": 34,
+              "coordinateSpace": "reference-viewport-percent"
+            },
+            "bindingStatus": "bound"
+          }
+        },
+        {
+          "id": "trips-note-6",
+          "title": "预约信息",
+          "scope": "module",
+          "moduleId": "trip-information",
+          "content": "展示内容\n展示预约状态、活动、日期、集合时间、人数、金额和唯一编号。\n\n交互逻辑\n不存在的预约显示回到行程入口，不回退展示错误对象。",
+          "requirementRefs": [
+            "REQ-005"
+          ],
+          "covers": [
+            "section:trip-information"
+          ],
+          "requiredDimensions": [
+            "content",
+            "interaction"
+          ],
+          "ruleSources": [
+            {
+              "dimension": "content",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-005"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            },
+            {
+              "dimension": "interaction",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-005"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            }
+          ],
+          "anchor": {
+            "anchorId": "trip-information",
+            "offset": {
+              "x": 8,
+              "y": 8
+            },
+            "fallback": {
+              "x": 8,
+              "y": 40,
+              "coordinateSpace": "reference-viewport-percent"
+            },
+            "bindingStatus": "bound",
+            "previewTriggerId": "trip-information",
+            "previewOffset": {
+              "x": 62,
+              "y": 32
+            }
+          }
+        },
+        {
+          "id": "trips-note-7",
+          "title": "集合安排",
+          "scope": "module",
+          "moduleId": "trip-meeting",
+          "content": "展示内容\n展示本活动虚构集合点和提前到达提醒，不含真实地点坐标或联系人。",
+          "requirementRefs": [
+            "REQ-005"
+          ],
+          "covers": [
+            "section:trip-meeting"
+          ],
+          "requiredDimensions": [
+            "content"
+          ],
+          "ruleSources": [
+            {
+              "dimension": "content",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-005"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            }
+          ],
+          "anchor": {
+            "anchorId": "trip-meeting",
+            "offset": {
+              "x": 8,
+              "y": 8
+            },
+            "fallback": {
+              "x": 8,
+              "y": 46,
+              "coordinateSpace": "reference-viewport-percent"
+            },
+            "bindingStatus": "bound",
+            "previewTriggerId": "trip-information",
+            "previewOffset": {
+              "x": 14,
+              "y": 52
+            }
+          }
+        },
+        {
+          "id": "trips-note-8",
+          "title": "行程装备清单",
+          "scope": "module",
+          "moduleId": "trip-equipment",
+          "content": "展示内容\n按活动读取独立准备清单，方便出发前核对。",
+          "requirementRefs": [
+            "REQ-005"
+          ],
+          "covers": [
+            "section:trip-equipment"
+          ],
+          "requiredDimensions": [
+            "content"
+          ],
+          "ruleSources": [
+            {
+              "dimension": "content",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-005"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            }
+          ],
+          "anchor": {
+            "anchorId": "trip-equipment",
+            "offset": {
+              "x": 8,
+              "y": 8
+            },
+            "fallback": {
+              "x": 8,
+              "y": 52,
+              "coordinateSpace": "reference-viewport-percent"
+            },
+            "bindingStatus": "bound",
+            "previewTriggerId": "trip-information",
+            "previewOffset": {
+              "x": 38,
+              "y": 52
+            }
+          }
+        },
+        {
+          "id": "trips-note-9",
+          "title": "取消预约入口",
+          "scope": "module",
+          "moduleId": "trip-cancel",
+          "content": "展示内容\n仅已预约记录显示取消按钮，已取消保留记录且无再次取消入口。\n\n交互逻辑\n点击打开二次确认，不直接取消。",
+          "requirementRefs": [
+            "REQ-005"
+          ],
+          "covers": [
+            "section:trip-cancel",
+            "action:request-cancel"
+          ],
+          "requiredDimensions": [
+            "content",
+            "interaction"
+          ],
+          "ruleSources": [
+            {
+              "dimension": "content",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-005"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            },
+            {
+              "dimension": "interaction",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-005"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            }
+          ],
+          "anchor": {
+            "anchorId": "trip-cancel",
+            "offset": {
+              "x": 8,
+              "y": 8
+            },
+            "fallback": {
+              "x": 8,
+              "y": 58,
+              "coordinateSpace": "reference-viewport-percent"
+            },
+            "bindingStatus": "bound",
+            "previewTriggerId": "trip-information",
+            "previewOffset": {
+              "x": 62,
+              "y": 52
+            }
+          }
+        },
+        {
+          "id": "trips-note-10",
+          "title": "取消确认",
+          "scope": "module",
+          "moduleId": "cancel-confirm",
+          "content": "展示内容\n说明活动、日期、人数与取消结果，提供保留预约和确定取消。\n\n交互逻辑\n保留关闭不修改；确定后一次性更新为 cancelled 并归还同场次人数，重复操作不重复归还；保存失败保持旧状态。",
+          "requirementRefs": [
+            "REQ-005",
+            "REQ-007",
+            "REQ-008"
+          ],
+          "covers": [
+            "section:cancel-confirm",
+            "action:confirm-cancel"
+          ],
+          "requiredDimensions": [
+            "content",
+            "interaction"
+          ],
+          "ruleSources": [
+            {
+              "dimension": "content",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-005",
+                "REQ-007",
+                "REQ-008"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            },
+            {
+              "dimension": "interaction",
+              "classification": "explicit",
+              "requirementRefs": [
+                "REQ-005",
+                "REQ-007",
+                "REQ-008"
+              ],
+              "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+            }
+          ],
+          "anchor": {
+            "anchorId": "cancel-confirm",
+            "offset": {
+              "x": 8,
+              "y": 8
+            },
+            "fallback": {
+              "x": 8,
+              "y": 64,
+              "coordinateSpace": "reference-viewport-percent"
+            },
+            "bindingStatus": "bound",
+            "previewTriggerId": "cancel-confirm",
+            "previewOffset": {
+              "x": 14,
+              "y": 72
+            }
+          }
+        }
+      ],
+      "states": [
+        {
+          "id": "normal",
+          "applicable": true,
+          "description": "显示当前页面的业务内容与主要操作。"
+        },
+        {
+          "id": "empty",
+          "applicable": true,
+          "description": "无匹配体验、有效活动、可用场次或行程记录时保留导航和恢复入口。"
+        },
+        {
+          "id": "error",
+          "applicable": true,
+          "description": "本地读取或保存失败时提示重试；失败不产生成功结果，不丢失当前输入。"
+        },
+        {
+          "id": "loading",
+          "applicable": false,
+          "description": "本地同步读取，不单独展示加载状态。"
+        },
+        {
+          "id": "forbidden",
+          "applicable": false,
+          "description": "虚构公开案例不包含登录权限模型。"
+        },
+        {
+          "id": "expired",
+          "applicable": false,
+          "description": "固定演示时间线，不根据系统日期失效。"
+        }
+      ]
+    }
+  ],
+  "navigation": [
+    {
+      "id": "weekend-app",
+      "type": "folder",
+      "title": "周末体验",
+      "children": [
+        {
+          "id": "nav-discover",
+          "type": "page",
+          "title": "发现",
+          "pageId": "discover"
+        },
+        {
+          "id": "nav-experience-detail",
+          "type": "page",
+          "title": "活动详情",
+          "pageId": "experience-detail"
+        },
+        {
+          "id": "nav-booking",
+          "type": "page",
+          "title": "确认预约",
+          "pageId": "booking"
+        },
+        {
+          "id": "nav-trips",
+          "type": "page",
+          "title": "我的行程",
+          "pageId": "trips"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "route-01",
+      "from": "discover",
+      "to": "experience-detail",
+      "trigger": "点击推荐或体验卡并携带活动 ID",
+      "requirementRefs": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-006"
+      ]
+    },
+    {
+      "id": "route-02",
+      "from": "discover",
+      "to": "trips",
+      "trigger": "点击底部行程",
+      "requirementRefs": [
+        "REQ-005",
+        "REQ-006"
+      ]
+    },
+    {
+      "id": "route-03",
+      "from": "experience-detail",
+      "to": "discover",
+      "trigger": "返回并恢复发现页条件与滚动位置",
+      "requirementRefs": [
+        "REQ-006"
+      ]
+    },
+    {
+      "id": "route-04",
+      "from": "experience-detail",
+      "to": "booking",
+      "trigger": "点击预约当前活动",
+      "requirementRefs": [
+        "REQ-002",
+        "REQ-003",
+        "REQ-006"
+      ]
+    },
+    {
+      "id": "route-05",
+      "from": "booking",
+      "to": "experience-detail",
+      "trigger": "返回对应活动详情",
+      "requirementRefs": [
+        "REQ-006"
+      ]
+    },
+    {
+      "id": "route-06",
+      "from": "booking",
+      "to": "trips",
+      "trigger": "预约保存成功后查看新增行程",
+      "requirementRefs": [
+        "REQ-004",
+        "REQ-005"
+      ]
+    },
+    {
+      "id": "route-07",
+      "from": "trips",
+      "to": "discover",
+      "trigger": "点击底部发现或空列表入口",
+      "requirementRefs": [
+        "REQ-005",
+        "REQ-006"
+      ]
+    }
+  ]
+}

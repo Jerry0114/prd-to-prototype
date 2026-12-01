@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TDesign Mobile 风格 · App / 小程序完整设计规范（tdesign-mobile）</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./tokens.css">
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--tm-font-sans);
+      color: var(--tm-text-1);
+      background: #f4f6fa;
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .doc-shell { display: grid; grid-template-columns: 256px minmax(0, 1fr); min-height: 100vh; }
+
+    .doc-nav {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: #fff;
+      border-right: 1px solid var(--tm-border);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .back-link { font-size: 12px; color: var(--tm-text-2); text-decoration: none; font-weight: 500; }
+    .back-link:hover { color: var(--tm-brand); }
+    .nav-brand { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+    .nav-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #0052d9, #366ef4);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+      box-shadow: 0 4px 10px rgba(0, 82, 217, 0.28);
+    }
+    .nav-title { font-size: 15px; font-weight: 700; line-height: 1.2; }
+    .nav-sub { font-size: 11.5px; color: var(--tm-text-3); font-family: var(--tm-font-mono); margin-top: 2px; }
+    .nav-group-label { font-size: 11px; font-weight: 600; color: var(--tm-text-3); padding: 8px 10px 4px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .nav-list { display: flex; flex-direction: column; gap: 2px; }
+    .nav-list a { display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; border-radius: 6px; color: var(--tm-text-2); text-decoration: none; font-size: 13px; }
+    .nav-list a:hover { background: var(--tm-bg-secondary); color: var(--tm-text-1); }
+    .nav-list a.active { background: var(--tm-brand-light); color: var(--tm-brand); font-weight: 600; }
+    .nav-count { font-size: 11px; color: var(--tm-text-3); font-family: var(--tm-font-mono); }
+    .nav-meta { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--tm-border); font-size: 12px; color: var(--tm-text-3); line-height: 1.7; }
+
+    .doc-main { padding: 30px 40px 84px; max-width: 1220px; width: 100%; }
+
+    .spec-hero {
+      position: relative;
+      background: linear-gradient(135deg, #ffffff 0%, #f2f5ff 64%, #e5edff 100%);
+      border: 1px solid #d5e2ff;
+      border-radius: 16px;
+      padding: 32px 34px;
+      margin-bottom: 30px;
+      box-shadow: var(--tm-shadow-card);
+      overflow: hidden;
+    }
+    .spec-hero::after {
+      content: "";
+      position: absolute;
+      right: -30px;
+      bottom: -50px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 82, 217, 0.14), transparent 70%);
+      pointer-events: none;
+    }
+    .hero-row { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; flex-wrap: wrap; }
+    .hero-eyebrow {
+      display: inline-flex;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--tm-brand-3);
+      color: var(--tm-brand);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .spec-hero h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.02em; }
+    .spec-hero p { margin: 0; color: var(--tm-text-2); max-width: 720px; }
+    .hero-kpis {
+      position: relative;
+      z-index: 1;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(0, 82, 217, 0.12);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .hero-kpi { font-size: 12px; color: var(--tm-text-3); }
+    .hero-kpi strong { display: block; font-size: 16px; color: var(--tm-text-1); margin-bottom: 2px; }
+
+    .section { margin-bottom: 36px; scroll-margin-top: 22px; }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--tm-border); }
+    .section-head h2 { margin: 0; font-size: 20px; letter-spacing: -0.015em; }
+    .section-head span { font-size: 12.5px; color: var(--tm-text-3); }
+
+    .ramp {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--tm-border);
+      margin-bottom: 14px;
+    }
+    .ramp-cell { padding: 26px 8px 10px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; font-size: 11px; transition: transform 140ms ease; }
+    .ramp-cell:hover { transform: scaleY(1.04); z-index: 2; }
+    .ramp-cell code { font-family: var(--tm-font-mono); font-size: 10px; opacity: 0.85; background: none; padding: 0; color: inherit; }
+
+    .swatch-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .swatch { background: #fff; border: 1px solid var(--tm-border); border-radius: 10px; overflow: hidden; cursor: pointer; transition: transform 140ms ease; }
+    .swatch:hover { transform: translateY(-2px); border-color: var(--tm-brand); }
+    .swatch-color { height: 46px; border-bottom: 1px solid rgba(0,0,0,0.05); }
+    .swatch-info { padding: 10px 12px; font-size: 12px; }
+    .swatch-name { font-weight: 600; }
+    .swatch-val { font-family: var(--tm-font-mono); color: var(--tm-text-3); margin-top: 2px; }
+
+    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .card-box { background: #fff; border: 1px solid var(--tm-border); border-radius: 12px; overflow: hidden; }
+    .card-box-head { padding: 13px 16px; border-bottom: 1px solid var(--tm-divider); font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+    .card-box-body { padding: 16px; }
+    .specimen-row { display: flex; justify-content: space-between; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--tm-divider); gap: 12px; }
+    .specimen-row:last-child { border-bottom: 0; }
+    .specimen-meta { font-family: var(--tm-font-mono); font-size: 11.5px; color: var(--tm-text-3); }
+
+    .icon-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+    .icon-tile {
+      background: #fff;
+      border: 1px solid var(--tm-border);
+      border-radius: 9px;
+      padding: 14px 8px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      color: var(--tm-text-2);
+      font-size: 11.5px;
+      transition: border-color 140ms, color 140ms, background 140ms;
+    }
+    .icon-tile:hover { border-color: var(--tm-brand); color: var(--tm-brand); background: var(--tm-brand-light); }
+
+    .comp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .comp-card { background: #fff; border: 1px solid var(--tm-border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--tm-shadow-card); }
+    .comp-head { padding: 12px 16px; border-bottom: 1px solid var(--tm-divider); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .comp-title { font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+    .comp-en { font-family: var(--tm-font-mono); font-size: 11px; color: var(--tm-text-3); font-weight: 400; }
+    .comp-stage { padding: 18px 16px; background: #f8f9fb; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+    .comp-code { display: none; margin: 0; padding: 12px 16px; background: #14171f; color: #e6edf3; font-family: var(--tm-font-mono); font-size: 11.5px; line-height: 1.6; overflow-x: auto; }
+    .comp-code.open { display: block; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+    /* Dual-Viewport Mobile Stage */
+    .stage-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .seg-group { display: inline-flex; padding: 4px; background: #fff; border: 1px solid var(--tm-border); border-radius: 9px; gap: 4px; }
+    .seg-btn { border: 0; background: transparent; padding: 6px 13px; border-radius: 6px; font-size: 13px; color: var(--tm-text-2); cursor: pointer; }
+    .seg-btn.active { background: var(--tm-brand); color: #fff; font-weight: 600; }
+
+    .mobile-stage { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 26px; align-items: start; }
+    .phone-frame {
+      width: 390px;
+      height: 760px;
+      background: var(--tm-bg-page);
+      border: 8px solid #181c24;
+      border-radius: 40px;
+      box-shadow: 0 22px 48px rgba(0, 38, 107, 0.16);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: width 220ms var(--tm-ease);
+    }
+    .phone-frame.compact { width: 375px; }
+
+    .status-bar { height: 34px; background: #fff; padding: 9px 20px 3px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 600; }
+    .wx-capsule { height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid rgba(0, 0, 0, 0.12); display: inline-flex; align-items: center; gap: 9px; font-size: 11px; }
+    .wx-capsule .sep { width: 1px; height: 12px; background: rgba(0, 0, 0, 0.14); }
+
+    .phone-scroll { flex: 1; overflow-y: auto; padding: 12px 12px 24px; display: flex; flex-direction: column; gap: 12px; }
+    .hero-banner { border-radius: 12px; padding: 16px; color: #fff; background: linear-gradient(135deg, #0052d9 0%, #366ef4 100%); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .hero-banner h3 { margin: 0 0 4px; font-size: 16px; }
+    .hero-banner p { margin: 0; font-size: 12px; opacity: 0.88; }
+
+    .quick-grid { background: #fff; border-radius: 12px; padding: 14px 8px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .quick-item { border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; font-size: 12px; color: var(--tm-text-1); }
+    .quick-icon { width: 40px; height: 40px; border-radius: 12px; background: var(--tm-brand-light); color: var(--tm-brand); display: grid; place-items: center; }
+
+    .service-card { background: #fff; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--tm-shadow-card); }
+    .service-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .service-title { font-size: 15px; font-weight: 600; margin: 0; }
+    .service-meta { font-size: 12px; color: var(--tm-text-3); }
+    .service-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 8px; border-top: 1px solid var(--tm-divider); }
+    .price { color: var(--tm-error); font-weight: 700; font-size: 16px; }
+
+    .tabbar { height: 64px; background: #fff; border-top: 1px solid var(--tm-divider); display: grid; grid-template-columns: repeat(3, 1fr); padding: 6px 8px 10px; }
+    .tabbar button { border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; color: var(--tm-text-2); cursor: pointer; position: relative; }
+    .tabbar button.active { color: var(--tm-brand); font-weight: 600; }
+
+    /* Bottom Sheet & Mobile Dialog inside phone */
+    .sheet-mask { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.45); display: none; align-items: flex-end; z-index: 30; }
+    .sheet-mask.open { display: flex; }
+    .sheet-box { width: 100%; background: #fff; border-radius: 16px 16px 0 0; padding: 16px 16px 24px; box-shadow: var(--tm-shadow-sheet); display: flex; flex-direction: column; gap: 14px; }
+    .slot-list { display: flex; gap: 8px; flex-wrap: wrap; }
+    .slot-chip { padding: 8px 12px; border-radius: 8px; border: 1px solid var(--tm-border); background: #fff; font-size: 13px; cursor: pointer; }
+    .slot-chip.active { border-color: var(--tm-brand); background: var(--tm-brand-light); color: var(--tm-brand); font-weight: 600; }
+
+    .dialog-mask { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.48); display: none; align-items: center; justify-content: center; z-index: 90; padding: 20px; }
+    .dialog-mask.open { display: flex; }
+    .mobile-dialog { width: min(312px, 92vw); background: #fff; border-radius: 12px; overflow: hidden; text-align: center; box-shadow: var(--tm-shadow-1); }
+    .mobile-dialog-body { padding: 24px 20px 18px; }
+    .mobile-dialog-actions { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--tm-divider); }
+    .mobile-dialog-actions button { height: 48px; border: 0; background: #fff; font-size: 15px; cursor: pointer; }
+    .mobile-dialog-actions button:first-child { border-right: 1px solid var(--tm-divider); color: var(--tm-text-2); }
+    .mobile-dialog-actions button:last-child { color: var(--tm-brand); font-weight: 600; }
+
+    .checklist { background: #fff; border: 1px solid var(--tm-border); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .checklist h3 { margin: 0; font-size: 16px; }
+    .checklist ul { margin: 0; padding-left: 18px; color: var(--tm-text-2); display: flex; flex-direction: column; gap: 9px; font-size: 13px; }
+
+    pre.code-block { margin: 0; background: #14171f; color: #e6edf3; padding: 16px 18px; border-radius: 10px; overflow-x: auto; font-family: var(--tm-font-mono); font-size: 12px; line-height: 1.65; }
+
+    .toast { position: fixed; bottom: 28px; left: 50%; transform: translate(-50%, 10px); background: rgba(24, 24, 24, 0.88); color: #fff; padding: 10px 16px; border-radius: 8px; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity 160ms ease, transform 160ms ease; z-index: 120; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 1080px) {
+      .doc-shell { grid-template-columns: 1fr; }
+      .doc-nav { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--tm-border); }
+      .doc-main { padding: 20px; }
+      .hero-kpis, .ramp, .swatch-grid, .two-col, .comp-grid, .mobile-stage { grid-template-columns: 1fr; }
+      .phone-frame, .phone-frame.compact { width: 100%; max-width: 390px; margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="doc-shell">
+    <aside class="doc-nav">
+      <div>
+        <a class="back-link" href="../index.html">← 返回规范总览</a>
+        <div class="nav-brand">
+          <span class="nav-badge">TD</span>
+          <div>
+            <div class="nav-title">TDesign Mobile 风格</div>
+            <div class="nav-sub">preset: tdesign-mobile</div>
+          </div>
+        </div>
+      </div>
+
+      <input class="tm-input" id="comp-search" placeholder="筛选组件（如 Cell / Sheet）" style="min-height:34px;padding:4px 10px;">
+
+      <div>
+        <div class="nav-group-label">Foundation 基础</div>
+        <nav class="nav-list">
+          <a class="active" href="#foundation-color">10 级腾讯蓝与灰阶 <span class="nav-count">10+</span></a>
+          <a href="#foundation-type">移动字阶与热区规范 <span class="nav-count">44px</span></a>
+          <a href="#foundation-icons">移动端线性 SVG 图标 <span class="nav-count">12</span></a>
+        </nav>
+
+        <div class="nav-group-label">官方 5 大组件分类</div>
+        <nav class="nav-list">
+          <a href="#cat-base">基础 Base <span class="nav-count">4</span></a>
+          <a href="#cat-nav">导航 Navigation <span class="nav-count">4</span></a>
+          <a href="#cat-form">表单 Form <span class="nav-count">6</span></a>
+          <a href="#cat-display">数据展示 Display <span class="nav-count">6</span></a>
+          <a href="#cat-feedback">反馈 Feedback <span class="nav-count">4</span></a>
+        </nav>
+
+        <div class="nav-group-label">双视口实机与接入</div>
+        <nav class="nav-list">
+          <a href="#mobile-templates">390/375px 3 范式 <span class="nav-count">Live</span></a>
+          <a href="#integration">AI 调用与契约文件</a>
+        </nav>
+      </div>
+
+      <div class="nav-meta">
+        对标：TDesign Mobile（MIT）<br>
+        推荐视口：390px / 375px<br>
+        配套：<code>tokens.css</code> · <code>tokens.json</code> · <code>AI_RULES.md</code>
+      </div>
+    </aside>
+
+    <main class="doc-main">
+      <header class="spec-hero">
+        <div class="hero-row">
+          <div>
+            <span class="hero-eyebrow">Official-Aligned Spec · App &amp; Mini-Program</span>
+            <h1>TDesign Mobile 风格 · 移动端完整规范</h1>
+            <p>
+              对标腾讯 TDesign Mobile 色彩、字阶、圆角与安全区体系，原生兼顾 C 端 App、移动 H5 与微信小程序体验。内置 5 大类 24 个高频组件与可切换 <code>390px / 375px</code> 的实机交互样板。
+            </p>
+          </div>
+          <div class="row">
+            <button class="tm-btn tm-btn-light tm-btn-round" type="button" onclick="openMobileDialog()">体验移动弹窗</button>
+            <button class="tm-btn tm-btn-primary tm-btn-round" type="button" id="copy-prompt-btn">复制 AI 调用提示词</button>
+          </div>
+        </div>
+        <div class="hero-kpis">
+          <div class="hero-kpi"><strong>#0052D9 · 10 级蓝</strong>官方品牌与 14 级灰阶</div>
+          <div class="hero-kpi"><strong>44px / 48px 热区</strong>单手触控与微信胶囊避让</div>
+          <div class="hero-kpi"><strong>5 大类 · 24 组件</strong>含步进器、评分、半屏弹层</div>
+          <div class="hero-kpi"><strong>390 / 375px 双视口</strong>3 套移动核心业务范式</div>
+        </div>
+      </header>
+
+      <!-- Foundation Color -->
+      <section class="section" id="foundation-color">
+        <div class="section-head">
+          <h2>Foundation · 官方 10 级腾讯蓝与语义色板</h2>
+          <span>点击色块复制 CSS 变量</span>
+        </div>
+        <div class="ramp" id="brand-ramp"></div>
+        <div class="swatch-grid">
+          <div class="swatch" data-token="var(--tm-success)"><div class="swatch-color" style="background:#2ba471;"></div><div class="swatch-info"><div class="swatch-name">成功 Success</div><div class="swatch-val">--tm-success · #2BA471</div></div></div>
+          <div class="swatch" data-token="var(--tm-warning)"><div class="swatch-color" style="background:#e37318;"></div><div class="swatch-info"><div class="swatch-name">提醒 Warning</div><div class="swatch-val">--tm-warning · #E37318</div></div></div>
+          <div class="swatch" data-token="var(--tm-error)"><div class="swatch-color" style="background:#d54941;"></div><div class="swatch-info"><div class="swatch-name">错误/价格 Error</div><div class="swatch-val">--tm-error · #D54941</div></div></div>
+          <div class="swatch" data-token="var(--tm-bg-page)"><div class="swatch-color" style="background:#f3f3f3;"></div><div class="swatch-info"><div class="swatch-name">页面底灰 Gray 1</div><div class="swatch-val">--tm-bg-page · #F3F3F3</div></div></div>
+        </div>
+      </section>
+
+      <!-- Foundation Type & Radius -->
+      <section class="section" id="foundation-type">
+        <div class="section-head">
+          <h2>Foundation · 移动端排印阶梯与圆角规范</h2>
+          <span>适配视网膜屏单手扫读</span>
+        </div>
+        <div class="two-col">
+          <div class="card-box">
+            <div class="card-box-head"><span>移动字阶 Specimen</span><span class="comp-en">10px – 36px</span></div>
+            <div class="card-box-body">
+              <div class="specimen-row"><span style="font-size:24px;font-weight:700;">¥168.00</span><span class="specimen-meta">24px / 700 / 重点价格数字</span></div>
+              <div class="specimen-row"><span style="font-size:18px;font-weight:700;">页面导航主标题</span><span class="specimen-meta">18px / 700 / --tm-fs-lg</span></div>
+              <div class="specimen-row"><span style="font-size:16px;font-weight:600;">卡片标题与主按钮文字</span><span class="specimen-meta">16px / 600 / --tm-fs-base</span></div>
+              <div class="specimen-row"><span style="font-size:14px;">列表正文、单元格标签与输入内容</span><span class="specimen-meta">14px / 400 / --tm-fs-sm</span></div>
+              <div class="specimen-row"><span style="font-size:12px;color:var(--tm-text-3);">时间、距离、辅助说明与 TabBar 文案</span><span class="specimen-meta">12px / 400 / --tm-fs-xs</span></div>
+            </div>
+          </div>
+          <div class="card-box">
+            <div class="card-box-head"><span>圆角梯度与安全热区</span><span class="comp-en">Radius &amp; Touch</span></div>
+            <div class="card-box-body" style="display:flex;flex-direction:column;gap:14px;">
+              <div class="row">
+                <span class="tm-tag" style="border-radius:3px;">3px 标签</span>
+                <span class="tm-tag tm-tag-brand" style="border-radius:6px;">6px 默认按钮</span>
+                <span class="tm-tag" style="border-radius:9px;">9px 中型容器</span>
+                <span class="tm-tag tm-tag-brand" style="border-radius:12px;">12px 分组白卡</span>
+                <span class="tm-tag" style="border-radius:999px;">999px 胶囊</span>
+              </div>
+              <div style="background:var(--tm-bg-page);border-radius:10px;padding:14px;font-size:13px;color:var(--tm-text-2);line-height:1.7;">
+                • 底部主操作按钮高度 <strong>44px</strong>，单元格 <code>Cell</code> 最小高度 <strong>48px</strong>。<br>
+                • 小程序顶部右上角预留 <strong>87 × 32px</strong> 系统胶囊安全区。<br>
+                • 弹窗半屏弹层顶部圆角 <strong>16px</strong>，方便拇指下拉或点遮罩关闭。
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Foundation Icons -->
+      <section class="section" id="foundation-icons">
+        <div class="section-head">
+          <h2>Foundation · 移动端离线线性 SVG 图标</h2>
+          <span>点击复制 SVG 源码</span>
+        </div>
+        <div class="icon-grid" id="icon-grid"></div>
+      </section>
+
+      <!-- Cat 1: Base & Nav -->
+      <section class="section" id="cat-base">
+        <div class="section-head">
+          <h2>基础与导航 · Base &amp; Navigation</h2>
+          <span>Button / Fab / Link / Navbar / Tabs / TabBar</span>
+        </div>
+        <div class="comp-grid" id="cat-nav">
+          <div class="comp-card" data-comp="button fab link 按钮 悬浮">
+            <div class="comp-head">
+              <div class="comp-title">按钮族与悬浮按钮 <span class="comp-en">Button &amp; Fab</span></div>
+              <div class="row" style="gap:6px;">
+                <button class="tm-btn tm-btn-sm" type="button" onclick="toggleCode(this)">代码</button>
+                <button class="tm-btn tm-btn-sm" type="button" onclick="copyCode(this)">复制</button>
+              </div>
+            </div>
+            <div class="comp-stage">
+              <div class="row">
+                <button class="tm-btn tm-btn-primary" type="button" onclick="showToast('主按钮点击')">主填充</button>
+                <button class="tm-btn tm-btn-light" type="button">浅底强调</button>
+                <button class="tm-btn tm-btn-outline" type="button">描边按钮</button>
+                <button class="tm-btn tm-btn-danger tm-btn-sm" type="button">警示</button>
+                <button class="tm-fab" type="button" aria-label="悬浮新建" onclick="showToast('点击悬浮 Fab')">+</button>
+              </div>
+              <button class="tm-btn tm-btn-primary tm-btn-round tm-btn-block" type="button" onclick="showToast('通栏提交')">通栏胶囊主按钮（44px）</button>
+            </div>
+            <pre class="comp-code">&lt;button class="tm-btn tm-btn-primary tm-btn-round tm-btn-block"&gt;通栏胶囊主按钮&lt;/button&gt;</pre>
+          </div>
+
+          <div class="comp-card" data-comp="navbar tabs 导航 标签 胶囊">
+            <div class="comp-head">
+              <div class="comp-title">导航栏与页签 <span class="comp-en">Navbar &amp; Tabs</span></div>
+              <div class="row" style="gap:6px;">
+                <button class="tm-btn tm-btn-sm" type="button" onclick="toggleCode(this)">代码</button>
+                <button class="tm-btn tm-btn-sm" type="button" onclick="copyCode(this)">复制</button>
+              </div>
+            </div>
+            <div class="comp-stage">
+              <div class="tm-navbar" style="border:1px solid var(--tm-border);border-radius:8px;">
+                <span style="font-weight:700;">服务详情</span>
+                <span class="wx-capsule"><span>•••</span><span class="sep"></span><span>◎</span></span>
+              </div>
+              <div class="tm-tabs" style="border:1px solid var(--tm-border);border-radius:8px;overflow:hidden;">
+                <button class="tm-tab active" type="button" onclick="switchMTab(this)">全部</button>
+                <button class="tm-tab" type="button" onclick="switchMTab(this)">待核销</button>
+                <button class="tm-tab" type="button" onclick="switchMTab(this)">已完成</button>
+              </div>
+            </div>
+            <pre class="comp-code">&lt;div class="tm-tabs"&gt;
+  &lt;button class="tm-tab active"&gt;全部&lt;/button&gt;
+  &lt;button class="tm-tab"&gt;待核销&lt;/button&gt;
+&lt;/div&gt;</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cat 3: Form -->
+      <section class="section" id="cat-form">
+        <div class="section-head">
+          <h2>表单录入 · Form</h2>
+          <span>Search / Input / Switch / Stepper / Rate / Picker</span>
+        </div>
+        <div class="comp-grid">
+          <div class="comp-card" data-comp="search input picker 搜索 输入">
+            <div class="comp-head">
+              <div class="comp-title">搜索栏与表单输入 <span class="comp-en">Search &amp; Input</span></div>
+              <div class="row" style="gap:6px;">
+                <button class="tm-btn tm-btn-sm" type="button" onclick="toggleCode(this)">代码</button>
+                <button class="tm-btn tm-btn-sm" type="button" onclick="copyCode(this)">复制</button>
+              </div>
+            </div>
+            <div class="comp-stage">
+              <div class="tm-search" style="background:#fff;border:1px solid var(--tm-border);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8b8b8b" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input placeholder="搜索门店、课程或体验活动" aria-label="示例搜索">
+              </div>
+              <input class="tm-input" placeholder="联系人姓名（必填）">
+            </div>
+            <pre class="comp-code">&lt;div class="tm-search"&gt;&lt;input placeholder="搜索关键词"&gt;&lt;/div&gt;</pre>
+          </div>
+
+          <div class="comp-card" data-comp="switch stepper rate 开关 步进器 评分">
+            <div class="comp-head">
+              <div class="comp-title">开关、步进器与评分 <span class="comp-en">Switch / Stepper / Rate</span></div>
+              <div class="row" style="gap:6px;">
+                <button class="tm-btn tm-btn-sm" type="button" onclick="toggleCode(this)">代码</button>
+                <button class="tm-btn tm-btn-sm" type="button" onclick="copyCode(this)">复制</button>
+              </div>
+            </div>
+            <div class="comp-stage">
+              <div class="tm-cell-group" style="border:1px solid var(--tm-border);">
+                <div class="tm-cell">
+                  <span>预约人数</span>
+                  <div class="tm-stepper">
+                    <button type="button" onclick="stepCount(-1)">−</button>
+                    <span id="demo-step-val">2</span>
+                    <button type="button" onclick="stepCount(1)">+</button>
+                  </div>
+                </div>
+                <div class="tm-cell">
+                  <span>服务满意度</span>
+                  <div class="tm-rate" id="demo-rate">
+                    <button type="button" class="on" data-v="1">★</button>
+                    <button type="button" class="on" data-v="2">★</button>
+                    <button type="button" class="on" data-v="3">★</button>
+                    <button type="button" class="on" data-v="4">★</button>
+                    <button type="button" data-v="5">★</button>
+                  </div>
+                </div>
+                <div class="tm-cell">
+                  <span>微信服务通知</span>
+                  <button class="tm-switch" type="button" role="switch" aria-checked="true" aria-label="服务通知" onclick="toggleMSwitch(this)"></button>
+                </div>
+              </div>
+            </div>
+            <pre class="comp-code">&lt;div class="tm-stepper"&gt;&lt;button&gt;−&lt;/button&gt;&lt;span&gt;2&lt;/span&gt;&lt;button&gt;+&lt;/button&gt;&lt;/div&gt;</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cat 4 & 5: Display & Feedback -->
+      <section class="section" id="cat-display">
+        <div class="section-head">
+          <h2>数据展示与反馈 · Display &amp; Feedback</h2>
+          <span>Cell / Tag / Badge / NoticeBar / Skeleton / Dialog / ActionSheet</span>
+        </div>
+        <div class="comp-grid" id="cat-feedback">
+          <div class="comp-card" data-comp="cell tag badge noticebar 单元格 公告栏">
+            <div class="comp-head">
+              <div class="comp-title">公告栏、标签与徽标 <span class="comp-en">NoticeBar / Tag / Badge</span></div>
+              <div class="row" style="gap:6px;">
+                <button class="tm-btn tm-btn-sm" type="button" onclick="toggleCode(this)">代码</button>
+                <button class="tm-btn tm-btn-sm" type="button" onclick="copyCode(this)">复制</button>
+              </div>
+            </div>
+            <div class="comp-stage">
+              <div class="tm-notice">周末体验场次紧张，建议提前 24 小时锁定席位。</div>
+              <div class="tm-notice warning">今日 18:00 后南山馆暂停入场维护，敬请留意。</div>
+              <div class="row">
+                <span class="tm-tag tm-tag-brand">热约</span>
+                <span class="tm-tag tm-tag-success">可退改</span>
+                <span class="tm-tag tm-tag-warning">仅剩 2 席</span>
+                <span class="tm-tag tm-tag-error">立减 ¥20</span>
+                <span class="tm-badge">9</span>
+                <span class="tm-badge">99+</span>
+              </div>
+            </div>
+            <pre class="comp-code">&lt;div class="tm-notice"&gt;建议提前 24 小时锁定席位。&lt;/div&gt;
+&lt;span class="tm-tag tm-tag-brand"&gt;热约&lt;/span&gt;</pre>
+          </div>
+
+          <div class="comp-card" data-comp="dialog actionsheet skeleton progress 弹窗 半屏弹层 骨架屏">
+            <div class="comp-head">
+              <div class="comp-title">反馈弹窗、进度与骨架屏 <span class="comp-en">Dialog / Progress / Skeleton</span></div>
+              <div class="row" style="gap:6px;">
+                <button class="tm-btn tm-btn-sm" type="button" onclick="toggleCode(this)">代码</button>
+                <button class="tm-btn tm-btn-sm" type="button" onclick="copyCode(this)">复制</button>
+              </div>
+            </div>
+            <div class="comp-stage">
+              <div class="row">
+                <button class="tm-btn tm-btn-primary tm-btn-sm" type="button" onclick="openMobileDialog()">打开移动 Dialog</button>
+                <button class="tm-btn tm-btn-light tm-btn-sm" type="button" onclick="showToast('预约信息已自动保存')">触发 Toast</button>
+              </div>
+              <div class="tm-progress-track"><div class="tm-progress-bar" style="width:68%;"></div></div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <div class="tm-skeleton" style="width:52%;"></div>
+                <div class="tm-skeleton" style="width:88%;"></div>
+              </div>
+            </div>
+            <pre class="comp-code">&lt;div class="tm-progress-track"&gt;&lt;div class="tm-progress-bar" style="width:68%;"&gt;&lt;/div&gt;&lt;/div&gt;</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mobile Live Templates -->
+      <section class="section" id="mobile-templates">
+        <div class="section-head">
+          <h2>390px / 375px 双视口实机交互样板（3 套核心范式）</h2>
+          <span>实时切换屏幕宽度与业务链路，测试单手触控与半屏弹层</span>
+        </div>
+
+        <div class="stage-toolbar">
+          <div class="seg-group" role="tablist" aria-label="切换移动端页面范式">
+            <button class="seg-btn active" type="button" data-mtab="discover">① 发现列表</button>
+            <button class="seg-btn" type="button" data-mtab="form">② 预约表单</button>
+            <button class="seg-btn" type="button" data-mtab="result">③ 结果与我的</button>
+          </div>
+          <div class="seg-group" role="group" aria-label="切换手机视口宽度">
+            <button class="seg-btn active" type="button" data-vw="390">390px 标准屏</button>
+            <button class="seg-btn" type="button" data-vw="375">375px 紧凑屏</button>
+          </div>
+        </div>
+
+        <div class="mobile-stage">
+          <div class="phone-frame" id="phone-frame" aria-label="移动端实机画框">
+            <div class="status-bar">
+              <span>09:41</span>
+              <span id="vw-indicator">390px · 5G</span>
+            </div>
+            <div class="tm-navbar">
+              <span style="font-size:16px;font-weight:700;" id="phone-title">轻行预约</span>
+              <span class="wx-capsule" aria-hidden="true"><span>•••</span><span class="sep"></span><span>◎</span></span>
+            </div>
+            <div class="phone-scroll" id="phone-body"></div>
+            <div class="tabbar" role="tablist" aria-label="底部导航">
+              <button type="button" class="active" data-tab="discover">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5.5-5.5 2 2-5.5z"/></svg>
+                <span>发现</span>
+              </button>
+              <button type="button" data-tab="form">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>
+                <span>预约单</span>
+              </button>
+              <button type="button" data-tab="result">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+                <span>我的</span>
+              </button>
+            </div>
+
+            <!-- ActionSheet -->
+            <div class="sheet-mask" id="booking-sheet">
+              <div class="sheet-box">
+                <div style="display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:16px;">
+                  <span id="sheet-title">选择预约时段</span>
+                  <button type="button" style="border:0;background:none;font-size:18px;cursor:pointer;" onclick="closeSheet()" aria-label="关闭弹层">✕</button>
+                </div>
+                <div style="font-size:13px;color:var(--tm-text-2);">支持开场前 2 小时免费改签或全额退款</div>
+                <div class="slot-list" id="slot-list">
+                  <button type="button" class="slot-chip active">今日 14:00</button>
+                  <button type="button" class="slot-chip">今日 16:30</button>
+                  <button type="button" class="slot-chip">明日 10:00</button>
+                </div>
+                <button class="tm-btn tm-btn-primary tm-btn-round tm-btn-block" type="button" id="confirm-booking-btn">确认锁定席位</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="checklist">
+            <h3>移动端原型验收要点（对标 TDesign Mobile）</h3>
+            <ul>
+              <li><strong>双视口防溢出</strong>：点击上方切换到 <code>375px 紧凑屏</code>，确认金刚区、卡片标题、价格与按钮均无折行错位或横向滚动。</li>
+              <li><strong>无 Emoji 统一图标</strong>：底部 TabBar、搜索栏、金刚区统一采用 <code>1.8px</code> 描边的离线线性 SVG，跨 iOS / Android 渲染完全一致。</li>
+              <li><strong>半屏弹层优先</strong>：预约时段、SKU 规格、筛选器统一用底部滑出的 <code>ActionSheet</code> 承接，点击遮罩即可关闭收回。</li>
+              <li><strong>小程序右上角避让</strong>：顶栏保留 <code>87 × 32px</code> 胶囊区域，避免在该位置堆叠分享或收藏图标。</li>
+              <li><strong>闭环结果反馈</strong>：提交预约后平滑落入 <code>Result</code> 结果态或订单列表，提供清晰下一步入口。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="integration">
+        <div class="section-head">
+          <h2>AI 调用与契约文件</h2>
+          <span>配套 tokens.css + tokens.json + AI_RULES.md</span>
+        </div>
+        <pre class="code-block">&lt;!-- 1. 复制 assets/design-systems/tdesign-mobile/tokens.css 到 prototype/assets/design-tokens.css --&gt;
+&lt;link rel="stylesheet" href="../assets/design-tokens.css"&gt;
+
+&lt;!-- 2. 在 prototype.json 声明移动端视口，并在 page-specs/*.json 登记引用 --&gt;
+"viewport": { "kind": "mobile", "width": 390, "height": 844 },
+"designSystemRefs": ["assets/design-tokens.css (preset: tdesign-mobile)"]</pre>
+      </section>
+    </main>
+  </div>
+
+  <!-- Mobile Dialog -->
+  <div class="dialog-mask" id="mobile-dialog" role="dialog" aria-modal="true">
+    <div class="mobile-dialog">
+      <div class="mobile-dialog-body">
+        <div style="font-size:17px;font-weight:700;margin-bottom:8px;">确认取消本次预约？</div>
+        <div style="font-size:14px;color:var(--tm-text-2);">距开场超过 2 小时，取消后费用将原路退回至支付账户。</div>
+      </div>
+      <div class="mobile-dialog-actions">
+        <button type="button" onclick="closeMobileDialog()">暂不取消</button>
+        <button type="button" onclick="closeMobileDialog();showToast('已确认取消并原路退款')">确认取消</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const brandSteps = [
+      ['1', '#F2F3FF', '#001A57'], ['2', '#D9E1FF', '#001A57'], ['3', '#B5C7FF', '#001A57'],
+      ['4', '#8EABFF', '#001A57'], ['5', '#618DFF', '#FFFFFF'], ['6', '#366EF4', '#FFFFFF'],
+      ['7 ★', '#0052D9', '#FFFFFF'], ['8', '#003CAB', '#FFFFFF'], ['9', '#002A7C', '#FFFFFF'], ['10', '#001A57', '#FFFFFF']
+    ];
+    document.getElementById('brand-ramp').innerHTML = brandSteps.map(([s, hex, fg]) => `
+      <div class="ramp-cell" style="background:${hex};color:${fg};" data-token="var(--tm-brand-${s.split(' ')[0]})">
+        <strong>brand-${s}</strong><code>${hex}</code>
+      </div>
+    `).join('');
+
+    const mIcons = [
+      ['compass', '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5.5-5.5 2 2-5.5z"/>'],
+      ['calendar', '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/>'],
+      ['user', '<circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/>'],
+      ['map-pin', '<path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/>'],
+      ['scan', '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/>'],
+      ['ticket', '<path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1.5a1.5 1.5 0 0 0 0 3V15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1.5a1.5 1.5 0 0 0 0-3z"/>'],
+      ['heart', '<path d="M12 20.5s-7-4.6-9-8.7C1.5 8.6 3.7 5 7.2 5c2 0 3.6 1.1 4.8 2.7C13.2 6.1 14.8 5 16.8 5c3.5 0 5.7 3.6 4.2 6.8-2 4.1-9 8.7-9 8.7z"/>'],
+      ['share', '<path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/>'],
+      ['message', '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'],
+      ['clock', '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],
+      ['check-circle', '<circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.8-5.2"/>'],
+      ['chevron-right', '<path d="m9 6 6 6-6 6"/>']
+    ];
+    document.getElementById('icon-grid').innerHTML = mIcons.map(([name, path]) => {
+      const svg = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`;
+      return `<button class="icon-tile" type="button" data-svg="${svg.replace(/"/g, '&quot;')}">${svg}<span>${name}</span></button>`;
+    }).join('');
+
+    const services = [
+      { id: 's1', name: '精品手冲咖啡品鉴课', cat: '体验', tag: '周末热约', meta: '距你 1.2km · 剩余 4 席', price: 128 },
+      { id: 's2', name: '城市共享自习室 · 静音卡座', cat: '空间', tag: '即约即用', meta: '距你 650m · 24h 开放', price: 39 },
+      { id: 's3', name: '一对一网球入门私教体验', cat: '运动', tag: '新客立减', meta: '距你 2.1km · 含拍与场地', price: 168 }
+    ];
+    let phoneTab = 'discover';
+    let activeCat = '全部';
+    let selectedService = services[0];
+    let selectedSlot = '今日 14:00';
+    let bookingCount = 1;
+    let demoStep = 2;
+
+    const toastEl = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2100);
+    }
+
+    window.toggleCode = (btn) => btn.closest('.comp-card').querySelector('.comp-code').classList.toggle('open');
+    window.copyCode = async (btn) => {
+      const text = btn.closest('.comp-card').querySelector('.comp-code').textContent;
+      try { await navigator.clipboard.writeText(text); } catch {}
+      showToast('已复制组件 HTML 代码片段');
+    };
+    window.switchMTab = (el) => {
+      el.parentElement.querySelectorAll('.tm-tab').forEach((t) => t.classList.remove('active'));
+      el.classList.add('active');
+    };
+    window.toggleMSwitch = (el) => {
+      const checked = el.getAttribute('aria-checked') === 'true';
+      el.setAttribute('aria-checked', String(!checked));
+      showToast(!checked ? '已开启通知' : '已关闭通知');
+    };
+    window.stepCount = (delta) => {
+      demoStep = Math.max(1, Math.min(9, demoStep + delta));
+      document.getElementById('demo-step-val').textContent = demoStep;
+    };
+    document.querySelectorAll('#demo-rate button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = Number(btn.dataset.v);
+        document.querySelectorAll('#demo-rate button').forEach((b) => b.classList.toggle('on', Number(b.dataset.v) <= val));
+        showToast(`已评分 ${val} 星`);
+      });
+    });
+
+    const dialogMask = document.getElementById('mobile-dialog');
+    window.openMobileDialog = () => dialogMask.classList.add('open');
+    window.closeMobileDialog = () => dialogMask.classList.remove('open');
+    dialogMask.addEventListener('click', (e) => { if (e.target === dialogMask) closeMobileDialog(); });
+
+    const sheet = document.getElementById('booking-sheet');
+    window.openBooking = (id) => {
+      selectedService = services.find((s) => s.id === id) || services[0];
+      document.getElementById('sheet-title').textContent = selectedService.name;
+      sheet.classList.add('open');
+    };
+    window.closeSheet = () => sheet.classList.remove('open');
+    sheet.addEventListener('click', (e) => { if (e.target === sheet) closeSheet(); });
+
+    document.querySelectorAll('#slot-list .slot-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('#slot-list .slot-chip').forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        selectedSlot = chip.textContent;
+      });
+    });
+
+    document.getElementById('confirm-booking-btn').addEventListener('click', () => {
+      closeSheet();
+      phoneTab = 'result';
+      renderPhone();
+      showToast(`已锁定「${selectedService.name}」${selectedSlot}`);
+    });
+
+    function renderPhone() {
+      const body = document.getElementById('phone-body');
+      const title = document.getElementById('phone-title');
+      document.querySelectorAll('.tabbar button').forEach((b) => b.classList.toggle('active', b.dataset.tab === phoneTab));
+      document.querySelectorAll('[data-mtab]').forEach((b) => b.classList.toggle('active', b.dataset.mtab === phoneTab));
+
+      if (phoneTab === 'discover') {
+        title.textContent = '轻行预约';
+        const filtered = activeCat === '全部' ? services : services.filter((s) => s.cat === activeCat);
+        const catIcons = {
+          '全部': '<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>',
+          '体验': '<circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/>',
+          '空间': '<path d="M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>',
+          '运动': '<circle cx="12" cy="12" r="8"/><path d="M5.6 5.6c3.5 3.5 9.3 3.5 12.8 0M5.6 18.4c3.5-3.5 9.3-3.5 12.8 0"/>'
+        };
+        body.innerHTML = `
+          <div class="tm-search" style="background:#fff;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8b8b8b" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input placeholder="搜索课程、空间或运动场馆" aria-label="手机内搜索">
+          </div>
+          <div class="hero-banner">
+            <div><h3>城市轻体验 · 本周上新</h3><p>随时预约，开场前 2 小时无忧退改</p></div>
+            <span class="tm-tag" style="background:rgba(255,255,255,0.22);color:#fff;">精选 12 项</span>
+          </div>
+          <div class="quick-grid">
+            ${['全部', '体验', '空间', '运动'].map((c) => `
+              <button class="quick-item" type="button" onclick="setCat('${c}')">
+                <span class="quick-icon" style="${activeCat === c ? 'background:var(--tm-brand);color:#fff;' : ''}">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">${catIcons[c]}</svg>
+                </span>
+                <span style="${activeCat === c ? 'color:var(--tm-brand);font-weight:600;' : ''}">${c}</span>
+              </button>
+            `).join('')}
+          </div>
+          ${filtered.map((s) => `
+            <article class="service-card">
+              <div class="service-top">
+                <div><h4 class="service-title">${s.name}</h4><div class="service-meta" style="margin-top:4px;">${s.meta}</div></div>
+                <span class="tm-tag tm-tag-brand">${s.tag}</span>
+              </div>
+              <div class="service-foot">
+                <div class="price">¥${s.price} <small style="font-size:11px;font-weight:400;color:var(--tm-text-3);">/ 次</small></div>
+                <button class="tm-btn tm-btn-primary tm-btn-round tm-btn-sm" type="button" onclick="openBooking('${s.id}')">立即预约</button>
+              </div>
+            </article>
+          `).join('')}
+        `;
+      } else if (phoneTab === 'form') {
+        title.textContent = '确认预约信息';
+        body.innerHTML = `
+          <div class="tm-notice">已选项目：${selectedService.name}</div>
+          <div class="tm-cell-group">
+            <div class="tm-cell" style="cursor:pointer;" onclick="openBooking('${selectedService.id}')">
+              <span>预约时段</span><span class="tm-cell-note" style="color:var(--tm-brand);font-weight:600;">${selectedSlot} ›</span>
+            </div>
+            <div class="tm-cell">
+              <span>预约人数</span>
+              <div class="tm-stepper">
+                <button type="button" onclick="changeBookingCount(-1)">−</button>
+                <span>${bookingCount}</span>
+                <button type="button" onclick="changeBookingCount(1)">+</button>
+              </div>
+            </div>
+            <div class="tm-cell">
+              <span>开场前提醒</span>
+              <button class="tm-switch" type="button" role="switch" aria-checked="true" onclick="toggleMSwitch(this)"></button>
+            </div>
+          </div>
+          <div class="service-card">
+            <div style="font-weight:600;">联系人与备注</div>
+            <input class="tm-input" value="周安" aria-label="联系人">
+            <input class="tm-input" placeholder="选填：如偏好靠窗座位" aria-label="备注">
+          </div>
+          <div class="service-card" style="margin-top:auto;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="color:var(--tm-text-2);">合计实付</span>
+              <span class="price">¥${selectedService.price * bookingCount}</span>
+            </div>
+            <button class="tm-btn tm-btn-primary tm-btn-round tm-btn-block" type="button" onclick="phoneTab='result';renderPhone();showToast('预约提交成功')">提交预约</button>
+          </div>
+        `;
+      } else {
+        title.textContent = '预约结果';
+        body.innerHTML = `
+          <div class="service-card" style="align-items:center;text-align:center;padding:28px 18px;">
+            <div style="width:52px;height:52px;border-radius:50%;background:var(--tm-success-light);color:var(--tm-success);display:grid;place-items:center;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>
+            </div>
+            <div style="font-size:18px;font-weight:700;">预约成功，已生成核销码</div>
+            <div class="service-meta">${selectedService.name} · ${selectedSlot}（${bookingCount} 人）</div>
+            <div style="width:100%;display:flex;gap:10px;margin-top:8px;">
+              <button class="tm-btn tm-btn-light tm-btn-round" style="flex:1;" type="button" onclick="openMobileDialog()">取消预约</button>
+              <button class="tm-btn tm-btn-primary tm-btn-round" style="flex:1;" type="button" onclick="phoneTab='discover';renderPhone()">返回发现</button>
+            </div>
+          </div>
+          <div class="tm-cell-group">
+            <div class="tm-cell"><span>我的权益券</span><span class="tm-cell-note"><span class="tm-tag tm-tag-error">2 张可用</span> ›</span></div>
+            <div class="tm-cell"><span>常用服务门店</span><span class="tm-cell-note">南山科技园店 ›</span></div>
+            <div class="tm-cell"><span>联系在线客服</span><span class="tm-cell-note">›</span></div>
+          </div>
+        `;
+      }
+    }
+
+    window.setCat = (cat) => { activeCat = cat; renderPhone(); };
+    window.changeBookingCount = (d) => { bookingCount = Math.max(1, Math.min(6, bookingCount + d)); renderPhone(); };
+
+    document.querySelectorAll('.tabbar button').forEach((b) => b.addEventListener('click', () => { phoneTab = b.dataset.tab; renderPhone(); }));
+    document.querySelectorAll('[data-mtab]').forEach((b) => b.addEventListener('click', () => { phoneTab = b.dataset.mtab; renderPhone(); }));
+    document.querySelectorAll('[data-vw]').forEach((b) => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('[data-vw]').forEach((x) => x.classList.remove('active'));
+        b.classList.add('active');
+        const is375 = b.dataset.vw === '375';
+        document.getElementById('phone-frame').classList.toggle('compact', is375);
+        document.getElementById('vw-indicator').textContent = `${b.dataset.vw}px · 5G`;
+      });
+    });
+
+    document.getElementById('comp-search').addEventListener('input', (e) => {
+      const kw = e.target.value.trim().toLowerCase();
+      document.querySelectorAll('.comp-card').forEach((card) => {
+        const hay = (card.dataset.comp + ' ' + card.querySelector('.comp-title').textContent).toLowerCase();
+        card.style.display = !kw || hay.includes(kw) ? '' : 'none';
+      });
+    });
+    document.querySelectorAll('[data-token]').forEach((el) => el.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(el.dataset.token); } catch {}
+      showToast(`已复制 Token：${el.dataset.token}`);
+    }));
+    document.querySelectorAll('.icon-tile').forEach((el) => el.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(el.dataset.svg); } catch {}
+      showToast(`已复制 SVG 图标：${el.textContent.trim()}`);
+    }));
+    document.getElementById('copy-prompt-btn').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText('使用内置设计规范 tdesign-mobile（assets/design-systems/tdesign-mobile/spec.html 与 AI_RULES.md）制作 390px 移动端 App/小程序原型。'); } catch {}
+      showToast('已复制 AI 调用提示词');
+    });
+    document.querySelectorAll('.nav-list a').forEach((a) => a.addEventListener('click', () => {
+      document.querySelectorAll('.nav-list a').forEach((n) => n.classList.remove('active'));
+      a.classList.add('active');
+    }));
+
+    renderPhone();
+  </script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+/* ==========================================================================
+   Semi Design Style · Official-Aligned Modern Workspace Design System CSS
+   Preset ID: semi-workspace (v1.1)
+   Inspired by ByteDance Semi Design (MIT License)
+   Supports official [theme-mode="dark"] & [data-theme="dark"]
+   Pure offline CSS — system fonts, zero external CDN dependencies
+   ========================================================================== */
+
+:root {
+  /* Brand Palette */
+  --sw-primary: #0064fa;
+  --sw-primary-hover: #0052d4;
+  --sw-primary-active: #0042ad;
+  --sw-primary-light: rgba(0, 100, 250, 0.1);
+  --sw-primary-light-hover: rgba(0, 100, 250, 0.16);
+
+  /* Semantic Colors */
+  --sw-success: #3bb346;
+  --sw-success-light: rgba(59, 179, 70, 0.12);
+  --sw-warning: #fc8800;
+  --sw-warning-light: rgba(252, 136, 0, 0.12);
+  --sw-danger: #f93920;
+  --sw-danger-light: rgba(249, 57, 32, 0.12);
+  --sw-purple: #7c3aed;
+  --sw-purple-light: rgba(124, 58, 237, 0.12);
+
+  /* Official Semi Neutral Text (--semi-color-text-0..3) */
+  --sw-text-0: #1c1f23;
+  --sw-text-1: rgba(28, 31, 35, 0.8);
+  --sw-text-2: rgba(28, 31, 35, 0.62);
+  --sw-text-3: rgba(28, 31, 35, 0.35);
+
+  /* Official Semi Surface Elevation (--semi-color-bg-0..4) */
+  --sw-bg-0: #ffffff;
+  --sw-bg-1: #f9fafb;
+  --sw-bg-2: #f4f5f7;
+  --sw-bg-3: #ffffff;
+  --sw-bg-4: #ffffff;
+
+  /* Official Semi Fill Scale (--semi-color-fill-0..2) */
+  --sw-fill-0: rgba(46, 50, 56, 0.05);
+  --sw-fill-1: rgba(46, 50, 56, 0.09);
+  --sw-fill-2: rgba(46, 50, 56, 0.13);
+  --sw-border: rgba(28, 31, 35, 0.08);
+  --sw-border-strong: rgba(28, 31, 35, 0.16);
+
+  /* Typography */
+  --sw-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --sw-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Official Semi Radius Scale (3 / 6 / 12 / 9999) */
+  --sw-radius-sm: 3px;
+  --sw-radius-md: 6px;
+  --sw-radius-lg: 12px;
+  --sw-radius-pill: 9999px;
+
+  /* Elevation & Focus */
+  --sw-shadow-sm: 0 1px 2px rgba(28, 31, 35, 0.04);
+  --sw-shadow-elevated: 0 4px 14px rgba(28, 31, 35, 0.09), 0 0 1px rgba(28, 31, 35, 0.12);
+  --sw-focus-ring: 0 0 0 2px rgba(0, 100, 250, 0.24);
+
+  /* Motion */
+  --sw-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --sw-duration: 150ms;
+}
+
+:root[theme-mode="dark"], :root[data-theme="dark"] {
+  --sw-primary: #3b82f6;
+  --sw-primary-hover: #60a5fa;
+  --sw-primary-active: #2563eb;
+  --sw-primary-light: rgba(59, 130, 246, 0.18);
+  --sw-primary-light-hover: rgba(59, 130, 246, 0.26);
+
+  --sw-text-0: #f9f9f9;
+  --sw-text-1: rgba(249, 249, 249, 0.82);
+  --sw-text-2: rgba(249, 249, 249, 0.6);
+  --sw-text-3: rgba(249, 249, 249, 0.35);
+
+  /* Official Semi Dark Surface (#16161A base) */
+  --sw-bg-0: #16161a;
+  --sw-bg-1: #101014;
+  --sw-bg-2: #1f2026;
+  --sw-bg-3: #262830;
+  --sw-bg-4: #2d3039;
+
+  --sw-fill-0: rgba(255, 255, 255, 0.08);
+  --sw-fill-1: rgba(255, 255, 255, 0.13);
+  --sw-fill-2: rgba(255, 255, 255, 0.18);
+  --sw-border: rgba(255, 255, 255, 0.09);
+  --sw-border-strong: rgba(255, 255, 255, 0.17);
+  --sw-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.32);
+  --sw-shadow-elevated: 0 10px 28px rgba(0, 0, 0, 0.48), 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+/* ==================== 1. Base & Buttons ==================== */
+.sw-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--sw-radius-md);
+  border: 1px solid transparent;
+  background: var(--sw-fill-0);
+  color: var(--sw-text-0);
+  font-family: var(--sw-font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--sw-duration) var(--sw-ease), color var(--sw-duration), border-color var(--sw-duration);
+}
+.sw-btn:hover { background: var(--sw-fill-1); }
+.sw-btn:focus-visible { outline: none; box-shadow: var(--sw-focus-ring); }
+.sw-btn-solid { background: var(--sw-primary); color: #fff; }
+.sw-btn-solid:hover { background: var(--sw-primary-hover); }
+.sw-btn-light { background: var(--sw-primary-light); color: var(--sw-primary); }
+.sw-btn-light:hover { background: var(--sw-primary-light-hover); }
+.sw-btn-outline { background: transparent; border-color: var(--sw-border-strong); color: var(--sw-text-1); }
+.sw-btn-outline:hover { background: var(--sw-fill-0); }
+.sw-btn-borderless { background: transparent; color: var(--sw-text-2); }
+.sw-btn-borderless:hover { background: var(--sw-fill-0); color: var(--sw-text-0); }
+.sw-btn-danger { background: var(--sw-danger); color: #fff; }
+.sw-btn-sm { height: 26px; padding: 0 9px; font-size: 12px; }
+
+/* ==================== 2. Navigation & Segmented ==================== */
+.sw-tabs { display: flex; gap: 20px; border-bottom: 1px solid var(--sw-border); }
+.sw-tab {
+  position: relative;
+  padding: 9px 0;
+  border: 0;
+  background: transparent;
+  color: var(--sw-text-2);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.sw-tab:hover { color: var(--sw-text-0); }
+.sw-tab.active { color: var(--sw-primary); font-weight: 600; }
+.sw-tab.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--sw-primary); border-radius: 2px; }
+
+.sw-segmented { display: inline-flex; padding: 3px; border-radius: var(--sw-radius-md); background: var(--sw-fill-0); gap: 2px; }
+.sw-segmented button { border: 0; background: transparent; color: var(--sw-text-2); font-size: 12px; font-weight: 500; padding: 4px 11px; border-radius: 4px; cursor: pointer; }
+.sw-segmented button.active { background: var(--sw-bg-0); color: var(--sw-text-0); font-weight: 600; box-shadow: var(--sw-shadow-sm); }
+
+/* ==================== 3. Inputs & Controls ==================== */
+.sw-input, .sw-select {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--sw-radius-md);
+  border: 1px solid transparent;
+  background: var(--sw-fill-0);
+  color: var(--sw-text-0);
+  font-family: var(--sw-font-sans);
+  font-size: 13px;
+  transition: background var(--sw-duration), border-color var(--sw-duration), box-shadow var(--sw-duration);
+}
+.sw-input:hover, .sw-select:hover { background: var(--sw-fill-1); }
+.sw-input:focus, .sw-select:focus { outline: none; background: var(--sw-bg-0); border-color: var(--sw-primary); box-shadow: var(--sw-focus-ring); }
+
+.sw-tag-input {
+  min-height: 34px;
+  padding: 4px 8px;
+  border-radius: var(--sw-radius-md);
+  background: var(--sw-fill-0);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.sw-radio-card {
+  border: 1px solid var(--sw-border);
+  border-radius: var(--sw-radius-md);
+  padding: 10px 12px;
+  background: var(--sw-bg-0);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: border-color var(--sw-duration), background var(--sw-duration);
+}
+.sw-radio-card.active { border-color: var(--sw-primary); background: var(--sw-primary-light); }
+
+.sw-switch {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--sw-fill-2);
+  cursor: pointer;
+  transition: background var(--sw-duration);
+}
+.sw-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform var(--sw-duration) var(--sw-ease);
+}
+.sw-switch[aria-checked="true"] { background: var(--sw-success); }
+.sw-switch[aria-checked="true"]::after { transform: translateX(18px); }
+
+/* ==================== 4. Display & Feedback ==================== */
+.sw-card { background: var(--sw-bg-0); border: 1px solid var(--sw-border); border-radius: var(--sw-radius-lg); box-shadow: var(--sw-shadow-sm); }
+
+.sw-tag { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: var(--sw-radius-sm); font-size: 12px; font-weight: 500; background: var(--sw-fill-0); color: var(--sw-text-1); }
+.sw-tag-pill { border-radius: var(--sw-radius-pill); }
+.sw-tag-blue { background: var(--sw-primary-light); color: var(--sw-primary); }
+.sw-tag-green { background: var(--sw-success-light); color: var(--sw-success); }
+.sw-tag-orange { background: var(--sw-warning-light); color: var(--sw-warning); }
+.sw-tag-red { background: var(--sw-danger-light); color: var(--sw-danger); }
+.sw-tag-purple { background: var(--sw-purple-light); color: var(--sw-purple); }
+
+.sw-progress { height: 6px; border-radius: 99px; background: var(--sw-fill-1); overflow: hidden; }
+.sw-progress > i { display: block; height: 100%; border-radius: 99px; background: var(--sw-primary); }
+
+.sw-avatar { width: 26px; height: 26px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 11px; font-weight: 700; color: #fff; border: 2px solid var(--sw-bg-0); }
+
+.sw-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--sw-radius-md);
+  background: var(--sw-primary-light);
+  color: var(--sw-text-0);
+  font-size: 13px;
+}
+.sw-banner.warning { background: var(--sw-warning-light); }
+
+.sw-collapse { border: 1px solid var(--sw-border); border-radius: var(--sw-radius-md); background: var(--sw-bg-0); overflow: hidden; }
+.sw-collapse summary { padding: 10px 14px; font-weight: 600; font-size: 13px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; }
+.sw-collapse summary::-webkit-details-marker { display: none; }
+.sw-collapse-body { padding: 0 14px 12px; font-size: 13px; color: var(--sw-text-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

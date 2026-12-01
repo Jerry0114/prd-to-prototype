@@ -1,0 +1,811 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "weekend-app-demo",
+  "pageId": "trips",
+  "title": "我的行程",
+  "purpose": "承接预约成功，让用户查看即将出发的体验、集合安排和准备清单；需要时取消预约，形成可验证的业务闭环。",
+  "requirementRefs": [
+    "REQ-004",
+    "REQ-005",
+    "REQ-006",
+    "REQ-007",
+    "REQ-008",
+    "REQ-009",
+    "REQ-010"
+  ],
+  "viewport": {
+    "kind": "mobile",
+    "width": 390,
+    "height": 844
+  },
+  "informationPriority": [
+    "行程页头部",
+    "行程筛选",
+    "预约成功反馈",
+    "预约行程列表",
+    "底部导航",
+    "预约信息",
+    "集合安排",
+    "行程装备清单",
+    "取消预约入口",
+    "取消确认"
+  ],
+  "sections": [
+    {
+      "id": "trips-heading",
+      "title": "行程页头部",
+      "component": "section",
+      "contentRule": "展示我的小小出走与短说明。"
+    },
+    {
+      "id": "trip-filters",
+      "title": "行程筛选",
+      "component": "section",
+      "contentRule": "固定全部/待出发/已取消；待出发对应 reserved。"
+    },
+    {
+      "id": "booking-success",
+      "title": "预约成功反馈",
+      "component": "section",
+      "contentRule": "从成功提交进入时定位新记录并展示一次确认反馈。"
+    },
+    {
+      "id": "trip-list",
+      "title": "预约行程列表",
+      "component": "section",
+      "contentRule": "按创建时间降序，卡片展示活动图、日期、人数、金额、状态和编号；初始化一条湖畔预约。"
+    },
+    {
+      "id": "bottom-navigation",
+      "title": "底部导航",
+      "component": "section",
+      "contentRule": "发现与行程双入口，当前为行程。"
+    },
+    {
+      "id": "trip-information",
+      "title": "预约信息",
+      "component": "section",
+      "contentRule": "展示预约状态、活动、日期、集合时间、人数、金额和唯一编号。"
+    },
+    {
+      "id": "trip-meeting",
+      "title": "集合安排",
+      "component": "section",
+      "contentRule": "展示本活动虚构集合点和提前到达提醒，不含真实地点坐标或联系人。"
+    },
+    {
+      "id": "trip-equipment",
+      "title": "行程装备清单",
+      "component": "section",
+      "contentRule": "按活动读取独立准备清单，方便出发前核对。"
+    },
+    {
+      "id": "trip-cancel",
+      "title": "取消预约入口",
+      "component": "section",
+      "contentRule": "仅已预约记录显示取消按钮，已取消保留记录且无再次取消入口。"
+    },
+    {
+      "id": "cancel-confirm",
+      "title": "取消确认",
+      "component": "section",
+      "contentRule": "说明活动、日期、人数与取消结果，提供保留预约和确定取消。"
+    }
+  ],
+  "fields": [
+    {
+      "id": "trip-filter",
+      "label": "行程状态",
+      "dataRule": "默认 all，选项 all/reserved/cancelled。",
+      "controlType": "select",
+      "requirementRefs": [
+        "REQ-005"
+      ],
+      "options": [
+        {
+          "value": "all",
+          "label": "all"
+        },
+        {
+          "value": "reserved",
+          "label": "reserved"
+        },
+        {
+          "value": "cancelled",
+          "label": "cancelled"
+        }
+      ],
+      "moduleId": "trip-filters"
+    }
+  ],
+  "actions": [
+    {
+      "id": "filter-trips",
+      "label": "行程筛选",
+      "trigger": "点击行程筛选",
+      "result": "展示符合状态的预约。",
+      "failure": "保持当前内容与输入，提示原因并允许重试。",
+      "logic": [
+        "展示符合状态的预约。",
+        "本地读取或原子写入，保存成功后才更新结果；不请求外部服务。"
+      ],
+      "requirementRefs": [
+        "REQ-005"
+      ],
+      "targetPageId": null,
+      "moduleId": "trip-filters"
+    },
+    {
+      "id": "open-trip",
+      "label": "查看行程",
+      "trigger": "点击查看行程",
+      "result": "打开选定预约的详情。",
+      "failure": "保持当前内容与输入，提示原因并允许重试。",
+      "logic": [
+        "打开选定预约的详情。",
+        "本地读取或原子写入，保存成功后才更新结果；不请求外部服务。"
+      ],
+      "requirementRefs": [
+        "REQ-005"
+      ],
+      "targetPageId": null,
+      "moduleId": "trip-list"
+    },
+    {
+      "id": "back-discover",
+      "label": "发现",
+      "trigger": "点击发现",
+      "result": "回到发现。",
+      "failure": "保持当前内容与输入，提示原因并允许重试。",
+      "logic": [
+        "回到发现。",
+        "本地读取或原子写入，保存成功后才更新结果；不请求外部服务。"
+      ],
+      "requirementRefs": [
+        "REQ-006"
+      ],
+      "targetPageId": "discover",
+      "moduleId": "bottom-navigation"
+    },
+    {
+      "id": "request-cancel",
+      "label": "取消预约",
+      "trigger": "点击取消预约",
+      "result": "打开带活动与场次信息的二次确认。",
+      "failure": "保持当前内容与输入，提示原因并允许重试。",
+      "logic": [
+        "打开带活动与场次信息的二次确认。",
+        "本地读取或原子写入，保存成功后才更新结果；不请求外部服务。"
+      ],
+      "requirementRefs": [
+        "REQ-005"
+      ],
+      "targetPageId": null,
+      "moduleId": "trip-cancel"
+    },
+    {
+      "id": "confirm-cancel",
+      "label": "确定取消",
+      "trigger": "点击确定取消",
+      "result": "取消该预约并归还名额。",
+      "failure": "保持当前内容与输入，提示原因并允许重试。",
+      "logic": [
+        "取消该预约并归还名额。",
+        "本地读取或原子写入，保存成功后才更新结果；不请求外部服务。"
+      ],
+      "requirementRefs": [
+        "REQ-005"
+      ],
+      "targetPageId": null,
+      "moduleId": "cancel-confirm"
+    }
+  ],
+  "states": [
+    {
+      "id": "normal",
+      "applicable": true,
+      "description": "显示当前页面的业务内容与主要操作。"
+    },
+    {
+      "id": "empty",
+      "applicable": true,
+      "description": "无匹配体验、有效活动、可用场次或行程记录时保留导航和恢复入口。"
+    },
+    {
+      "id": "error",
+      "applicable": true,
+      "description": "本地读取或保存失败时提示重试；失败不产生成功结果，不丢失当前输入。"
+    },
+    {
+      "id": "loading",
+      "applicable": false,
+      "description": "本地同步读取，不单独展示加载状态。"
+    },
+    {
+      "id": "forbidden",
+      "applicable": false,
+      "description": "虚构公开案例不包含登录权限模型。"
+    },
+    {
+      "id": "expired",
+      "applicable": false,
+      "description": "固定演示时间线，不根据系统日期失效。"
+    }
+  ],
+  "annotations": [
+    {
+      "id": "trips-note-1",
+      "title": "行程页头部",
+      "scope": "module",
+      "moduleId": "trips-heading",
+      "content": "展示内容\n展示我的小小出走与短说明。",
+      "requirementRefs": [
+        "REQ-005"
+      ],
+      "covers": [
+        "section:trips-heading"
+      ],
+      "requiredDimensions": [
+        "content"
+      ],
+      "ruleSources": [
+        {
+          "dimension": "content",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-005"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        }
+      ],
+      "anchor": {
+        "anchorId": "trips-heading",
+        "offset": {
+          "x": 8,
+          "y": 8
+        },
+        "fallback": {
+          "x": 8,
+          "y": 10,
+          "coordinateSpace": "reference-viewport-percent"
+        },
+        "bindingStatus": "bound"
+      }
+    },
+    {
+      "id": "trips-note-2",
+      "title": "行程筛选",
+      "scope": "module",
+      "moduleId": "trip-filters",
+      "content": "展示内容\n固定全部/待出发/已取消；待出发对应 reserved。\n\n交互逻辑\n点击筛选列表并保存；无结果保留筛选与去发现入口。",
+      "requirementRefs": [
+        "REQ-005"
+      ],
+      "covers": [
+        "section:trip-filters",
+        "field:trip-filter",
+        "action:filter-trips"
+      ],
+      "requiredDimensions": [
+        "content",
+        "interaction"
+      ],
+      "ruleSources": [
+        {
+          "dimension": "content",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-005"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "interaction",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-005"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        }
+      ],
+      "anchor": {
+        "anchorId": "trip-filters",
+        "offset": {
+          "x": 8,
+          "y": 8
+        },
+        "fallback": {
+          "x": 8,
+          "y": 16,
+          "coordinateSpace": "reference-viewport-percent"
+        },
+        "bindingStatus": "bound"
+      }
+    },
+    {
+      "id": "trips-note-3",
+      "title": "预约成功反馈",
+      "scope": "module",
+      "moduleId": "booking-success",
+      "content": "展示内容\n从成功提交进入时定位新记录并展示一次确认反馈。\n\n交互逻辑\n同一会话刷新不重复显示；不声称已支付或已发送消息。",
+      "requirementRefs": [
+        "REQ-004"
+      ],
+      "covers": [
+        "section:booking-success"
+      ],
+      "requiredDimensions": [
+        "content",
+        "interaction"
+      ],
+      "ruleSources": [
+        {
+          "dimension": "content",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-004"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "interaction",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-004"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        }
+      ],
+      "anchor": {
+        "anchorId": "booking-success",
+        "offset": {
+          "x": 8,
+          "y": 8
+        },
+        "fallback": {
+          "x": 8,
+          "y": 22,
+          "coordinateSpace": "reference-viewport-percent"
+        },
+        "bindingStatus": "bound"
+      }
+    },
+    {
+      "id": "trips-note-4",
+      "title": "预约行程列表",
+      "scope": "module",
+      "moduleId": "trip-list",
+      "content": "展示内容\n按创建时间降序，卡片展示活动图、日期、人数、金额、状态和编号；初始化一条湖畔预约。\n\n交互逻辑\n查看行程打开对应详情；搜索状态无记录可去发现。",
+      "requirementRefs": [
+        "REQ-005",
+        "REQ-007"
+      ],
+      "covers": [
+        "section:trip-list",
+        "action:open-trip"
+      ],
+      "requiredDimensions": [
+        "content",
+        "interaction"
+      ],
+      "ruleSources": [
+        {
+          "dimension": "content",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-005",
+            "REQ-007"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "interaction",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-005",
+            "REQ-007"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        }
+      ],
+      "anchor": {
+        "anchorId": "trip-list",
+        "offset": {
+          "x": 8,
+          "y": 8
+        },
+        "fallback": {
+          "x": 8,
+          "y": 28,
+          "coordinateSpace": "reference-viewport-percent"
+        },
+        "bindingStatus": "bound"
+      }
+    },
+    {
+      "id": "trips-note-5",
+      "title": "底部导航",
+      "scope": "module",
+      "moduleId": "bottom-navigation",
+      "content": "展示内容\n发现与行程双入口，当前为行程。\n\n交互逻辑\n回发现恢复原搜索、分类和滚动。",
+      "requirementRefs": [
+        "REQ-006"
+      ],
+      "covers": [
+        "section:bottom-navigation",
+        "action:back-discover"
+      ],
+      "requiredDimensions": [
+        "content",
+        "interaction"
+      ],
+      "ruleSources": [
+        {
+          "dimension": "content",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-006"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "interaction",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-006"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        }
+      ],
+      "anchor": {
+        "anchorId": "bottom-navigation",
+        "offset": {
+          "x": 8,
+          "y": 8
+        },
+        "fallback": {
+          "x": 8,
+          "y": 34,
+          "coordinateSpace": "reference-viewport-percent"
+        },
+        "bindingStatus": "bound"
+      }
+    },
+    {
+      "id": "trips-note-6",
+      "title": "预约信息",
+      "scope": "module",
+      "moduleId": "trip-information",
+      "content": "展示内容\n展示预约状态、活动、日期、集合时间、人数、金额和唯一编号。\n\n交互逻辑\n不存在的预约显示回到行程入口，不回退展示错误对象。",
+      "requirementRefs": [
+        "REQ-005"
+      ],
+      "covers": [
+        "section:trip-information"
+      ],
+      "requiredDimensions": [
+        "content",
+        "interaction"
+      ],
+      "ruleSources": [
+        {
+          "dimension": "content",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-005"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "interaction",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-005"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        }
+      ],
+      "anchor": {
+        "anchorId": "trip-information",
+        "offset": {
+          "x": 8,
+          "y": 8
+        },
+        "fallback": {
+          "x": 8,
+          "y": 40,
+          "coordinateSpace": "reference-viewport-percent"
+        },
+        "bindingStatus": "bound",
+        "previewTriggerId": "trip-information",
+        "previewOffset": {
+          "x": 62,
+          "y": 32
+        }
+      }
+    },
+    {
+      "id": "trips-note-7",
+      "title": "集合安排",
+      "scope": "module",
+      "moduleId": "trip-meeting",
+      "content": "展示内容\n展示本活动虚构集合点和提前到达提醒，不含真实地点坐标或联系人。",
+      "requirementRefs": [
+        "REQ-005"
+      ],
+      "covers": [
+        "section:trip-meeting"
+      ],
+      "requiredDimensions": [
+        "content"
+      ],
+      "ruleSources": [
+        {
+          "dimension": "content",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-005"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        }
+      ],
+      "anchor": {
+        "anchorId": "trip-meeting",
+        "offset": {
+          "x": 8,
+          "y": 8
+        },
+        "fallback": {
+          "x": 8,
+          "y": 46,
+          "coordinateSpace": "reference-viewport-percent"
+        },
+        "bindingStatus": "bound",
+        "previewTriggerId": "trip-information",
+        "previewOffset": {
+          "x": 14,
+          "y": 52
+        }
+      }
+    },
+    {
+      "id": "trips-note-8",
+      "title": "行程装备清单",
+      "scope": "module",
+      "moduleId": "trip-equipment",
+      "content": "展示内容\n按活动读取独立准备清单，方便出发前核对。",
+      "requirementRefs": [
+        "REQ-005"
+      ],
+      "covers": [
+        "section:trip-equipment"
+      ],
+      "requiredDimensions": [
+        "content"
+      ],
+      "ruleSources": [
+        {
+          "dimension": "content",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-005"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        }
+      ],
+      "anchor": {
+        "anchorId": "trip-equipment",
+        "offset": {
+          "x": 8,
+          "y": 8
+        },
+        "fallback": {
+          "x": 8,
+          "y": 52,
+          "coordinateSpace": "reference-viewport-percent"
+        },
+        "bindingStatus": "bound",
+        "previewTriggerId": "trip-information",
+        "previewOffset": {
+          "x": 38,
+          "y": 52
+        }
+      }
+    },
+    {
+      "id": "trips-note-9",
+      "title": "取消预约入口",
+      "scope": "module",
+      "moduleId": "trip-cancel",
+      "content": "展示内容\n仅已预约记录显示取消按钮，已取消保留记录且无再次取消入口。\n\n交互逻辑\n点击打开二次确认，不直接取消。",
+      "requirementRefs": [
+        "REQ-005"
+      ],
+      "covers": [
+        "section:trip-cancel",
+        "action:request-cancel"
+      ],
+      "requiredDimensions": [
+        "content",
+        "interaction"
+      ],
+      "ruleSources": [
+        {
+          "dimension": "content",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-005"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "interaction",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-005"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        }
+      ],
+      "anchor": {
+        "anchorId": "trip-cancel",
+        "offset": {
+          "x": 8,
+          "y": 8
+        },
+        "fallback": {
+          "x": 8,
+          "y": 58,
+          "coordinateSpace": "reference-viewport-percent"
+        },
+        "bindingStatus": "bound",
+        "previewTriggerId": "trip-information",
+        "previewOffset": {
+          "x": 62,
+          "y": 52
+        }
+      }
+    },
+    {
+      "id": "trips-note-10",
+      "title": "取消确认",
+      "scope": "module",
+      "moduleId": "cancel-confirm",
+      "content": "展示内容\n说明活动、日期、人数与取消结果，提供保留预约和确定取消。\n\n交互逻辑\n保留关闭不修改；确定后一次性更新为 cancelled 并归还同场次人数，重复操作不重复归还；保存失败保持旧状态。",
+      "requirementRefs": [
+        "REQ-005",
+        "REQ-007",
+        "REQ-008"
+      ],
+      "covers": [
+        "section:cancel-confirm",
+        "action:confirm-cancel"
+      ],
+      "requiredDimensions": [
+        "content",
+        "interaction"
+      ],
+      "ruleSources": [
+        {
+          "dimension": "content",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-005",
+            "REQ-007",
+            "REQ-008"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "interaction",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-005",
+            "REQ-007",
+            "REQ-008"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        }
+      ],
+      "anchor": {
+        "anchorId": "cancel-confirm",
+        "offset": {
+          "x": 8,
+          "y": 8
+        },
+        "fallback": {
+          "x": 8,
+          "y": 64,
+          "coordinateSpace": "reference-viewport-percent"
+        },
+        "bindingStatus": "bound",
+        "previewTriggerId": "cancel-confirm",
+        "previewOffset": {
+          "x": 14,
+          "y": 72
+        }
+      }
+    }
+  ],
+  "handoff": {
+    "version": "2.2",
+    "audience": "frontend-development",
+    "completenessTarget": "implement-without-opening-prd",
+    "annotationPolicy": {
+      "strategy": "module-complete",
+      "moduleSource": "sections",
+      "coverageScope": "full-page",
+      "requiredDimensions": [],
+      "minimumApplicableDimensions": 1
+    },
+    "coverageDimensions": [
+      "fields",
+      "content",
+      "actions",
+      "states",
+      "navigation",
+      "acceptance"
+    ],
+    "pageOverview": {},
+    "statusTransitions": [
+      {
+        "id": "cancel-trip",
+        "from": "reserved",
+        "trigger": "二次确认取消预约",
+        "to": "cancelled",
+        "rule": "保存成功后归还同场次名额，重复操作不得重复归还。",
+        "requirementRefs": [
+          "REQ-005"
+        ]
+      }
+    ],
+    "acceptanceCriteria": [
+      {
+        "id": "AC-trips-1",
+        "title": "成功与刷新",
+        "given": "提交预约成功",
+        "when": "查看列表并刷新",
+        "then": "新记录位于首项，内容一致，成功提示不重复。",
+        "requirementRefs": [
+          "REQ-004",
+          "REQ-007"
+        ]
+      },
+      {
+        "id": "AC-trips-2",
+        "title": "取消与名额",
+        "given": "打开一条待出发预约",
+        "when": "先保留，再确定取消",
+        "then": "保留不改变；确认只取消一次并归还相同人数。",
+        "requirementRefs": [
+          "REQ-005"
+        ]
+      },
+      {
+        "id": "AC-trips-3",
+        "title": "筛选空态",
+        "given": "没有取消记录",
+        "when": "切换已取消",
+        "then": "显示空态、筛选与去发现入口。",
+        "requirementRefs": [
+          "REQ-005"
+        ]
+      }
+    ],
+    "relatedDocs": [
+      {
+        "label": "案例 PRD 与模拟边界",
+        "path": "docs/PRD.md"
+      },
+      {
+        "label": "本页已确认定义",
+        "path": "intermediate/page-briefs/trips.md"
+      }
+    ]
+  },
+  "designSystemRefs": [
+    "assets/weekend.css",
+    "select-controls.css"
+  ],
+  "openQuestions": []
+}

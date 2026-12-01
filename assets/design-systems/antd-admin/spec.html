@@ -1,0 +1,1318 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ant Design 5 风格 · 管理后台完整设计规范（antd-admin）</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./tokens.css">
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--ad-font-sans);
+      color: var(--ad-text-1);
+      background: #f5f7fa;
+      font-size: 14px;
+      line-height: var(--ad-lh-base);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .doc-shell { display: grid; grid-template-columns: 256px minmax(0, 1fr); min-height: 100vh; }
+
+    /* Sidebar Navigation */
+    .doc-nav {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: #fff;
+      border-right: 1px solid var(--ad-border-secondary);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--ad-text-2);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .back-link:hover { color: var(--ad-primary); }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .nav-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #1677ff, #0958d9);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      box-shadow: 0 4px 10px rgba(22, 119, 255, 0.25);
+    }
+    .nav-title { font-size: 15px; font-weight: 700; line-height: 1.2; }
+    .nav-sub { font-size: 11.5px; color: var(--ad-text-3); font-family: var(--ad-font-mono); margin-top: 2px; }
+
+    .nav-group-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ad-text-3);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 8px 10px 4px;
+    }
+    .nav-list { display: flex; flex-direction: column; gap: 2px; }
+    .nav-list a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 10px;
+      border-radius: 6px;
+      color: var(--ad-text-2);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background 140ms, color 140ms;
+    }
+    .nav-list a:hover { background: var(--ad-bg-subtle); color: var(--ad-text-1); }
+    .nav-list a.active { background: var(--ad-primary-bg); color: var(--ad-primary); font-weight: 600; }
+    .nav-count { font-size: 11px; color: var(--ad-text-3); font-family: var(--ad-font-mono); }
+
+    .nav-meta {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--ad-border-secondary);
+      font-size: 12px;
+      color: var(--ad-text-3);
+      line-height: 1.7;
+    }
+
+    /* Main Content */
+    .doc-main { padding: 30px 40px 84px; max-width: 1220px; width: 100%; }
+
+    /* Hero Banner */
+    .spec-hero {
+      position: relative;
+      background: linear-gradient(135deg, #ffffff 0%, #f4f9ff 65%, #e6f4ff 100%);
+      border: 1px solid #dcebff;
+      border-radius: 16px;
+      padding: 32px 34px;
+      margin-bottom: 30px;
+      box-shadow: var(--ad-shadow-card);
+      overflow: hidden;
+    }
+    .spec-hero::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(22, 119, 255, 0.14), transparent 70%);
+      pointer-events: none;
+    }
+    .hero-row {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ad-primary);
+      background: #fff;
+      border: 1px solid var(--ad-primary-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .spec-hero h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.02em; }
+    .spec-hero p { margin: 0; color: var(--ad-text-2); max-width: 720px; }
+    .hero-kpis {
+      position: relative;
+      z-index: 1;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(22, 119, 255, 0.12);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .hero-kpi { font-size: 12px; color: var(--ad-text-3); }
+    .hero-kpi strong { display: block; font-size: 16px; color: var(--ad-text-1); margin-bottom: 2px; }
+
+    /* Sections */
+    .section { margin-bottom: 36px; scroll-margin-top: 22px; }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--ad-border-secondary);
+    }
+    .section-head h2 { margin: 0; font-size: 20px; letter-spacing: -0.015em; }
+    .section-head span { font-size: 12.5px; color: var(--ad-text-3); }
+
+    /* 10-step Color Ramp */
+    .ramp {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--ad-border-secondary);
+      margin-bottom: 16px;
+      box-shadow: var(--ad-shadow-card);
+    }
+    .ramp-cell {
+      padding: 28px 8px 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 11px;
+      transition: transform 140ms ease;
+    }
+    .ramp-cell:hover { transform: scaleY(1.04); z-index: 2; }
+    .ramp-cell strong { font-weight: 700; }
+    .ramp-cell code { font-family: var(--ad-font-mono); font-size: 10px; opacity: 0.85; background: none; padding: 0; color: inherit; }
+
+    .swatch-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .swatch {
+      background: #fff;
+      border: 1px solid var(--ad-border-secondary);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 140ms ease, border-color 140ms ease;
+    }
+    .swatch:hover { transform: translateY(-2px); border-color: var(--ad-primary-border); }
+    .swatch-color { height: 48px; border-bottom: 1px solid rgba(0,0,0,0.05); }
+    .swatch-info { padding: 10px 12px; font-size: 12px; }
+    .swatch-name { font-weight: 600; }
+    .swatch-val { font-family: var(--ad-font-mono); color: var(--ad-text-3); margin-top: 2px; }
+
+    /* Typography Specimen & Elevation */
+    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .specimen-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--ad-border-secondary);
+    }
+    .specimen-row:last-child { border-bottom: 0; }
+    .specimen-meta { font-family: var(--ad-font-mono); font-size: 11.5px; color: var(--ad-text-3); white-space: nowrap; }
+
+    .elev-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .elev-box {
+      background: #fff;
+      border-radius: 8px;
+      padding: 16px;
+      font-size: 12.5px;
+      color: var(--ad-text-2);
+    }
+    .elev-box strong { display: block; color: var(--ad-text-1); margin-bottom: 4px; }
+
+    /* Offline SVG Icon Grid */
+    .icon-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; }
+    .icon-tile {
+      background: #fff;
+      border: 1px solid var(--ad-border-secondary);
+      border-radius: 8px;
+      padding: 14px 8px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      color: var(--ad-text-2);
+      font-size: 11px;
+      transition: border-color 140ms, color 140ms, background 140ms;
+    }
+    .icon-tile:hover { border-color: var(--ad-primary); color: var(--ad-primary); background: var(--ad-primary-bg); }
+
+    /* Component Showcase Cards */
+    .comp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .comp-card {
+      background: #fff;
+      border: 1px solid var(--ad-border-secondary);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: var(--ad-shadow-card);
+      display: flex;
+      flex-direction: column;
+    }
+    .comp-head {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--ad-border-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .comp-title { font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+    .comp-en { font-family: var(--ad-font-mono); font-size: 11px; color: var(--ad-text-3); font-weight: 400; }
+    .comp-stage {
+      padding: 18px 16px;
+      background-image: radial-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+      background-size: 14px 14px;
+      background-color: #fcfcfd;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+    .comp-code {
+      display: none;
+      margin: 0;
+      padding: 12px 16px;
+      background: #14171f;
+      color: #e6edf3;
+      font-family: var(--ad-font-mono);
+      font-size: 11.5px;
+      line-height: 1.6;
+      overflow-x: auto;
+      border-top: 1px solid #262b38;
+    }
+    .comp-code.open { display: block; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+    /* Pro Templates Stage */
+    .tpl-switch {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      background: #fff;
+      border: 1px solid var(--ad-border-secondary);
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+    .tpl-btn {
+      border: 0;
+      background: transparent;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--ad-text-2);
+      cursor: pointer;
+    }
+    .tpl-btn.active { background: var(--ad-primary); color: #fff; font-weight: 600; }
+
+    .admin-stage {
+      border: 1px solid var(--ad-border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--ad-bg-layout);
+      box-shadow: var(--ad-shadow-secondary);
+      display: grid;
+      grid-template-columns: 204px minmax(0, 1fr);
+      min-height: 540px;
+    }
+    .admin-sider { background: var(--ad-bg-sider); color: rgba(255,255,255,0.72); display: flex; flex-direction: column; }
+    .admin-logo {
+      height: 52px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .admin-menu { padding: 10px 8px; display: flex; flex-direction: column; gap: 4px; }
+    .admin-menu button {
+      border: 0;
+      background: transparent;
+      color: rgba(255,255,255,0.72);
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .admin-menu button:hover { color: #fff; background: rgba(255,255,255,0.08); }
+    .admin-menu button.active { background: var(--ad-primary); color: #fff; font-weight: 500; }
+
+    .admin-main { display: flex; flex-direction: column; min-width: 0; }
+    .admin-header {
+      height: 52px;
+      background: #fff;
+      border-bottom: 1px solid var(--ad-border-secondary);
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .admin-content { padding: 16px 20px 22px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+
+    /* Modal & Drawer */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      z-index: 90;
+    }
+    .overlay.open { display: flex; }
+    .overlay.drawer { justify-content: flex-end; }
+    .overlay.modal { align-items: center; justify-content: center; padding: 16px; }
+    .drawer-box {
+      width: min(440px, 92vw);
+      height: 100%;
+      background: #fff;
+      box-shadow: var(--ad-shadow-drawer);
+      display: flex;
+      flex-direction: column;
+    }
+    .modal-box {
+      width: min(420px, 92vw);
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: var(--ad-shadow-secondary);
+      overflow: hidden;
+    }
+    .dialog-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--ad-border-secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .dialog-body { padding: 20px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+    .dialog-foot {
+      padding: 12px 20px;
+      border-top: 1px solid var(--ad-border-secondary);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .form-item { display: flex; flex-direction: column; gap: 6px; }
+    .form-item label { font-size: 13px; font-weight: 500; }
+    .form-item label .req { color: var(--ad-error); margin-right: 4px; }
+
+    pre.code-block {
+      margin: 0;
+      background: #14171f;
+      color: #e6edf3;
+      padding: 16px 18px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-family: var(--ad-font-mono);
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    .toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translate(-50%, -12px);
+      background: #fff;
+      color: var(--ad-text-1);
+      padding: 9px 16px;
+      border-radius: 8px;
+      box-shadow: var(--ad-shadow-secondary);
+      border: 1px solid var(--ad-border-secondary);
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 160ms ease, transform 160ms ease;
+      z-index: 120;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 1080px) {
+      .doc-shell { grid-template-columns: 1fr; }
+      .doc-nav { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--ad-border-secondary); }
+      .doc-main { padding: 20px; }
+      .hero-kpis, .ramp, .swatch-grid, .two-col, .elev-grid, .comp-grid, .admin-stage { grid-template-columns: 1fr; }
+      .icon-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="doc-shell">
+    <aside class="doc-nav">
+      <div>
+        <a class="back-link" href="../index.html">← 返回规范总览</a>
+        <div class="nav-brand">
+          <span class="nav-badge">A5</span>
+          <div>
+            <div class="nav-title">Ant Design 5 风格</div>
+            <div class="nav-sub">preset: antd-admin</div>
+          </div>
+        </div>
+      </div>
+
+      <input class="ad-input" id="comp-search" placeholder="筛选组件（如 Table / Drawer）" style="width:100%;">
+
+      <div>
+        <div class="nav-group-label">Foundation 基础</div>
+        <nav class="nav-list">
+          <a class="active" href="#foundation-color">色彩与 10 级主蓝 <span class="nav-count">10+</span></a>
+          <a href="#foundation-type">排印阶梯与阴影 <span class="nav-count">3层</span></a>
+          <a href="#foundation-icons">离线线性 SVG 图标 <span class="nav-count">16</span></a>
+        </nav>
+
+        <div class="nav-group-label">官方 6 大组件分类</div>
+        <nav class="nav-list">
+          <a href="#cat-general">通用 General <span class="nav-count">4</span></a>
+          <a href="#cat-nav">导航 Navigation <span class="nav-count">6</span></a>
+          <a href="#cat-entry">数据录入 Data Entry <span class="nav-count">7</span></a>
+          <a href="#cat-display">数据展示 Data Display <span class="nav-count">7</span></a>
+          <a href="#cat-feedback">反馈 Feedback <span class="nav-count">6</span></a>
+        </nav>
+
+        <div class="nav-group-label">Pro 范式与接入</div>
+        <nav class="nav-list">
+          <a href="#pro-templates">3 套 Pro 典型页范式 <span class="nav-count">Live</span></a>
+          <a href="#integration">AI 调用与契约文件</a>
+        </nav>
+      </div>
+
+      <div class="nav-meta">
+        对标：Ant Design 5 / Pro（MIT）<br>
+        推荐视口：1440px / 1280px<br>
+        配套：<code>tokens.css</code> · <code>tokens.json</code> · <code>AI_RULES.md</code>
+      </div>
+    </aside>
+
+    <main class="doc-main">
+      <!-- Hero -->
+      <header class="spec-hero">
+        <div class="hero-row">
+          <div>
+            <span class="hero-eyebrow">Official-Aligned Spec · Admin Console</span>
+            <h1>Ant Design 5 风格 · 管理后台完整规范</h1>
+            <p>
+              对标 Ant Design 5 Seed/Map Token 体系与 Ant Design Pro 交互范式，面向企业中后台、运营权限系统与数据查询场景。每项组件均提供交互演示与一键可复制的纯离线 HTML 片段。
+            </p>
+          </div>
+          <div class="row">
+            <button class="ad-btn" type="button" onclick="openModal()">体验确认弹窗</button>
+            <button class="ad-btn ad-btn-primary" type="button" id="copy-prompt-btn">复制 AI 调用提示词</button>
+          </div>
+        </div>
+        <div class="hero-kpis">
+          <div class="hero-kpi"><strong>#1677FF · 10 级色阶</strong>官方 AntD 5 拂晓蓝体系</div>
+          <div class="hero-kpi"><strong>14px / 1.5714</strong>中后台高密排印与 8px 栅格</div>
+          <div class="hero-kpi"><strong>6 大类 · 28 组件</strong>覆盖 CRUD、表单、详情、反馈</div>
+          <div class="hero-kpi"><strong>3 套 Pro 页面范式</strong>表格页 / 详情描述 / 表单结果</div>
+        </div>
+      </header>
+
+      <!-- Foundation: Color -->
+      <section class="section" id="foundation-color">
+        <div class="section-head">
+          <h2>Foundation · 官方 10 级主蓝与语义色板</h2>
+          <span>点击任意色块复制 CSS 变量名</span>
+        </div>
+        <div class="ramp" id="blue-ramp"></div>
+        <div class="swatch-grid">
+          <div class="swatch" data-token="var(--ad-success)"><div class="swatch-color" style="background:#52c41a;"></div><div class="swatch-info"><div class="swatch-name">成功 Success</div><div class="swatch-val">--ad-success · #52C41A</div></div></div>
+          <div class="swatch" data-token="var(--ad-warning)"><div class="swatch-color" style="background:#faad14;"></div><div class="swatch-info"><div class="swatch-name">警示 Warning</div><div class="swatch-val">--ad-warning · #FAAD14</div></div></div>
+          <div class="swatch" data-token="var(--ad-error)"><div class="swatch-color" style="background:#ff4d4f;"></div><div class="swatch-info"><div class="swatch-name">错误 Error</div><div class="swatch-val">--ad-error · #FF4D4F</div></div></div>
+          <div class="swatch" data-token="var(--ad-bg-sider)"><div class="swatch-color" style="background:#001529;"></div><div class="swatch-info"><div class="swatch-name">深色导航 Sider</div><div class="swatch-val">--ad-bg-sider · #001529</div></div></div>
+        </div>
+      </section>
+
+      <!-- Foundation: Typography & Elevation -->
+      <section class="section" id="foundation-type">
+        <div class="section-head">
+          <h2>Foundation · 排印阶梯、圆角与 3 层 Elevation 阴影</h2>
+          <span>基准字号 14px · 行高 1.57142857（22px）</span>
+        </div>
+        <div class="two-col">
+          <div class="ad-card">
+            <div class="ad-card-head"><span>字体阶梯 Specimen</span><span class="comp-en">Typography Scale</span></div>
+            <div class="ad-card-body">
+              <div class="specimen-row"><span style="font-size:24px;font-weight:600;line-height:1.33;">H3 页面主标题</span><span class="specimen-meta">24px / 600 / --ad-fs-h3</span></div>
+              <div class="specimen-row"><span style="font-size:20px;font-weight:600;line-height:1.4;">H4 区块与抽屉标题</span><span class="specimen-meta">20px / 600 / --ad-fs-h4</span></div>
+              <div class="specimen-row"><span style="font-size:16px;font-weight:600;line-height:1.5;">H5 卡片标题与分组名</span><span class="specimen-meta">16px / 600 / --ad-fs-h5</span></div>
+              <div class="specimen-row"><span style="font-size:14px;">正文、表格内容与表单输入默认字号</span><span class="specimen-meta">14px / 1.57 / --ad-fs-sm</span></div>
+              <div class="specimen-row"><span style="font-size:12px;color:var(--ad-text-3);">辅助说明、标签文字与校验错误提示</span><span class="specimen-meta">12px / 1.67 / --ad-fs-xs</span></div>
+            </div>
+          </div>
+          <div class="ad-card">
+            <div class="ad-card-head"><span>圆角与官方 3 层阴影</span><span class="comp-en">Radius &amp; BoxShadow</span></div>
+            <div class="ad-card-body" style="display:flex;flex-direction:column;gap:14px;">
+              <div class="elev-grid">
+                <div class="elev-box" style="box-shadow:var(--ad-shadow-card);border:1px solid var(--ad-border-secondary);"><strong>Card 层级</strong>常规容器卡片与列表底板（8px 圆角）</div>
+                <div class="elev-box" style="box-shadow:var(--ad-shadow-secondary);"><strong>Secondary 浮层</strong>下拉菜单、Modal、气泡确认（3 层复合阴影）</div>
+                <div class="elev-box" style="box-shadow:var(--ad-shadow-drawer);border-left:2px solid var(--ad-primary);"><strong>Drawer 抽屉</strong>右侧滑出表单与详情面板</div>
+              </div>
+              <div class="row" style="padding-top:4px;">
+                <span class="ad-tag" style="border-radius:2px;">XS · 2px</span>
+                <span class="ad-tag" style="border-radius:4px;">SM · 4px 标签</span>
+                <span class="ad-tag ad-tag-blue" style="border-radius:6px;">Default · 6px 按钮/输入</span>
+                <span class="ad-tag" style="border-radius:8px;">LG · 8px 卡片/弹窗</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Foundation: Offline Linear SVG Icons -->
+      <section class="section" id="foundation-icons">
+        <div class="section-head">
+          <h2>Foundation · 离线线性 SVG 图标库</h2>
+          <span>1.6px 统一描边，点击即可复制 SVG 源码（禁止用 Emoji 替代）</span>
+        </div>
+        <div class="icon-grid" id="icon-grid"></div>
+      </section>
+
+      <!-- Category 1: General -->
+      <section class="section" id="cat-general">
+        <div class="section-head">
+          <h2>通用 · General</h2>
+          <span>Button / Typography / Divider / Loading Spin</span>
+        </div>
+        <div class="comp-grid">
+          <div class="comp-card" data-comp="button 按钮">
+            <div class="comp-head">
+              <div class="comp-title">按钮层级与状态 <span class="comp-en">Button</span></div>
+              <div class="row" style="gap:6px;">
+                <button class="ad-btn ad-btn-sm" type="button" onclick="toggleCode(this)">代码</button>
+                <button class="ad-btn ad-btn-sm" type="button" onclick="copyCode(this)">复制</button>
+              </div>
+            </div>
+            <div class="comp-stage">
+              <div class="row">
+                <button class="ad-btn ad-btn-primary" type="button" onclick="showToast('触发 Primary 主操作')">主按钮</button>
+                <button class="ad-btn" type="button">默认按钮</button>
+                <button class="ad-btn ad-btn-dashed" type="button">虚线按钮</button>
+                <button class="ad-btn ad-btn-danger" type="button">危险按钮</button>
+              </div>
+              <div class="row">
+                <button class="ad-btn ad-btn-text" type="button">文字按钮</button>
+                <button class="ad-btn ad-btn-link" type="button">链接操作</button>
+                <button class="ad-btn ad-btn-primary" type="button"><span class="ad-spin"></span> 提交中</button>
+                <button class="ad-btn ad-btn-sm" type="button">小号 24px</button>
+                <button class="ad-btn" type="button" disabled>禁用态</button>
+              </div>
+            </div>
+            <pre class="comp-code">&lt;button class="ad-btn ad-btn-primary"&gt;主按钮&lt;/button&gt;
+&lt;button class="ad-btn"&gt;默认按钮&lt;/button&gt;
+&lt;button class="ad-btn ad-btn-dashed"&gt;虚线按钮&lt;/button&gt;
+&lt;button class="ad-btn ad-btn-danger"&gt;危险按钮&lt;/button&gt;
+&lt;button class="ad-btn ad-btn-link"&gt;链接操作&lt;/button&gt;</pre>
+          </div>
+
+          <div class="comp-card" data-comp="divider typography 分割线 排版">
+            <div class="comp-head">
+              <div class="comp-title">分割线与文本状态 <span class="comp-en">Divider &amp; Typography</span></div>
+              <div class="row" style="gap:6px;">
+                <button class="ad-btn ad-btn-sm" type="button" onclick="toggleCode(this)">代码</button>
+                <button class="ad-btn ad-btn-sm" type="button" onclick="copyCode(this)">复制</button>
+              </div>
+            </div>
+            <div class="comp-stage">
+              <div style="font-size:13.5px;">
+                <strong>主文本（88% 黑）</strong> · <span style="color:var(--ad-text-2);">次级说明（65% 黑）</span> · <span style="color:var(--ad-text-3);">辅助提示（45% 黑）</span>
+              </div>
+              <div class="ad-divider-text">带文案分割线 · 高级配置</div>
+              <div class="row">
+                <span style="color:var(--ad-success-text);">成功语义文案</span>
+                <span style="color:var(--ad-warning-text);">警示语义文案</span>
+                <span style="color:var(--ad-error-text);">错误语义文案</span>
+              </div>
+            </div>
+            <pre class="comp-code">&lt;div class="ad-divider-text"&gt;带文案分割线 · 高级配置&lt;/div&gt;</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Category 2: Navigation -->
+      <section class="section" id="cat-nav">
+        <div class="section-head">
+          <h2>导航 · Navigation</h2>
+          <span>Breadcrumb / Tabs / Steps / Pagination / Dropdown</span>
+        </div>
+        <div class="comp-grid">
+          <div class="comp-card" data-comp="breadcrumb tabs 面包屑 页签">
+            <div class="comp-head">
+              <div class="comp-title">面包屑与页签 <span class="comp-en">Breadcrumb &amp; Tabs</span></div>
+              <div class="row" style="gap:6px;">
+                <button class="ad-btn ad-btn-sm" type="button" onclick="toggleCode(this)">代码</button>
+                <button class="ad-btn ad-btn-sm" type="button" onclick="copyCode(this)">复制</button>
+              </div>
+            </div>
+            <div class="comp-stage">
+              <nav class="ad-breadcrumb" aria-label="面包屑">
+                <a href="javascript:void(0)">首页</a><span>/</span><a href="javascript:void(0)">权限中心</a><span>/</span><strong>角色策略</strong>
+              </nav>
+              <div class="ad-tabs" role="tablist">
+                <button class="ad-tab active" type="button" onclick="switchTab(this)">基础信息</button>
+                <button class="ad-tab" type="button" onclick="switchTab(this)">权限矩阵</button>
+                <button class="ad-tab" type="button" onclick="switchTab(this)">变更日志</button>
+              </div>
+            </div>
+            <pre class="comp-code">&lt;nav class="ad-breadcrumb"&gt;&lt;a href="#"&gt;权限中心&lt;/a&gt;&lt;span&gt;/&lt;/span&gt;&lt;strong&gt;角色策略&lt;/strong&gt;&lt;/nav&gt;
+&lt;div class="ad-tabs"&gt;
+  &lt;button class="ad-tab active"&gt;基础信息&lt;/button&gt;
+  &lt;button class="ad-tab"&gt;权限矩阵&lt;/button&gt;
+&lt;/div&gt;</pre>
+          </div>
+
+          <div class="comp-card" data-comp="steps pagination 步骤条 分页">
+            <div class="comp-head">
+              <div class="comp-title">步骤条与分页器 <span class="comp-en">Steps &amp; Pagination</span></div>
+              <div class="row" style="gap:6px;">
+                <button class="ad-btn ad-btn-sm" type="button" onclick="toggleCode(this)">代码</button>
+                <button class="ad-btn ad-btn-sm" type="button" onclick="copyCode(this)">复制</button>
+              </div>
+            </div>
+            <div class="comp-stage">
+              <div class="ad-steps">
+                <div class="ad-step finish"><span class="ad-step-icon">✓</span><span class="ad-step-title">填写配置</span><span class="ad-step-line"></span></div>
+                <div class="ad-step process"><span class="ad-step-icon">2</span><span class="ad-step-title">审批校验</span><span class="ad-step-line"></span></div>
+                <div class="ad-step"><span class="ad-step-icon">3</span><span class="ad-step-title">发布生效</span></div>
+              </div>
+              <div class="ad-pagination">
+                <span>共 84 条</span>
+                <button class="ad-page-btn" type="button" disabled>‹</button>
+                <button class="ad-page-btn active" type="button">1</button>
+                <button class="ad-page-btn" type="button" onclick="showToast('切换至第 2 页')">2</button>
+                <button class="ad-page-btn" type="button" onclick="showToast('切换至第 3 页')">3</button>
+                <button class="ad-page-btn" type="button">›</button>
+              </div>
+            </div>
+            <pre class="comp-code">&lt;div class="ad-steps"&gt;
+  &lt;div class="ad-step finish"&gt;&lt;span class="ad-step-icon"&gt;✓&lt;/span&gt;&lt;span class="ad-step-title"&gt;填写配置&lt;/span&gt;&lt;span class="ad-step-line"&gt;&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="ad-step process"&gt;&lt;span class="ad-step-icon"&gt;2&lt;/span&gt;&lt;span class="ad-step-title"&gt;审批校验&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Category 3: Data Entry -->
+      <section class="section" id="cat-entry">
+        <div class="section-head">
+          <h2>数据录入 · Data Entry</h2>
+          <span>Form / Input / Select / Checkbox / Radio / Switch / DatePicker / Upload</span>
+        </div>
+        <div class="comp-grid">
+          <div class="comp-card" data-comp="input select form 输入框 下拉 表单校验">
+            <div class="comp-head">
+              <div class="comp-title">输入、选择与校验错误态 <span class="comp-en">Input &amp; Form</span></div>
+              <div class="row" style="gap:6px;">
+                <button class="ad-btn ad-btn-sm" type="button" onclick="toggleCode(this)">代码</button>
+                <button class="ad-btn ad-btn-sm" type="button" onclick="copyCode(this)">复制</button>
+              </div>
+            </div>
+            <div class="comp-stage">
+              <div class="row">
+                <input class="ad-input" style="flex:1;min-width:150px;" placeholder="标准 32px 输入框">
+                <select class="ad-select" aria-label="环境选择"><option>生产环境</option><option>灰度环境</option></select>
+                <input class="ad-input" type="date" value="2026-12-01" aria-label="生效日期">
+              </div>
+              <div>
+                <input class="ad-input is-error" style="width:100%;" value="ROLE_1" aria-invalid="true">
+                <div class="ad-field-error">角色编码须为 6–32 位大写字母或下划线组合</div>
+              </div>
+            </div>
+            <pre class="comp-code">&lt;input class="ad-input" placeholder="标准 32px 输入框"&gt;
+&lt;input class="ad-input is-error" aria-invalid="true"&gt;
+&lt;div class="ad-field-error"&gt;角色编码格式不正确&lt;/div&gt;</pre>
+          </div>
+
+          <div class="comp-card" data-comp="checkbox radio switch upload 复选 单选 开关 上传">
+            <div class="comp-head">
+              <div class="comp-title">选择控件与拖拽上传 <span class="comp-en">Check / Switch / Upload</span></div>
+              <div class="row" style="gap:6px;">
+                <button class="ad-btn ad-btn-sm" type="button" onclick="toggleCode(this)">代码</button>
+                <button class="ad-btn ad-btn-sm" type="button" onclick="copyCode(this)">复制</button>
+              </div>
+            </div>
+            <div class="comp-stage">
+              <div class="row" style="gap:16px;">
+                <label class="ad-check-label"><input type="checkbox" checked> 仅查看本部门</label>
+                <label class="ad-check-label"><input type="radio" name="demo-r" checked> 立即生效</label>
+                <label class="ad-check-label"><input type="radio" name="demo-r"> 定时发布</label>
+                <button class="ad-switch" type="button" role="switch" aria-checked="true" aria-label="状态开关" onclick="toggleSwitch(this)"></button>
+              </div>
+              <div class="ad-upload-dragger" onclick="showToast('已打开本地文件选择器（演示）')">
+                <div style="color:var(--ad-primary);font-weight:600;margin-bottom:4px;">点击或拖拽 CSV / JSON 策略文件至此</div>
+                <div style="font-size:12px;color:var(--ad-text-3);">支持单次批量导入，文件大小不超过 10MB</div>
+              </div>
+            </div>
+            <pre class="comp-code">&lt;button class="ad-switch" role="switch" aria-checked="true"&gt;&lt;/button&gt;
+&lt;div class="ad-upload-dragger"&gt;点击或拖拽文件至此上传&lt;/div&gt;</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Category 4: Data Display -->
+      <section class="section" id="cat-display">
+        <div class="section-head">
+          <h2>数据展示 · Data Display</h2>
+          <span>Tag / Badge / Statistic / Descriptions / Timeline / Empty</span>
+        </div>
+        <div class="comp-grid">
+          <div class="comp-card" data-comp="tag badge statistic 标签 徽标 统计数值">
+            <div class="comp-head">
+              <div class="comp-title">标签、状态点与统计数值 <span class="comp-en">Tag / Badge / Statistic</span></div>
+              <div class="row" style="gap:6px;">
+                <button class="ad-btn ad-btn-sm" type="button" onclick="toggleCode(this)">代码</button>
+                <button class="ad-btn ad-btn-sm" type="button" onclick="copyCode(this)">复制</button>
+              </div>
+            </div>
+            <div class="comp-stage">
+              <div class="row">
+                <span class="ad-tag ad-tag-blue">核心策略</span>
+                <span class="ad-tag ad-tag-green">已上线</span>
+                <span class="ad-tag ad-tag-orange">待审批</span>
+                <span class="ad-tag ad-tag-red">已阻断</span>
+                <span class="ad-badge-status"><i class="ad-badge-dot processing"></i>同步中</span>
+                <span class="ad-badge-status"><i class="ad-badge-dot success"></i>正常</span>
+              </div>
+              <div class="row" style="gap:28px;padding-top:4px;">
+                <div><div class="ad-stat-label">活跃策略数</div><div class="ad-stat-value">1,284</div></div>
+                <div><div class="ad-stat-label">今日鉴权通过率</div><div class="ad-stat-value" style="color:var(--ad-success-text);">99.4%</div></div>
+                <div><div class="ad-stat-label">待复核风险</div><div class="ad-stat-value" style="color:var(--ad-error);">3</div></div>
+              </div>
+            </div>
+            <pre class="comp-code">&lt;span class="ad-tag ad-tag-blue"&gt;核心策略&lt;/span&gt;
+&lt;span class="ad-badge-status"&gt;&lt;i class="ad-badge-dot success"&gt;&lt;/i&gt;正常&lt;/span&gt;</pre>
+          </div>
+
+          <div class="comp-card" data-comp="descriptions timeline empty 描述列表 时间轴 空状态">
+            <div class="comp-head">
+              <div class="comp-title">描述列表与审计时间轴 <span class="comp-en">Descriptions &amp; Timeline</span></div>
+              <div class="row" style="gap:6px;">
+                <button class="ad-btn ad-btn-sm" type="button" onclick="toggleCode(this)">代码</button>
+                <button class="ad-btn ad-btn-sm" type="button" onclick="copyCode(this)">复制</button>
+              </div>
+            </div>
+            <div class="comp-stage">
+              <table class="ad-descriptions">
+                <tr><th>策略编号</th><td>POL-2026-019</td><th>责任人</th><td>林默</td></tr>
+                <tr><th>生效节点</th><td>全部运营集群</td><th>当前版本</th><td>v2.4</td></tr>
+              </table>
+              <ul class="ad-timeline">
+                <li><strong>14:20</strong> 林默提交策略变更并触发灰度发布</li>
+                <li><strong>14:28</strong> 安全审计通过，已全量生效</li>
+              </ul>
+            </div>
+            <pre class="comp-code">&lt;table class="ad-descriptions"&gt;
+  &lt;tr&gt;&lt;th&gt;策略编号&lt;/th&gt;&lt;td&gt;POL-2026-019&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Category 5: Feedback -->
+      <section class="section" id="cat-feedback">
+        <div class="section-head">
+          <h2>反馈 · Feedback</h2>
+          <span>Alert / Modal / Drawer / Message / Progress / Skeleton / Result</span>
+        </div>
+        <div class="comp-grid">
+          <div class="comp-card" data-comp="alert progress skeleton 警告 进度条 骨架屏">
+            <div class="comp-head">
+              <div class="comp-title">警告条、进度条与骨架屏 <span class="comp-en">Alert / Progress / Skeleton</span></div>
+              <div class="row" style="gap:6px;">
+                <button class="ad-btn ad-btn-sm" type="button" onclick="toggleCode(this)">代码</button>
+                <button class="ad-btn ad-btn-sm" type="button" onclick="copyCode(this)">复制</button>
+              </div>
+            </div>
+            <div class="comp-stage">
+              <div class="ad-alert">已勾选 <strong>2</strong> 条角色策略，可批量导出或执行合规审计。</div>
+              <div class="ad-alert warning">停用系统管理员角色将影响审批流转，请先指定备用负责人。</div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div class="ad-progress-track" style="flex:1;"><div class="ad-progress-bar" style="width:74%;"></div></div>
+                <span style="font-size:12px;color:var(--ad-text-2);">74%</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <div class="ad-skeleton" style="width:45%;"></div>
+                <div class="ad-skeleton" style="width:92%;"></div>
+              </div>
+            </div>
+            <pre class="comp-code">&lt;div class="ad-alert warning"&gt;请先指定备用负责人。&lt;/div&gt;
+&lt;div class="ad-progress-track"&gt;&lt;div class="ad-progress-bar" style="width:74%;"&gt;&lt;/div&gt;&lt;/div&gt;</pre>
+          </div>
+
+          <div class="comp-card" data-comp="modal drawer result 弹窗 抽屉 结果页">
+            <div class="comp-head">
+              <div class="comp-title">弹窗、抽屉与结果页 <span class="comp-en">Modal / Drawer / Result</span></div>
+              <div class="row" style="gap:6px;">
+                <button class="ad-btn ad-btn-sm" type="button" onclick="toggleCode(this)">代码</button>
+                <button class="ad-btn ad-btn-sm" type="button" onclick="copyCode(this)">复制</button>
+              </div>
+            </div>
+            <div class="comp-stage">
+              <div class="row">
+                <button class="ad-btn ad-btn-primary" type="button" onclick="openDrawer()">打开右侧 Drawer</button>
+                <button class="ad-btn" type="button" onclick="openModal()">打开高危确认 Modal</button>
+                <button class="ad-btn" type="button" onclick="showToast('操作已保存并生效')">触发全局 Message</button>
+              </div>
+              <div class="ad-result" style="padding:14px 10px;background:#fff;border:1px solid var(--ad-border-secondary);border-radius:8px;">
+                <div class="ad-result-icon success">✓</div>
+                <div style="font-weight:600;font-size:15px;">角色策略发布成功</div>
+                <div style="font-size:12.5px;color:var(--ad-text-3);">已同步至 3 个业务集群，约 1 分钟内全部节点生效。</div>
+              </div>
+            </div>
+            <pre class="comp-code">&lt;div class="ad-result"&gt;
+  &lt;div class="ad-result-icon success"&gt;✓&lt;/div&gt;
+  &lt;div&gt;角色策略发布成功&lt;/div&gt;
+&lt;/div&gt;</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pro 3 Templates -->
+      <section class="section" id="pro-templates">
+        <div class="section-head">
+          <h2>Ant Design Pro · 3 套典型页面范式（可切换实景预览）</h2>
+          <span>覆盖中后台最高频的列表、详情与表单结果链路</span>
+        </div>
+
+        <div class="tpl-switch" role="tablist" aria-label="切换 Pro 典型页面范式">
+          <button class="tpl-btn active" type="button" data-tpl="list">① 查询表格页（TableList）</button>
+          <button class="tpl-btn" type="button" data-tpl="profile">② 详情描述页（Profile）</button>
+          <button class="tpl-btn" type="button" data-tpl="form">③ 配置表单与结果页（Form）</button>
+        </div>
+
+        <div class="admin-stage">
+          <aside class="admin-sider">
+            <div class="admin-logo">
+              <span style="width:24px;height:24px;border-radius:6px;background:var(--ad-primary);display:grid;place-items:center;font-size:12px;">A</span>
+              <span>星云权限中台</span>
+            </div>
+            <div class="admin-menu">
+              <button type="button" class="active" data-sider="list">角色与策略列表</button>
+              <button type="button" data-sider="profile">策略详情与审批</button>
+              <button type="button" data-sider="form">新建配置向导</button>
+            </div>
+          </aside>
+          <div class="admin-main">
+            <div class="admin-header">
+              <nav class="ad-breadcrumb" id="tpl-breadcrumb"></nav>
+              <div class="row" style="gap:10px;">
+                <span class="ad-tag ad-tag-blue">生产集群</span>
+                <span style="font-size:13px;color:var(--ad-text-2);">林默</span>
+              </div>
+            </div>
+            <div class="admin-content" id="tpl-body"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Integration -->
+      <section class="section" id="integration">
+        <div class="section-head">
+          <h2>AI 调用与契约文件</h2>
+          <span>配套 tokens.css + tokens.json + AI_RULES.md</span>
+        </div>
+        <pre class="code-block">&lt;!-- 1. 复制 assets/design-systems/antd-admin/tokens.css 到 prototype/assets/design-tokens.css --&gt;
+&lt;link rel="stylesheet" href="../assets/design-tokens.css"&gt;
+&lt;link rel="stylesheet" href="../select-controls.css"&gt;
+
+&lt;!-- 2. 生成前读取 assets/design-systems/antd-admin/AI_RULES.md 与 tokens.json --&gt;
+&lt;!-- 3. 在 page-specs/&lt;page-id&gt;.json 登记引用 --&gt;
+"designSystemRefs": ["assets/design-tokens.css (preset: antd-admin)"]</pre>
+      </section>
+    </main>
+  </div>
+
+  <!-- Create Drawer -->
+  <div class="overlay drawer" id="role-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-box">
+      <div class="dialog-head">
+        <span id="drawer-title">新建角色策略</span>
+        <button class="ad-btn ad-btn-text" type="button" onclick="closeDrawer()" aria-label="关闭抽屉">✕</button>
+      </div>
+      <div class="dialog-body">
+        <div class="form-item">
+          <label for="f-name"><span class="req">*</span>角色名称</label>
+          <input class="ad-input" id="f-name" placeholder="例如：运营审核专员">
+        </div>
+        <div class="form-item">
+          <label for="f-scope"><span class="req">*</span>适用范围</label>
+          <select class="ad-select" id="f-scope">
+            <option value="运营中心">运营中心</option>
+            <option value="数据平台">数据平台</option>
+            <option value="全局只读">全局只读</option>
+          </select>
+        </div>
+        <div class="form-item">
+          <label for="f-desc">策略说明</label>
+          <textarea class="ad-textarea" id="f-desc" placeholder="简述角色可访问的模块与操作边界"></textarea>
+        </div>
+      </div>
+      <div class="dialog-foot">
+        <button class="ad-btn" type="button" onclick="closeDrawer()">取消</button>
+        <button class="ad-btn ad-btn-primary" type="button" id="submit-drawer-btn">确定创建</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Danger Confirm Modal -->
+  <div class="overlay modal" id="danger-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <div class="dialog-head">
+        <span id="modal-title">确认停用该角色策略？</span>
+        <button class="ad-btn ad-btn-text" type="button" onclick="closeModal()" aria-label="关闭弹窗">✕</button>
+      </div>
+      <div class="dialog-body">
+        <p style="margin:0;color:var(--ad-text-2);">停用后，该角色关联的 <strong>18</strong> 位成员将失去运营中心审核操作权限，但不会删除历史操作日志。</p>
+      </div>
+      <div class="dialog-foot">
+        <button class="ad-btn" type="button" onclick="closeModal()">取消</button>
+        <button class="ad-btn ad-btn-danger" type="button" onclick="closeModal();showToast('已确认停用策略（演示）')">确认停用</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const blueSteps = [
+      ['1', '#E6F4FF', '#001D66'], ['2', '#BAE0FF', '#001D66'], ['3', '#91CAFF', '#001D66'],
+      ['4', '#69B1FF', '#001D66'], ['5', '#4096FF', '#FFFFFF'], ['6 ★', '#1677FF', '#FFFFFF'],
+      ['7', '#0958D9', '#FFFFFF'], ['8', '#003EB3', '#FFFFFF'], ['9', '#002C8C', '#FFFFFF'], ['10', '#001D66', '#FFFFFF']
+    ];
+    document.getElementById('blue-ramp').innerHTML = blueSteps.map(([step, hex, fg]) => `
+      <div class="ramp-cell" style="background:${hex};color:${fg};" data-token="var(--ad-blue-${step.split(' ')[0]})">
+        <strong>blue-${step}</strong>
+        <code>${hex}</code>
+      </div>
+    `).join('');
+
+    const icons = [
+      ['search', '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'],
+      ['plus', '<path d="M12 5v14M5 12h14"/>'],
+      ['filter', '<path d="M4 5h16l-6 7v6l-4-2v-4z"/>'],
+      ['download', '<path d="M12 4v11m0 0-4-4m4 4 4-4M4 19h16"/>'],
+      ['edit', '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'],
+      ['trash', '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>'],
+      ['check', '<path d="M20 6 9 17l-5-5"/>'],
+      ['close', '<path d="M18 6 6 18M6 6l12 12"/>'],
+      ['bell', '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>'],
+      ['settings', '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 0 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 0 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 0 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 0 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9c.2.6.8 1 1.5 1H21a2 2 0 0 1 0 4h-.1c-.7 0-1.3.4-1.5 1z"/>'],
+      ['shield', '<path d="M12 3 4 7v6c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V7z"/>'],
+      ['users', '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>'],
+      ['file', '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>'],
+      ['refresh', '<path d="M3 12a9 9 0 0 1 15.5-6.3L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.3L3 16M3 21v-5h5"/>'],
+      ['info', '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>'],
+      ['arrow-right', '<path d="M5 12h14m-6-6 6 6-6 6"/>']
+    ];
+    document.getElementById('icon-grid').innerHTML = icons.map(([name, path]) => {
+      const svg = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`;
+      return `<button class="icon-tile" type="button" data-svg="${svg.replace(/"/g, '&quot;')}">${svg}<span>${name}</span></button>`;
+    }).join('');
+
+    const roles = [
+      { code: 'ROLE_ADMIN', name: '平台系统管理员', scope: '全局管理', status: 'active', members: 6, updatedAt: '2026-11-28 14:20' },
+      { code: 'ROLE_OPS_AUDIT', name: '内容运营审核员', scope: '运营中心', status: 'active', members: 18, updatedAt: '2026-11-26 09:45' },
+      { code: 'ROLE_DATA_VIEW', name: '经营报表分析师', scope: '数据平台', status: 'active', members: 24, updatedAt: '2026-11-20 17:10' },
+      { code: 'ROLE_TEMP_VENDOR', name: '外包临时协作者', scope: '受限项目', status: 'disabled', members: 0, updatedAt: '2026-10-15 11:02' }
+    ];
+
+    let activeTpl = 'list';
+    let queryKeyword = '';
+    let queryStatus = 'all';
+    let formSubmitted = false;
+
+    const toastEl = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+    }
+
+    window.toggleSwitch = function(el) {
+      const checked = el.getAttribute('aria-checked') === 'true';
+      el.setAttribute('aria-checked', String(!checked));
+      showToast(!checked ? '已开启开关' : '已关闭开关');
+    };
+    window.switchTab = function(el) {
+      el.parentElement.querySelectorAll('.ad-tab').forEach((t) => t.classList.remove('active'));
+      el.classList.add('active');
+    };
+    window.toggleCode = function(btn) {
+      const pre = btn.closest('.comp-card').querySelector('.comp-code');
+      pre.classList.toggle('open');
+    };
+    window.copyCode = async function(btn) {
+      const pre = btn.closest('.comp-card').querySelector('.comp-code');
+      try { await navigator.clipboard.writeText(pre.textContent); } catch {}
+      showToast('已复制组件 HTML 代码片段');
+    };
+
+    const drawer = document.getElementById('role-drawer');
+    const modal = document.getElementById('danger-modal');
+    window.openDrawer = () => drawer.classList.add('open');
+    window.closeDrawer = () => drawer.classList.remove('open');
+    window.openModal = () => modal.classList.add('open');
+    window.closeModal = () => modal.classList.remove('open');
+    drawer.addEventListener('click', (e) => { if (e.target === drawer) closeDrawer(); });
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+    function renderProTemplate() {
+      const bc = document.getElementById('tpl-breadcrumb');
+      const body = document.getElementById('tpl-body');
+      document.querySelectorAll('.tpl-btn').forEach((b) => b.classList.toggle('active', b.dataset.tpl === activeTpl));
+      document.querySelectorAll('.admin-menu button').forEach((b) => b.classList.toggle('active', b.dataset.sider === activeTpl));
+
+      if (activeTpl === 'list') {
+        bc.innerHTML = '<span>组织与访问</span><span>/</span><strong>角色与策略列表</strong>';
+        const filtered = roles.filter((r) => {
+          const mq = !queryKeyword || r.name.toLowerCase().includes(queryKeyword) || r.code.toLowerCase().includes(queryKeyword);
+          const ms = queryStatus === 'all' || r.status === queryStatus;
+          return mq && ms;
+        });
+        body.innerHTML = `
+          <div class="ad-card" style="padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:12px;">
+            <input class="ad-input" id="tpl-search" value="${queryKeyword}" placeholder="搜索角色名或编码" style="width:190px;">
+            <select class="ad-select" id="tpl-status">
+              <option value="all" ${queryStatus==='all'?'selected':''}>全部状态</option>
+              <option value="active" ${queryStatus==='active'?'selected':''}>启用中</option>
+              <option value="disabled" ${queryStatus==='disabled'?'selected':''}>已停用</option>
+            </select>
+            <button class="ad-btn ad-btn-primary" type="button" id="tpl-query-btn">查询</button>
+            <button class="ad-btn" type="button" id="tpl-reset-btn">重置</button>
+          </div>
+          <div class="ad-card" style="overflow:hidden;">
+            <div style="padding:14px 16px;display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-size:15px;">角色策略列表（共 ${filtered.length} 条）</strong>
+              <div class="row" style="gap:8px;">
+                <button class="ad-btn" type="button" onclick="showToast('已导出当前策略清单')">导出 CSV</button>
+                <button class="ad-btn ad-btn-primary" type="button" onclick="openDrawer()">+ 新建角色</button>
+              </div>
+            </div>
+            <div class="ad-table-wrap">
+              <table class="ad-table">
+                <thead><tr><th>编码</th><th>角色名称</th><th>范围</th><th>状态</th><th>成员</th><th>操作</th></tr></thead>
+                <tbody>
+                  ${filtered.length ? filtered.map((r) => `
+                    <tr>
+                      <td><code>${r.code}</code></td>
+                      <td><strong>${r.name}</strong></td>
+                      <td><span class="ad-tag">${r.scope}</span></td>
+                      <td><span class="ad-badge-status"><i class="ad-badge-dot ${r.status==='active'?'success':'default'}"></i>${r.status==='active'?'启用中':'已停用'}</span></td>
+                      <td>${r.members}</td>
+                      <td>
+                        <button class="ad-btn ad-btn-link" type="button" onclick="setTpl('profile')">详情</button>
+                        <button class="ad-btn ad-btn-link ${r.status==='active'?'danger':''}" type="button" onclick="toggleRole('${r.code}')">${r.status==='active'?'停用':'启用'}</button>
+                      </td>
+                    </tr>
+                  `).join('') : '<tr><td colspan="6" class="ad-empty">暂无匹配的角色策略，请重置筛选条件</td></tr>'}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+        document.getElementById('tpl-query-btn').addEventListener('click', () => {
+          queryKeyword = document.getElementById('tpl-search').value.trim().toLowerCase();
+          queryStatus = document.getElementById('tpl-status').value;
+          renderProTemplate();
+        });
+        document.getElementById('tpl-reset-btn').addEventListener('click', () => {
+          queryKeyword = '';
+          queryStatus = 'all';
+          renderProTemplate();
+        });
+      } else if (activeTpl === 'profile') {
+        bc.innerHTML = '<a href="javascript:void(0)" onclick="setTpl(\'list\')">角色列表</a><span>/</span><strong>内容运营审核员 · 详情</strong>';
+        body.innerHTML = `
+          <div class="ad-card">
+            <div class="ad-card-head">
+              <div class="row" style="gap:10px;"><span>内容运营审核员</span><span class="ad-tag ad-tag-green">启用中</span></div>
+              <div class="row" style="gap:8px;">
+                <button class="ad-btn" type="button" onclick="openModal()">停用角色</button>
+                <button class="ad-btn ad-btn-primary" type="button" onclick="setTpl('form')">编辑配置</button>
+              </div>
+            </div>
+            <div class="ad-card-body" style="display:flex;flex-direction:column;gap:18px;">
+              <table class="ad-descriptions">
+                <tr><th>角色编码</th><td><code>ROLE_OPS_AUDIT</code></td><th>适用范围</th><td>运营中心</td></tr>
+                <tr><th>当前成员</th><td>18 人</td><th>最近更新时间</th><td>2026-11-26 09:45</td></tr>
+                <tr><th>策略说明</th><td colspan="3">允许查看、审核与驳回运营活动素材，禁止修改系统全局权限和密钥配置。</td></tr>
+              </table>
+              <div>
+                <div style="font-weight:600;margin-bottom:10px;">策略发布审批进度</div>
+                <div class="ad-steps">
+                  <div class="ad-step finish"><span class="ad-step-icon">✓</span><span class="ad-step-title">创建策略</span><span class="ad-step-line"></span></div>
+                  <div class="ad-step finish"><span class="ad-step-icon">✓</span><span class="ad-step-title">安全合规复核</span><span class="ad-step-line"></span></div>
+                  <div class="ad-step process"><span class="ad-step-icon">3</span><span class="ad-step-title">全量生效监控</span></div>
+                </div>
+              </div>
+              <div>
+                <div style="font-weight:600;margin-bottom:10px;">审计时间轴</div>
+                <ul class="ad-timeline">
+                  <li><strong>2026-11-26 09:45</strong> 林默 新增“活动排期查看”只读权限</li>
+                  <li><strong>2026-11-18 16:12</strong> 安全合规委员会完成季度权限复审</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        bc.innerHTML = '<a href="javascript:void(0)" onclick="setTpl(\'list\')">角色列表</a><span>/</span><strong>新建配置向导</strong>';
+        if (formSubmitted) {
+          body.innerHTML = `
+            <div class="ad-card">
+              <div class="ad-result" style="padding:48px 24px;">
+                <div class="ad-result-icon success">✓</div>
+                <h3 style="margin:4px 0 0;font-size:20px;">新角色策略已提交并生效</h3>
+                <p style="margin:0;color:var(--ad-text-3);">已自动同步至对应业务集群，你可以在列表页查看成员授权状态。</p>
+                <div class="row" style="margin-top:12px;">
+                  <button class="ad-btn ad-btn-primary" type="button" onclick="formSubmitted=false;setTpl('list')">返回角色列表</button>
+                  <button class="ad-btn" type="button" onclick="formSubmitted=false;renderProTemplate()">继续配置</button>
+                </div>
+              </div>
+            </div>
+          `;
+        } else {
+          body.innerHTML = `
+            <div class="ad-card">
+              <div class="ad-card-head"><span>配置新策略参数</span><span class="ad-tag ad-tag-blue">标准表单范式</span></div>
+              <div class="ad-card-body" style="max-width:560px;display:flex;flex-direction:column;gap:14px;">
+                <div class="form-item">
+                  <label for="wiz-name"><span class="req">*</span>策略名称</label>
+                  <input class="ad-input" id="wiz-name" placeholder="例如：渠道投放复核员">
+                  <div class="ad-field-error" id="wiz-err" style="display:none;">请填写策略名称后再提交</div>
+                </div>
+                <div class="form-item">
+                  <label for="wiz-scope"><span class="req">*</span>生效环境</label>
+                  <select class="ad-select" id="wiz-scope"><option>生产环境</option><option>灰度环境</option></select>
+                </div>
+                <div class="form-item">
+                  <label>生效模式</label>
+                  <div class="row" style="gap:16px;">
+                    <label class="ad-check-label"><input type="radio" name="wiz-mode" checked> 审批后立即生效</label>
+                    <label class="ad-check-label"><input type="radio" name="wiz-mode"> 定时次日生效</label>
+                  </div>
+                </div>
+                <div class="row" style="padding-top:6px;">
+                  <button class="ad-btn ad-btn-primary" type="button" id="wiz-submit">提交发布</button>
+                  <button class="ad-btn" type="button" onclick="setTpl('list')">取消返回</button>
+                </div>
+              </div>
+            </div>
+          `;
+          document.getElementById('wiz-submit').addEventListener('click', () => {
+            const input = document.getElementById('wiz-name');
+            const err = document.getElementById('wiz-err');
+            if (!input.value.trim()) {
+              input.classList.add('is-error');
+              err.style.display = 'block';
+              input.focus();
+              return;
+            }
+            roles.unshift({
+              code: 'ROLE_CFG_' + String(roles.length + 1).padStart(2, '0'),
+              name: input.value.trim(),
+              scope: document.getElementById('wiz-scope').value,
+              status: 'active',
+              members: 1,
+              updatedAt: '2026-12-01 13:45'
+            });
+            formSubmitted = true;
+            renderProTemplate();
+          });
+        }
+      }
+    }
+
+    window.setTpl = function(tpl) {
+      activeTpl = tpl;
+      renderProTemplate();
+    };
+    window.toggleRole = function(code) {
+      const target = roles.find((r) => r.code === code);
+      if (!target) return;
+      target.status = target.status === 'active' ? 'disabled' : 'active';
+      renderProTemplate();
+      showToast(`${target.name} 已切换为${target.status === 'active' ? '启用中' : '已停用'}`);
+    };
+
+    document.querySelectorAll('.tpl-btn').forEach((b) => b.addEventListener('click', () => setTpl(b.dataset.tpl)));
+    document.querySelectorAll('.admin-menu button').forEach((b) => b.addEventListener('click', () => setTpl(b.dataset.sider)));
+
+    document.getElementById('submit-drawer-btn').addEventListener('click', () => {
+      const nameEl = document.getElementById('f-name');
+      const name = nameEl.value.trim();
+      if (!name) { nameEl.classList.add('is-error'); nameEl.focus(); showToast('请先填写角色名称'); return; }
+      nameEl.classList.remove('is-error');
+      roles.unshift({
+        code: 'ROLE_CUSTOM_' + String(roles.length + 1).padStart(2, '0'),
+        name,
+        scope: document.getElementById('f-scope').value,
+        status: 'active',
+        members: 1,
+        updatedAt: '2026-12-01 13:46'
+      });
+      nameEl.value = '';
+      closeDrawer();
+      activeTpl = 'list';
+      renderProTemplate();
+      showToast(`已创建角色：${name}`);
+    });
+
+    // Search filter for components
+    document.getElementById('comp-search').addEventListener('input', (e) => {
+      const kw = e.target.value.trim().toLowerCase();
+      document.querySelectorAll('.comp-card').forEach((card) => {
+        const hay = (card.dataset.comp + ' ' + card.querySelector('.comp-title').textContent).toLowerCase();
+        card.style.display = !kw || hay.includes(kw) ? '' : 'none';
+      });
+    });
+
+    // Copy token & icons
+    document.querySelectorAll('[data-token]').forEach((el) => {
+      el.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(el.dataset.token); } catch {}
+        showToast(`已复制 Token：${el.dataset.token}`);
+      });
+    });
+    document.querySelectorAll('.icon-tile').forEach((el) => {
+      el.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(el.dataset.svg); } catch {}
+        showToast(`已复制 SVG 图标：${el.textContent.trim()}`);
+      });
+    });
+    document.getElementById('copy-prompt-btn').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText('使用内置设计规范 antd-admin（assets/design-systems/antd-admin/spec.html 与 AI_RULES.md）制作桌面管理后台原型。'); } catch {}
+      showToast('已复制 AI 调用提示词');
+    });
+    document.querySelectorAll('.nav-list a').forEach((a) => {
+      a.addEventListener('click', () => {
+        document.querySelectorAll('.nav-list a').forEach((n) => n.classList.remove('active'));
+        a.classList.add('active');
+      });
+    });
+
+    renderProTemplate();
+  </script>
+</body>
+</html>

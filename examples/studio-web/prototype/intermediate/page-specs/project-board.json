@@ -1,0 +1,1512 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "studio-web-demo",
+  "pageId": "project-board",
+  "title": "项目看板",
+  "purpose": "面向项目负责人和设计师，在同一项目里查找任务、查看上下文并推进交付。任务详情与新建表单属于页内层级，避免频繁跨页打断协作。",
+  "requirementRefs": [
+    "REQ-002",
+    "REQ-003",
+    "REQ-004",
+    "REQ-006",
+    "REQ-007",
+    "REQ-008",
+    "REQ-009",
+    "REQ-010"
+  ],
+  "viewport": {
+    "kind": "web",
+    "width": 1440,
+    "height": 960
+  },
+  "informationPriority": [
+    "工作区导航",
+    "项目信息",
+    "项目视图导航",
+    "任务筛选与新建",
+    "待开始任务列",
+    "进行中任务列",
+    "待确认任务列",
+    "已完成任务列",
+    "任务摘要与属性",
+    "任务说明",
+    "子任务清单",
+    "相关附件",
+    "任务讨论",
+    "新建任务表单"
+  ],
+  "sections": [
+    {
+      "id": "navigation",
+      "title": "工作区导航",
+      "component": "section",
+      "contentRule": "显示栖木品牌、工作区与三页入口；项目列表为山屿咖啡、木间家居、向晚市集。"
+    },
+    {
+      "id": "project-heading",
+      "title": "项目信息",
+      "component": "section",
+      "contentRule": "展示当前项目名称、阶段、服务范围和团队成员，内容按项目 ID 读取。"
+    },
+    {
+      "id": "project-navigation",
+      "title": "项目视图导航",
+      "component": "section",
+      "contentRule": "提供看板与素材库页签，选中当前视图。"
+    },
+    {
+      "id": "board-tools",
+      "title": "任务筛选与新建",
+      "component": "section",
+      "contentRule": "提供任务搜索、负责人筛选、清除筛选、匹配数量；标题区另有新建入口。"
+    },
+    {
+      "id": "column-todo",
+      "title": "待开始任务列",
+      "component": "section",
+      "contentRule": "待开始列只展示 status=todo 的匹配任务。卡片包含标签、标题、说明摘要或封面、优先级、截止日、评论/附件/子任务数量及负责人。"
+    },
+    {
+      "id": "column-doing",
+      "title": "进行中任务列",
+      "component": "section",
+      "contentRule": "进行中列只展示 status=doing 的匹配任务。卡片包含标签、标题、说明摘要或封面、优先级、截止日、评论/附件/子任务数量及负责人。"
+    },
+    {
+      "id": "column-review",
+      "title": "待确认任务列",
+      "component": "section",
+      "contentRule": "待确认列只展示 status=review 的匹配任务。卡片包含标签、标题、说明摘要或封面、优先级、截止日、评论/附件/子任务数量及负责人。"
+    },
+    {
+      "id": "column-done",
+      "title": "已完成任务列",
+      "component": "section",
+      "contentRule": "已完成列只展示 status=done 的匹配任务。卡片包含标签、标题、说明摘要或封面、优先级、截止日、评论/附件/子任务数量及负责人。"
+    },
+    {
+      "id": "task-summary",
+      "title": "任务摘要与属性",
+      "component": "section",
+      "contentRule": "显示任务标签、标题、状态、负责人、截止日与优先级；不存在的任务显示恢复说明。"
+    },
+    {
+      "id": "task-description",
+      "title": "任务说明",
+      "component": "section",
+      "contentRule": "展示这项任务的具体目标、背景和交付要求，不复制项目通用简介。"
+    },
+    {
+      "id": "task-checklist",
+      "title": "子任务清单",
+      "component": "section",
+      "contentRule": "展示任务内的子项与完成数。"
+    },
+    {
+      "id": "task-attachments",
+      "title": "相关附件",
+      "component": "section",
+      "contentRule": "显示本任务关联的素材名、缩略图、格式与版本；没有附件显示明确空态。"
+    },
+    {
+      "id": "task-comments",
+      "title": "任务讨论",
+      "component": "section",
+      "contentRule": "按本地记录顺序展示评论、作者和时间，提供评论输入与提交。"
+    },
+    {
+      "id": "new-task-form",
+      "title": "新建任务表单",
+      "component": "section",
+      "contentRule": "表单包含标题、负责人、截止日与优先级；默认小林、2026-05-15、普通。"
+    }
+  ],
+  "fields": [
+    {
+      "id": "board-search",
+      "label": "搜索任务",
+      "dataRule": "去除首尾空格后按标题与说明包含匹配；空值全部。",
+      "controlType": "text",
+      "requirementRefs": [
+        "REQ-002"
+      ],
+      "moduleId": "board-tools"
+    },
+    {
+      "id": "owner-filter",
+      "label": "负责人",
+      "dataRule": "默认 all，选择固定虚构成员，空值语义为全部。",
+      "controlType": "select",
+      "requirementRefs": [
+        "REQ-002"
+      ],
+      "options": [
+        {
+          "value": "all",
+          "label": "all"
+        },
+        {
+          "value": "小林",
+          "label": "小林"
+        },
+        {
+          "value": "阿禾",
+          "label": "阿禾"
+        },
+        {
+          "value": "木子",
+          "label": "木子"
+        },
+        {
+          "value": "可可",
+          "label": "可可"
+        }
+      ],
+      "moduleId": "board-tools"
+    },
+    {
+      "id": "task-status",
+      "label": "任务状态",
+      "dataRule": "对应 todo/doing/review/done，初始取任务保存值。",
+      "controlType": "select",
+      "requirementRefs": [
+        "REQ-003"
+      ],
+      "options": [
+        {
+          "value": "todo",
+          "label": "todo"
+        },
+        {
+          "value": "doing",
+          "label": "doing"
+        },
+        {
+          "value": "review",
+          "label": "review"
+        },
+        {
+          "value": "done",
+          "label": "done"
+        }
+      ],
+      "moduleId": "task-summary"
+    },
+    {
+      "id": "subtask",
+      "label": "子任务完成状态",
+      "dataRule": "从当前任务 checklist 读取，布尔值。",
+      "controlType": "checkbox",
+      "requirementRefs": [
+        "REQ-003"
+      ],
+      "moduleId": "task-checklist"
+    },
+    {
+      "id": "comment-input",
+      "label": "评论内容",
+      "dataRule": "1–500 字，先 trim；用纯文本转义渲染。",
+      "controlType": "text",
+      "requirementRefs": [
+        "REQ-003"
+      ],
+      "moduleId": "task-comments"
+    },
+    {
+      "id": "new-task-title",
+      "label": "任务名称",
+      "dataRule": "trim 后 1–60 字。",
+      "controlType": "text",
+      "requirementRefs": [
+        "REQ-004"
+      ],
+      "moduleId": "new-task-form"
+    },
+    {
+      "id": "new-owner",
+      "label": "负责人",
+      "dataRule": "默认小林。",
+      "controlType": "select",
+      "requirementRefs": [
+        "REQ-004"
+      ],
+      "options": [
+        {
+          "value": "小林",
+          "label": "小林"
+        },
+        {
+          "value": "阿禾",
+          "label": "阿禾"
+        },
+        {
+          "value": "木子",
+          "label": "木子"
+        },
+        {
+          "value": "可可",
+          "label": "可可"
+        }
+      ],
+      "moduleId": "new-task-form"
+    },
+    {
+      "id": "new-due",
+      "label": "截止日期",
+      "dataRule": "有效 YYYY-MM-DD，默认 2026-05-15。",
+      "controlType": "date",
+      "requirementRefs": [
+        "REQ-004"
+      ],
+      "moduleId": "new-task-form"
+    },
+    {
+      "id": "new-priority",
+      "label": "优先级",
+      "dataRule": "默认普通。",
+      "controlType": "select",
+      "requirementRefs": [
+        "REQ-004"
+      ],
+      "options": [
+        {
+          "value": "低",
+          "label": "低"
+        },
+        {
+          "value": "普通",
+          "label": "普通"
+        },
+        {
+          "value": "高",
+          "label": "高"
+        }
+      ],
+      "moduleId": "new-task-form"
+    }
+  ],
+  "actions": [
+    {
+      "id": "nav-overview",
+      "label": "工作总览",
+      "trigger": "点击工作总览",
+      "result": "进入工作总览。",
+      "failure": "保持当前内容与输入，提示原因并允许重试。",
+      "logic": [
+        "进入工作总览。",
+        "本地读取或原子写入，保存成功后才更新结果；不请求外部服务。"
+      ],
+      "requirementRefs": [
+        "REQ-001"
+      ],
+      "targetPageId": "overview",
+      "moduleId": "navigation"
+    },
+    {
+      "id": "nav-board",
+      "label": "项目看板",
+      "trigger": "点击项目看板",
+      "result": "进入当前项目看板。",
+      "failure": "保持当前内容与输入，提示原因并允许重试。",
+      "logic": [
+        "进入当前项目看板。",
+        "本地读取或原子写入，保存成功后才更新结果；不请求外部服务。"
+      ],
+      "requirementRefs": [
+        "REQ-006"
+      ],
+      "targetPageId": "project-board",
+      "moduleId": "navigation"
+    },
+    {
+      "id": "nav-assets",
+      "label": "素材库",
+      "trigger": "点击素材库",
+      "result": "进入当前项目素材库。",
+      "failure": "保持当前内容与输入，提示原因并允许重试。",
+      "logic": [
+        "进入当前项目素材库。",
+        "本地读取或原子写入，保存成功后才更新结果；不请求外部服务。"
+      ],
+      "requirementRefs": [
+        "REQ-006"
+      ],
+      "targetPageId": "asset-library",
+      "moduleId": "navigation"
+    },
+    {
+      "id": "view-board",
+      "label": "看板",
+      "trigger": "点击看板",
+      "result": "进入对应项目看板。",
+      "failure": "保持当前内容与输入，提示原因并允许重试。",
+      "logic": [
+        "进入对应项目看板。",
+        "本地读取或原子写入，保存成功后才更新结果；不请求外部服务。"
+      ],
+      "requirementRefs": [
+        "REQ-006"
+      ],
+      "targetPageId": "project-board",
+      "moduleId": "project-navigation"
+    },
+    {
+      "id": "view-assets",
+      "label": "素材库",
+      "trigger": "点击素材库",
+      "result": "进入对应项目素材库。",
+      "failure": "保持当前内容与输入，提示原因并允许重试。",
+      "logic": [
+        "进入对应项目素材库。",
+        "本地读取或原子写入，保存成功后才更新结果；不请求外部服务。"
+      ],
+      "requirementRefs": [
+        "REQ-005"
+      ],
+      "targetPageId": "asset-library",
+      "moduleId": "project-navigation"
+    },
+    {
+      "id": "clear-filter",
+      "label": "清除筛选",
+      "trigger": "点击清除筛选",
+      "result": "恢复所有负责人和空关键词。",
+      "failure": "保持当前内容与输入，提示原因并允许重试。",
+      "logic": [
+        "恢复所有负责人和空关键词。",
+        "本地读取或原子写入，保存成功后才更新结果；不请求外部服务。"
+      ],
+      "requirementRefs": [
+        "REQ-002"
+      ],
+      "targetPageId": null,
+      "moduleId": "board-tools"
+    },
+    {
+      "id": "open-new",
+      "label": "新建任务",
+      "trigger": "点击新建任务",
+      "result": "打开页内新建表单。",
+      "failure": "保持当前内容与输入，提示原因并允许重试。",
+      "logic": [
+        "打开页内新建表单。",
+        "本地读取或原子写入，保存成功后才更新结果；不请求外部服务。"
+      ],
+      "requirementRefs": [
+        "REQ-004"
+      ],
+      "targetPageId": null,
+      "moduleId": "board-tools"
+    },
+    {
+      "id": "open-task-todo",
+      "label": "任务卡",
+      "trigger": "点击任务卡",
+      "result": "打开对应任务详情。",
+      "failure": "保持当前内容与输入，提示原因并允许重试。",
+      "logic": [
+        "打开对应任务详情。",
+        "本地读取或原子写入，保存成功后才更新结果；不请求外部服务。"
+      ],
+      "requirementRefs": [
+        "REQ-003"
+      ],
+      "targetPageId": null,
+      "moduleId": "column-todo"
+    },
+    {
+      "id": "open-task-doing",
+      "label": "任务卡",
+      "trigger": "点击任务卡",
+      "result": "打开对应任务详情。",
+      "failure": "保持当前内容与输入，提示原因并允许重试。",
+      "logic": [
+        "打开对应任务详情。",
+        "本地读取或原子写入，保存成功后才更新结果；不请求外部服务。"
+      ],
+      "requirementRefs": [
+        "REQ-003"
+      ],
+      "targetPageId": null,
+      "moduleId": "column-doing"
+    },
+    {
+      "id": "open-task-review",
+      "label": "任务卡",
+      "trigger": "点击任务卡",
+      "result": "打开对应任务详情。",
+      "failure": "保持当前内容与输入，提示原因并允许重试。",
+      "logic": [
+        "打开对应任务详情。",
+        "本地读取或原子写入，保存成功后才更新结果；不请求外部服务。"
+      ],
+      "requirementRefs": [
+        "REQ-003"
+      ],
+      "targetPageId": null,
+      "moduleId": "column-review"
+    },
+    {
+      "id": "open-task-done",
+      "label": "任务卡",
+      "trigger": "点击任务卡",
+      "result": "打开对应任务详情。",
+      "failure": "保持当前内容与输入，提示原因并允许重试。",
+      "logic": [
+        "打开对应任务详情。",
+        "本地读取或原子写入，保存成功后才更新结果；不请求外部服务。"
+      ],
+      "requirementRefs": [
+        "REQ-003"
+      ],
+      "targetPageId": null,
+      "moduleId": "column-done"
+    },
+    {
+      "id": "change-status",
+      "label": "任务状态",
+      "trigger": "点击任务状态",
+      "result": "保存新状态并更新看板与总览进度。",
+      "failure": "保持当前内容与输入，提示原因并允许重试。",
+      "logic": [
+        "保存新状态并更新看板与总览进度。",
+        "本地读取或原子写入，保存成功后才更新结果；不请求外部服务。"
+      ],
+      "requirementRefs": [
+        "REQ-003"
+      ],
+      "targetPageId": null,
+      "moduleId": "task-summary"
+    },
+    {
+      "id": "toggle-subtask",
+      "label": "子任务",
+      "trigger": "点击子任务",
+      "result": "保存子任务勾选并更新卡片计数。",
+      "failure": "保持当前内容与输入，提示原因并允许重试。",
+      "logic": [
+        "保存子任务勾选并更新卡片计数。",
+        "本地读取或原子写入，保存成功后才更新结果；不请求外部服务。"
+      ],
+      "requirementRefs": [
+        "REQ-003"
+      ],
+      "targetPageId": null,
+      "moduleId": "task-checklist"
+    },
+    {
+      "id": "open-attachment",
+      "label": "相关附件",
+      "trigger": "点击相关附件",
+      "result": "携带项目和素材 ID 进入素材库。",
+      "failure": "保持当前内容与输入，提示原因并允许重试。",
+      "logic": [
+        "携带项目和素材 ID 进入素材库。",
+        "本地读取或原子写入，保存成功后才更新结果；不请求外部服务。"
+      ],
+      "requirementRefs": [
+        "REQ-003",
+        "REQ-005"
+      ],
+      "targetPageId": "asset-library",
+      "moduleId": "task-attachments"
+    },
+    {
+      "id": "post-comment",
+      "label": "发表评论",
+      "trigger": "点击发表评论",
+      "result": "原子保存评论并更新卡片评论数。",
+      "failure": "保持当前内容与输入，提示原因并允许重试。",
+      "logic": [
+        "原子保存评论并更新卡片评论数。",
+        "本地读取或原子写入，保存成功后才更新结果；不请求外部服务。"
+      ],
+      "requirementRefs": [
+        "REQ-003"
+      ],
+      "targetPageId": null,
+      "moduleId": "task-comments"
+    },
+    {
+      "id": "create-task",
+      "label": "创建任务",
+      "trigger": "点击创建任务",
+      "result": "新增任务、项目分母和动态同步更新；若被筛选隐藏则提示清除筛选。",
+      "failure": "保持当前内容与输入，提示原因并允许重试。",
+      "logic": [
+        "新增任务、项目分母和动态同步更新；若被筛选隐藏则提示清除筛选。",
+        "本地读取或原子写入，保存成功后才更新结果；不请求外部服务。"
+      ],
+      "requirementRefs": [
+        "REQ-004"
+      ],
+      "targetPageId": null,
+      "moduleId": "new-task-form"
+    }
+  ],
+  "states": [
+    {
+      "id": "normal",
+      "applicable": true,
+      "description": "显示当前页面的业务内容与主要操作。"
+    },
+    {
+      "id": "empty",
+      "applicable": true,
+      "description": "没有匹配结果或对象不存在时保留导航与条件，提供清除或返回入口。"
+    },
+    {
+      "id": "error",
+      "applicable": true,
+      "description": "本地读取或保存失败时提示重试；失败不产生成功结果，不丢失当前输入。"
+    },
+    {
+      "id": "loading",
+      "applicable": false,
+      "description": "本地同步读取，不单独展示加载状态。"
+    },
+    {
+      "id": "forbidden",
+      "applicable": false,
+      "description": "虚构公开案例不包含登录权限模型。"
+    },
+    {
+      "id": "expired",
+      "applicable": false,
+      "description": "固定演示时间线，不根据系统日期失效。"
+    }
+  ],
+  "annotations": [
+    {
+      "id": "project-board-note-1",
+      "title": "工作区导航",
+      "scope": "module",
+      "moduleId": "navigation",
+      "content": "展示内容\n显示栖木品牌、工作区与三页入口；项目列表为山屿咖啡、木间家居、向晚市集。\n\n交互逻辑\n总览无项目参数；项目看板与素材库携带当前项目 ID；不存在的项目显示恢复入口。",
+      "requirementRefs": [
+        "REQ-001",
+        "REQ-006"
+      ],
+      "covers": [
+        "section:navigation",
+        "action:nav-overview",
+        "action:nav-board",
+        "action:nav-assets"
+      ],
+      "requiredDimensions": [
+        "content",
+        "interaction"
+      ],
+      "ruleSources": [
+        {
+          "dimension": "content",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-001",
+            "REQ-006"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "interaction",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-001",
+            "REQ-006"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        }
+      ],
+      "anchor": {
+        "anchorId": "navigation",
+        "offset": {
+          "x": 8,
+          "y": 8
+        },
+        "fallback": {
+          "x": 8,
+          "y": 10,
+          "coordinateSpace": "reference-viewport-percent"
+        },
+        "bindingStatus": "bound"
+      }
+    },
+    {
+      "id": "project-board-note-2",
+      "title": "项目信息",
+      "scope": "module",
+      "moduleId": "project-heading",
+      "content": "展示内容\n展示当前项目名称、阶段、服务范围和团队成员，内容按项目 ID 读取。",
+      "requirementRefs": [
+        "REQ-006",
+        "REQ-009"
+      ],
+      "covers": [
+        "section:project-heading"
+      ],
+      "requiredDimensions": [
+        "content"
+      ],
+      "ruleSources": [
+        {
+          "dimension": "content",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-006",
+            "REQ-009"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        }
+      ],
+      "anchor": {
+        "anchorId": "project-heading",
+        "offset": {
+          "x": 8,
+          "y": 8
+        },
+        "fallback": {
+          "x": 8,
+          "y": 16,
+          "coordinateSpace": "reference-viewport-percent"
+        },
+        "bindingStatus": "bound"
+      }
+    },
+    {
+      "id": "project-board-note-3",
+      "title": "项目视图导航",
+      "scope": "module",
+      "moduleId": "project-navigation",
+      "content": "展示内容\n提供看板与素材库页签，选中当前视图。\n\n交互逻辑\n切换时携带项目 ID，返回看板恢复本项目筛选条件与已保存任务。",
+      "requirementRefs": [
+        "REQ-005",
+        "REQ-006"
+      ],
+      "covers": [
+        "section:project-navigation",
+        "action:view-board",
+        "action:view-assets"
+      ],
+      "requiredDimensions": [
+        "content",
+        "interaction"
+      ],
+      "ruleSources": [
+        {
+          "dimension": "content",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-005",
+            "REQ-006"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "interaction",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-005",
+            "REQ-006"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        }
+      ],
+      "anchor": {
+        "anchorId": "project-navigation",
+        "offset": {
+          "x": 8,
+          "y": 8
+        },
+        "fallback": {
+          "x": 8,
+          "y": 22,
+          "coordinateSpace": "reference-viewport-percent"
+        },
+        "bindingStatus": "bound"
+      }
+    },
+    {
+      "id": "project-board-note-4",
+      "title": "任务筛选与新建",
+      "scope": "module",
+      "moduleId": "board-tools",
+      "content": "展示内容\n提供任务搜索、负责人筛选、清除筛选、匹配数量；标题区另有新建入口。\n\n数据规则\n按项目分别保存条件，不跨项目串用。\n\n交互逻辑\n输入即过滤；关键词匹配标题与说明，和负责人条件取交集；清除同时重置两条件。",
+      "requirementRefs": [
+        "REQ-002",
+        "REQ-004",
+        "REQ-006"
+      ],
+      "covers": [
+        "section:board-tools",
+        "field:board-search",
+        "field:owner-filter",
+        "action:clear-filter",
+        "action:open-new"
+      ],
+      "requiredDimensions": [
+        "content",
+        "data",
+        "interaction"
+      ],
+      "ruleSources": [
+        {
+          "dimension": "content",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-002",
+            "REQ-004",
+            "REQ-006"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "data",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-002",
+            "REQ-004",
+            "REQ-006"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "interaction",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-002",
+            "REQ-004",
+            "REQ-006"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        }
+      ],
+      "anchor": {
+        "anchorId": "board-tools",
+        "offset": {
+          "x": 8,
+          "y": 8
+        },
+        "fallback": {
+          "x": 8,
+          "y": 28,
+          "coordinateSpace": "reference-viewport-percent"
+        },
+        "bindingStatus": "bound"
+      }
+    },
+    {
+      "id": "project-board-note-5",
+      "title": "待开始任务列",
+      "scope": "module",
+      "moduleId": "column-todo",
+      "content": "展示内容\n待开始列只展示 status=todo 的匹配任务。卡片包含标签、标题、说明摘要或封面、优先级、截止日、评论/附件/子任务数量及负责人。\n\n数据规则\n主项目初始四列 3/4/3/2；列计数是当前筛选结果数量，项目进度按全量任务计算。\n\n交互逻辑\n点击或按 Enter/空格打开对应任务抽屉；列头加号打开新建任务。无结果保留列与数量，清除筛选可恢复。",
+      "requirementRefs": [
+        "REQ-002",
+        "REQ-003",
+        "REQ-004"
+      ],
+      "covers": [
+        "section:column-todo",
+        "action:open-task-todo"
+      ],
+      "requiredDimensions": [
+        "content",
+        "data",
+        "interaction"
+      ],
+      "ruleSources": [
+        {
+          "dimension": "content",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-002",
+            "REQ-003",
+            "REQ-004"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "data",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-002",
+            "REQ-003",
+            "REQ-004"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "interaction",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-002",
+            "REQ-003",
+            "REQ-004"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        }
+      ],
+      "anchor": {
+        "anchorId": "column-todo",
+        "offset": {
+          "x": 8,
+          "y": 8
+        },
+        "fallback": {
+          "x": 8,
+          "y": 34,
+          "coordinateSpace": "reference-viewport-percent"
+        },
+        "bindingStatus": "bound"
+      }
+    },
+    {
+      "id": "project-board-note-6",
+      "title": "进行中任务列",
+      "scope": "module",
+      "moduleId": "column-doing",
+      "content": "展示内容\n进行中列只展示 status=doing 的匹配任务。卡片包含标签、标题、说明摘要或封面、优先级、截止日、评论/附件/子任务数量及负责人。\n\n数据规则\n主项目初始四列 3/4/3/2；列计数是当前筛选结果数量，项目进度按全量任务计算。\n\n交互逻辑\n点击或按 Enter/空格打开对应任务抽屉；列头加号打开新建任务。无结果保留列与数量，清除筛选可恢复。",
+      "requirementRefs": [
+        "REQ-002",
+        "REQ-003",
+        "REQ-004"
+      ],
+      "covers": [
+        "section:column-doing",
+        "action:open-task-doing"
+      ],
+      "requiredDimensions": [
+        "content",
+        "data",
+        "interaction"
+      ],
+      "ruleSources": [
+        {
+          "dimension": "content",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-002",
+            "REQ-003",
+            "REQ-004"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "data",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-002",
+            "REQ-003",
+            "REQ-004"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "interaction",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-002",
+            "REQ-003",
+            "REQ-004"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        }
+      ],
+      "anchor": {
+        "anchorId": "column-doing",
+        "offset": {
+          "x": 8,
+          "y": 8
+        },
+        "fallback": {
+          "x": 8,
+          "y": 40,
+          "coordinateSpace": "reference-viewport-percent"
+        },
+        "bindingStatus": "bound"
+      }
+    },
+    {
+      "id": "project-board-note-7",
+      "title": "待确认任务列",
+      "scope": "module",
+      "moduleId": "column-review",
+      "content": "展示内容\n待确认列只展示 status=review 的匹配任务。卡片包含标签、标题、说明摘要或封面、优先级、截止日、评论/附件/子任务数量及负责人。\n\n数据规则\n主项目初始四列 3/4/3/2；列计数是当前筛选结果数量，项目进度按全量任务计算。\n\n交互逻辑\n点击或按 Enter/空格打开对应任务抽屉；列头加号打开新建任务。无结果保留列与数量，清除筛选可恢复。",
+      "requirementRefs": [
+        "REQ-002",
+        "REQ-003",
+        "REQ-004"
+      ],
+      "covers": [
+        "section:column-review",
+        "action:open-task-review"
+      ],
+      "requiredDimensions": [
+        "content",
+        "data",
+        "interaction"
+      ],
+      "ruleSources": [
+        {
+          "dimension": "content",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-002",
+            "REQ-003",
+            "REQ-004"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "data",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-002",
+            "REQ-003",
+            "REQ-004"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "interaction",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-002",
+            "REQ-003",
+            "REQ-004"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        }
+      ],
+      "anchor": {
+        "anchorId": "column-review",
+        "offset": {
+          "x": 8,
+          "y": 8
+        },
+        "fallback": {
+          "x": 8,
+          "y": 46,
+          "coordinateSpace": "reference-viewport-percent"
+        },
+        "bindingStatus": "bound"
+      }
+    },
+    {
+      "id": "project-board-note-8",
+      "title": "已完成任务列",
+      "scope": "module",
+      "moduleId": "column-done",
+      "content": "展示内容\n已完成列只展示 status=done 的匹配任务。卡片包含标签、标题、说明摘要或封面、优先级、截止日、评论/附件/子任务数量及负责人。\n\n数据规则\n主项目初始四列 3/4/3/2；列计数是当前筛选结果数量，项目进度按全量任务计算。\n\n交互逻辑\n点击或按 Enter/空格打开对应任务抽屉；列头加号打开新建任务。无结果保留列与数量，清除筛选可恢复。",
+      "requirementRefs": [
+        "REQ-002",
+        "REQ-003",
+        "REQ-004"
+      ],
+      "covers": [
+        "section:column-done",
+        "action:open-task-done"
+      ],
+      "requiredDimensions": [
+        "content",
+        "data",
+        "interaction"
+      ],
+      "ruleSources": [
+        {
+          "dimension": "content",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-002",
+            "REQ-003",
+            "REQ-004"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "data",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-002",
+            "REQ-003",
+            "REQ-004"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "interaction",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-002",
+            "REQ-003",
+            "REQ-004"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        }
+      ],
+      "anchor": {
+        "anchorId": "column-done",
+        "offset": {
+          "x": 8,
+          "y": 8
+        },
+        "fallback": {
+          "x": 8,
+          "y": 52,
+          "coordinateSpace": "reference-viewport-percent"
+        },
+        "bindingStatus": "bound"
+      }
+    },
+    {
+      "id": "project-board-note-9",
+      "title": "任务摘要与属性",
+      "scope": "module",
+      "moduleId": "task-summary",
+      "content": "展示内容\n显示任务标签、标题、状态、负责人、截止日与优先级；不存在的任务显示恢复说明。\n\n交互逻辑\n切换状态后成功保存才更新卡片归属、列计数与总览完成进度；保存失败恢复旧选项。",
+      "requirementRefs": [
+        "REQ-003"
+      ],
+      "covers": [
+        "section:task-summary",
+        "field:task-status",
+        "action:change-status"
+      ],
+      "requiredDimensions": [
+        "content",
+        "interaction"
+      ],
+      "ruleSources": [
+        {
+          "dimension": "content",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-003"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "interaction",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-003"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        }
+      ],
+      "anchor": {
+        "anchorId": "task-summary",
+        "offset": {
+          "x": 8,
+          "y": 8
+        },
+        "fallback": {
+          "x": 8,
+          "y": 58,
+          "coordinateSpace": "reference-viewport-percent"
+        },
+        "bindingStatus": "bound",
+        "previewTriggerId": "task-summary",
+        "previewOffset": {
+          "x": 62,
+          "y": 52
+        }
+      }
+    },
+    {
+      "id": "project-board-note-10",
+      "title": "任务说明",
+      "scope": "module",
+      "moduleId": "task-description",
+      "content": "展示内容\n展示这项任务的具体目标、背景和交付要求，不复制项目通用简介。\n\n交互逻辑\n关闭抽屉后保留看板位置和筛选；描述为当前任务独立数据。",
+      "requirementRefs": [
+        "REQ-003"
+      ],
+      "covers": [
+        "section:task-description"
+      ],
+      "requiredDimensions": [
+        "content",
+        "interaction"
+      ],
+      "ruleSources": [
+        {
+          "dimension": "content",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-003"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "interaction",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-003"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        }
+      ],
+      "anchor": {
+        "anchorId": "task-description",
+        "offset": {
+          "x": 8,
+          "y": 8
+        },
+        "fallback": {
+          "x": 8,
+          "y": 64,
+          "coordinateSpace": "reference-viewport-percent"
+        },
+        "bindingStatus": "bound",
+        "previewTriggerId": "task-summary",
+        "previewOffset": {
+          "x": 14,
+          "y": 72
+        }
+      }
+    },
+    {
+      "id": "project-board-note-11",
+      "title": "子任务清单",
+      "scope": "module",
+      "moduleId": "task-checklist",
+      "content": "展示内容\n展示任务内的子项与完成数。\n\n交互逻辑\n勾选成功后保存；失败恢复原勾选。只改变子项，不自动把主任务改成完成。",
+      "requirementRefs": [
+        "REQ-003"
+      ],
+      "covers": [
+        "section:task-checklist",
+        "field:subtask",
+        "action:toggle-subtask"
+      ],
+      "requiredDimensions": [
+        "content",
+        "interaction"
+      ],
+      "ruleSources": [
+        {
+          "dimension": "content",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-003"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "interaction",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-003"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        }
+      ],
+      "anchor": {
+        "anchorId": "task-checklist",
+        "offset": {
+          "x": 8,
+          "y": 8
+        },
+        "fallback": {
+          "x": 8,
+          "y": 70,
+          "coordinateSpace": "reference-viewport-percent"
+        },
+        "bindingStatus": "bound",
+        "previewTriggerId": "task-summary",
+        "previewOffset": {
+          "x": 38,
+          "y": 72
+        }
+      }
+    },
+    {
+      "id": "project-board-note-12",
+      "title": "相关附件",
+      "scope": "module",
+      "moduleId": "task-attachments",
+      "content": "展示内容\n显示本任务关联的素材名、缩略图、格式与版本；没有附件显示明确空态。\n\n交互逻辑\n点击附件进入当前项目素材库并打开对应预览。",
+      "requirementRefs": [
+        "REQ-003",
+        "REQ-005"
+      ],
+      "covers": [
+        "section:task-attachments",
+        "action:open-attachment"
+      ],
+      "requiredDimensions": [
+        "content",
+        "interaction"
+      ],
+      "ruleSources": [
+        {
+          "dimension": "content",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-003",
+            "REQ-005"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "interaction",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-003",
+            "REQ-005"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        }
+      ],
+      "anchor": {
+        "anchorId": "task-attachments",
+        "offset": {
+          "x": 8,
+          "y": 8
+        },
+        "fallback": {
+          "x": 8,
+          "y": 76,
+          "coordinateSpace": "reference-viewport-percent"
+        },
+        "bindingStatus": "bound",
+        "previewTriggerId": "task-summary",
+        "previewOffset": {
+          "x": 62,
+          "y": 72
+        }
+      }
+    },
+    {
+      "id": "project-board-note-13",
+      "title": "任务讨论",
+      "scope": "module",
+      "moduleId": "task-comments",
+      "content": "展示内容\n按本地记录顺序展示评论、作者和时间，提供评论输入与提交。\n\n数据规则\n本轮只有虚构昵称与当前用户小林，无真实消息发送。\n\n交互逻辑\n评论去首尾空格后 1–500 字，空值就地提示；成功才追加评论、更新数量并清空输入，保存失败保留输入。",
+      "requirementRefs": [
+        "REQ-003",
+        "REQ-007"
+      ],
+      "covers": [
+        "section:task-comments",
+        "field:comment-input",
+        "action:post-comment"
+      ],
+      "requiredDimensions": [
+        "content",
+        "data",
+        "interaction"
+      ],
+      "ruleSources": [
+        {
+          "dimension": "content",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-003",
+            "REQ-007"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "data",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-003",
+            "REQ-007"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "interaction",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-003",
+            "REQ-007"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        }
+      ],
+      "anchor": {
+        "anchorId": "task-comments",
+        "offset": {
+          "x": 8,
+          "y": 8
+        },
+        "fallback": {
+          "x": 8,
+          "y": 82,
+          "coordinateSpace": "reference-viewport-percent"
+        },
+        "bindingStatus": "bound",
+        "previewTriggerId": "task-summary",
+        "previewOffset": {
+          "x": 14,
+          "y": 92
+        }
+      }
+    },
+    {
+      "id": "project-board-note-14",
+      "title": "新建任务表单",
+      "scope": "module",
+      "moduleId": "new-task-form",
+      "content": "展示内容\n表单包含标题、负责人、截止日与优先级；默认小林、2026-05-15、普通。\n\n数据规则\n仅本地保存，不调用真实接口。\n\n交互逻辑\n标题 trim 后必填且最多 60 字，日期必须有效；创建成功加入待开始列并更新总数。取消不保存，有输入时关闭需二次确认，保存失败保留输入。",
+      "requirementRefs": [
+        "REQ-004",
+        "REQ-007"
+      ],
+      "covers": [
+        "section:new-task-form",
+        "field:new-task-title",
+        "field:new-owner",
+        "field:new-due",
+        "field:new-priority",
+        "action:create-task"
+      ],
+      "requiredDimensions": [
+        "content",
+        "data",
+        "interaction"
+      ],
+      "ruleSources": [
+        {
+          "dimension": "content",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-004",
+            "REQ-007"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "data",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-004",
+            "REQ-007"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "interaction",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-004",
+            "REQ-007"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        }
+      ],
+      "anchor": {
+        "anchorId": "new-task-form",
+        "offset": {
+          "x": 8,
+          "y": 8
+        },
+        "fallback": {
+          "x": 8,
+          "y": 88,
+          "coordinateSpace": "reference-viewport-percent"
+        },
+        "bindingStatus": "bound",
+        "previewTriggerId": "new-task-form",
+        "previewOffset": {
+          "x": 38,
+          "y": 92
+        }
+      }
+    }
+  ],
+  "handoff": {
+    "version": "2.2",
+    "audience": "frontend-development",
+    "completenessTarget": "implement-without-opening-prd",
+    "annotationPolicy": {
+      "strategy": "module-complete",
+      "moduleSource": "sections",
+      "coverageScope": "full-page",
+      "requiredDimensions": [],
+      "minimumApplicableDimensions": 1
+    },
+    "coverageDimensions": [
+      "fields",
+      "content",
+      "actions",
+      "states",
+      "navigation",
+      "acceptance"
+    ],
+    "pageOverview": {},
+    "statusTransitions": [
+      {
+        "id": "task-status-update",
+        "from": "todo / doing / review / done",
+        "trigger": "在任务抽屉选择状态",
+        "to": "所选状态",
+        "rule": "本地保存成功后更新任务归属、列计数与完成进度；失败恢复原值。",
+        "requirementRefs": [
+          "REQ-003"
+        ]
+      }
+    ],
+    "acceptanceCriteria": [
+      {
+        "id": "AC-project-board-1",
+        "title": "筛选无结果与恢复",
+        "given": "存在不同负责人任务",
+        "when": "输入不匹配词后清除筛选",
+        "then": "先显示各列零计数，再恢复全部任务。",
+        "requirementRefs": [
+          "REQ-002"
+        ]
+      },
+      {
+        "id": "AC-project-board-2",
+        "title": "保存与刷新",
+        "given": "打开任务详情",
+        "when": "修改状态、勾子任务、发表评论并刷新",
+        "then": "三项操作保留，卡片计数与总览一致。",
+        "requirementRefs": [
+          "REQ-003",
+          "REQ-007"
+        ]
+      },
+      {
+        "id": "AC-project-board-3",
+        "title": "新建校验与取消",
+        "given": "打开新建任务表单",
+        "when": "提交空标题，再填写并取消",
+        "then": "错误有就地提示，取消不新增任务。",
+        "requirementRefs": [
+          "REQ-004"
+        ]
+      },
+      {
+        "id": "AC-project-board-4",
+        "title": "保存失败恢复",
+        "given": "浏览器阻止本地写入",
+        "when": "修改状态或发表评论",
+        "then": "保持旧状态或输入，明确提示失败，可重试。",
+        "requirementRefs": [
+          "REQ-008"
+        ]
+      }
+    ],
+    "relatedDocs": [
+      {
+        "label": "案例 PRD 与模拟边界",
+        "path": "docs/PRD.md"
+      },
+      {
+        "label": "本页已确认定义",
+        "path": "intermediate/page-briefs/project-board.md"
+      }
+    ]
+  },
+  "designSystemRefs": [
+    "assets/studio.css",
+    "select-controls.css"
+  ],
+  "openQuestions": []
+}

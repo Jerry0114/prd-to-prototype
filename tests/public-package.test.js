@@ -88,7 +88,38 @@ async function main() {
       assert.match(result.stderr, /excluded-artifact/);
       assert.doesNotMatch(result.stderr, /SAMPLE=fixture/);
     });
-    console.log(`\n独立包测试：${passed}/7 通过`);
+    await test('内置 4 套开源风格设计规范资产完整且纯离线', () => {
+      const registryPath = path.join(root, 'assets/design-systems/registry.json');
+      const registry = JSON.parse(fs.readFileSync(registryPath, 'utf8'));
+      assert.equal(Array.isArray(registry.presets), true);
+      assert.equal(registry.presets.length, 4);
+      assert.equal(fs.existsSync(path.join(root, registry.indexHtml)), true);
+      assert.equal(fs.existsSync(path.join(root, registry.catalogDoc)), true);
+      assert.equal(fs.existsSync(path.join(root, 'references/design-system-mcp.md')), true);
+      const expectedIds = ['antd-admin', 'tdesign-mobile', 'semi-workspace', 'antdx-ai'];
+      assert.deepEqual(registry.presets.map(p => p.id), expectedIds);
+      const externalAssetPattern = /<(?:script|link|img)[^>]+(?:src|href)=["']https?:\/\//i;
+      const cssImportPattern = /@import\s+url\(\s*["']?https?:\/\//i;
+      for (const preset of registry.presets) {
+        const specPath = path.join(root, preset.files.specHtml);
+        const tokensPath = path.join(root, preset.files.tokensCss);
+        const tokensJsonPath = path.join(root, preset.files.tokensJson);
+        const aiRulesPath = path.join(root, preset.files.aiRules);
+        assert.equal(fs.existsSync(specPath), true, preset.files.specHtml);
+        assert.equal(fs.existsSync(tokensPath), true, preset.files.tokensCss);
+        assert.equal(fs.existsSync(tokensJsonPath), true, preset.files.tokensJson);
+        assert.equal(fs.existsSync(aiRulesPath), true, preset.files.aiRules);
+        const parsedTokens = JSON.parse(fs.readFileSync(tokensJsonPath, 'utf8'));
+        assert.equal(parsedTokens.presetId, preset.id, `${preset.id} tokens.json presetId mismatch`);
+        const specHtml = fs.readFileSync(specPath, 'utf8');
+        const tokensCss = fs.readFileSync(tokensPath, 'utf8');
+        assert.equal(externalAssetPattern.test(specHtml), false, `${preset.id} spec must stay offline`);
+        assert.equal(cssImportPattern.test(tokensCss), false, `${preset.id} tokens must stay offline`);
+      }
+      const indexHtml = fs.readFileSync(path.join(root, registry.indexHtml), 'utf8');
+      assert.equal(externalAssetPattern.test(indexHtml), false, 'design-systems index must stay offline');
+    });
+    console.log(`\n独立包测试：${passed}/8 通过`);
   } finally {
     if (server) await new Promise(resolve => { server.closeAllConnections(); server.close(resolve); });
     fs.rmSync(temp, { recursive: true, force: true });

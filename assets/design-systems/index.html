@@ -1,0 +1,1131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PRD → Prototype · 内置开源设计规范体系</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-subtle: #f8f9fc;
+      --text-1: #111827;
+      --text-2: #4b5563;
+      --text-3: #6b7280;
+      --border: #e5e7eb;
+      --border-strong: #d1d5db;
+      --brand: #2537b8;
+      --brand-hover: #1d2c96;
+      --brand-soft: #eef0fd;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 32px rgba(15, 23, 42, 0.05);
+      --shadow-hover: 0 4px 12px rgba(15, 23, 42, 0.06), 0 20px 44px rgba(15, 23, 42, 0.10);
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--text-1);
+      background:
+        radial-gradient(920px 360px at 82% -8%, rgba(37, 55, 184, 0.08), transparent 60%),
+        radial-gradient(640px 280px at 8% 0%, rgba(22, 119, 255, 0.06), transparent 60%),
+        var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(229, 231, 235, 0.85);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 13px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(145deg, #2537b8, #3b53e6);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 10px rgba(37, 55, 184, 0.28);
+    }
+
+    .topbar-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-2);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-2);
+    }
+
+    .pill strong { color: var(--text-1); font-weight: 600; }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 40px 28px 80px;
+    }
+
+    /* Editorial Hero */
+    .hero {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 40px 42px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 30px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr);
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(37, 55, 184, 0.07) 1px, transparent 1px);
+      background-size: 20px 20px;
+      mask-image: linear-gradient(125deg, transparent 40%, #000 100%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--brand);
+      background: var(--brand-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 34px;
+      line-height: 1.22;
+      letter-spacing: -0.025em;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--text-2);
+      font-size: 14.5px;
+      max-width: 660px;
+    }
+
+    .hero-stats {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .stat-tile {
+      background: rgba(248, 249, 252, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .stat-num {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-1);
+      line-height: 1.15;
+    }
+
+    .stat-label {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--text-3);
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .tabs {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-2);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 150ms var(--ease), color 150ms var(--ease);
+    }
+
+    .tab-btn:hover { background: var(--surface-subtle); color: var(--text-1); }
+    .tab-btn.active { background: var(--brand); color: #fff; font-weight: 600; }
+
+    /* Showcase Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+      transition: transform 220ms var(--ease), box-shadow 220ms var(--ease), border-color 220ms var(--ease);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: #cbd5e1;
+      box-shadow: var(--shadow-hover);
+    }
+
+    .card-cover {
+      position: relative;
+      height: 248px;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      display: block;
+      text-decoration: none;
+    }
+
+    .card-cover svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .cover-badge {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.88);
+      color: #111827;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    .cover-badge i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .card-body {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .card-subtitle {
+      font-size: 12px;
+      color: var(--text-3);
+      margin-top: 2px;
+    }
+
+    .preset-id {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--brand);
+      background: var(--brand-soft);
+      padding: 4px 9px;
+      border-radius: 7px;
+      white-space: nowrap;
+    }
+
+    .card-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-2);
+    }
+
+    .palette-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-2);
+    }
+
+    .palette-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .palette-dots i {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+    }
+
+    .spec-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      font-size: 12px;
+      color: var(--text-2);
+      background: #f3f4f6;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .card-actions {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 15px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-1);
+      transition: background 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
+    }
+
+    .btn:hover { background: var(--surface-subtle); border-color: #9ca3af; }
+    .btn.primary {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+    }
+    .btn.primary:hover { background: var(--brand-hover); border-color: var(--brand-hover); }
+
+    /* Matrix Comparison */
+    .section-card {
+      margin-top: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px 28px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .section-card h2 {
+      margin: 0 0 6px;
+      font-size: 18px;
+    }
+
+    .section-card > p {
+      margin: 0 0 18px;
+      font-size: 13.5px;
+      color: var(--text-2);
+    }
+
+    .matrix-wrap { overflow-x: auto; }
+    .matrix {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .matrix th, .matrix td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    .matrix th {
+      background: var(--surface-subtle);
+      color: var(--text-2);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .matrix tr:last-child td { border-bottom: 0; }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #0f172a;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .step-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      font-size: 13px;
+      color: var(--text-2);
+    }
+
+    .step-box strong {
+      display: block;
+      color: var(--text-1);
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    footer {
+      margin-top: 32px;
+      font-size: 12px;
+      color: var(--text-3);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      background: #111827;
+      color: #fff;
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-size: 13px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.24);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 180ms var(--ease), transform 180ms var(--ease);
+      z-index: 99;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; padding: 28px; }
+      .grid, .steps-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h8a5 5 0 0 1 0 10H6z"/><path d="M6 14v6"/></svg>
+        </span>
+        <span>PRD → Prototype · 开源设计规范资产库</span>
+      </div>
+      <div class="topbar-links">
+        <span class="pill">对标官方标准 · <strong>原型实用克制版</strong></span>
+        <span class="pill">纯离线 HTML + CSS + JSON + AI Rules</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div style="position:relative;z-index:1;">
+        <span class="hero-eyebrow">Built-in Design Systems · v1.1</span>
+        <h1>4 套主流开源设计体系，<br>开箱即用的离线规范资产</h1>
+        <p>
+          分别对标 <strong>Ant Design 5 / Pro</strong>、<strong>TDesign Mobile</strong>、<strong>Semi Design</strong> 与 <strong>Ant Design X</strong> 的官方设计令牌、组件谱系与页面范式；剔除纯工程框架负担，完整沉淀可直接预览、一键复制代码并由 AI 精准调用的原型资产包。
+        </p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-tile">
+          <div class="stat-num">4</div>
+          <div class="stat-label">核心场景全覆盖（后台 / App / 工作台 / AI）</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-num">92</div>
+          <div class="stat-label">按官方分类落地的高频交互组件</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-num">12</div>
+          <div class="stat-label">可交互典型页面范式样板</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">MIT 参考合规 · 纯离线零 CDN</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="filter-bar">
+      <div class="tabs" role="tablist" aria-label="按场景筛选设计规范">
+        <button class="tab-btn active" type="button" data-filter="all">全部规范 (4)</button>
+        <button class="tab-btn" type="button" data-filter="admin">管理后台</button>
+        <button class="tab-btn" type="button" data-filter="mobile">App / 小程序</button>
+        <button class="tab-btn" type="button" data-filter="workspace">现代工作台</button>
+        <button class="tab-btn" type="button" data-filter="ai-workspace">AI / Agent</button>
+      </div>
+      <span class="pill">规范索引：<code>registry.json</code> · 扩展清单：<code>references/design-system-catalog.md</code></span>
+    </div>
+
+    <section class="grid">
+      <!-- 1. Ant Design 5 Admin -->
+      <article class="card" data-category="admin">
+        <a class="card-cover" href="./antd-admin/spec.html" aria-label="查看 Ant Design 5 风格管理后台规范">
+          <svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ant Design 5 风格管理后台视觉缩略图">
+            <defs>
+              <linearGradient id="bg-antd" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#E6F4FF"/>
+                <stop offset="55%" stop-color="#F5F8FF"/>
+                <stop offset="100%" stop-color="#EDF2FA"/>
+              </linearGradient>
+              <filter id="sh-antd" x="-8%" y="-8%" width="116%" height="124%">
+                <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#0F172A" flood-opacity="0.12"/>
+              </filter>
+            </defs>
+            <rect width="600" height="280" fill="url(#bg-antd)"/>
+            <!-- Geometric AntD inspired arcs -->
+            <circle cx="535" cy="48" r="88" fill="#1677FF" fill-opacity="0.09"/>
+            <circle cx="545" cy="245" r="64" fill="#69B1FF" fill-opacity="0.14"/>
+            <circle cx="52" cy="248" r="72" fill="#1677FF" fill-opacity="0.06"/>
+            <!-- Main Admin Window -->
+            <g filter="url(#sh-antd)">
+              <rect x="38" y="34" width="524" height="218" rx="10" fill="#FFFFFF"/>
+              <!-- Dark Sider -->
+              <path d="M48 34H152V252H48C42.477 252 38 247.523 38 242V44C38 38.477 42.477 34 48 34Z" fill="#001529"/>
+              <rect x="52" y="48" width="16" height="16" rx="4" fill="#1677FF"/>
+              <rect x="74" y="52" width="56" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.88"/>
+              <rect x="46" y="80" width="98" height="24" rx="5" fill="#1677FF"/>
+              <rect x="58" y="89" width="56" height="6" rx="3" fill="#FFFFFF"/>
+              <rect x="58" y="116" width="64" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.45"/>
+              <rect x="58" y="136" width="50" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.45"/>
+              <rect x="58" y="156" width="68" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.45"/>
+              <rect x="58" y="176" width="44" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.35"/>
+              <!-- Topbar -->
+              <rect x="152" y="34" width="410" height="32" fill="#FFFFFF"/>
+              <line x1="152" y1="66" x2="562" y2="66" stroke="#F0F0F0"/>
+              <rect x="168" y="47" width="92" height="6" rx="3" fill="#8C8C8C" fill-opacity="0.4"/>
+              <circle cx="542" cy="50" r="8" fill="#E6F4FF"/>
+              <!-- Content Area -->
+              <rect x="152" y="66" width="410" height="186" fill="#F5F5F5"/>
+              <!-- Filter Bar -->
+              <rect x="166" y="78" width="382" height="36" rx="6" fill="#FFFFFF" stroke="#F0F0F0"/>
+              <rect x="178" y="88" width="96" height="16" rx="4" fill="#FAFAFA" stroke="#D9D9D9"/>
+              <rect x="284" y="88" width="82" height="16" rx="4" fill="#FAFAFA" stroke="#D9D9D9"/>
+              <rect x="478" y="88" width="58" height="16" rx="4" fill="#1677FF"/>
+              <!-- Pro Table Card -->
+              <rect x="166" y="122" width="382" height="118" rx="6" fill="#FFFFFF" stroke="#F0F0F0"/>
+              <rect x="166" y="122" width="382" height="24" rx="6" fill="#FAFAFA"/>
+              <line x1="166" y1="146" x2="548" y2="146" stroke="#F0F0F0"/>
+              <rect x="180" y="131" width="46" height="6" rx="3" fill="#000000" fill-opacity="0.45"/>
+              <rect x="260" y="131" width="64" height="6" rx="3" fill="#000000" fill-opacity="0.45"/>
+              <rect x="374" y="131" width="36" height="6" rx="3" fill="#000000" fill-opacity="0.45"/>
+              <rect x="468" y="131" width="42" height="6" rx="3" fill="#000000" fill-opacity="0.45"/>
+              <!-- Row 1 -->
+              <rect x="180" y="158" width="58" height="6" rx="3" fill="#1F1F1F" fill-opacity="0.72"/>
+              <rect x="260" y="158" width="84" height="6" rx="3" fill="#1F1F1F" fill-opacity="0.35"/>
+              <rect x="374" y="154" width="44" height="14" rx="3" fill="#F6FFED" stroke="#B7EB8F"/>
+              <circle cx="383" cy="161" r="2.5" fill="#52C41A"/>
+              <rect x="468" y="158" width="24" height="6" rx="3" fill="#1677FF"/>
+              <line x1="166" y1="176" x2="548" y2="176" stroke="#F0F0F0"/>
+              <!-- Row 2 -->
+              <rect x="180" y="188" width="68" height="6" rx="3" fill="#1F1F1F" fill-opacity="0.72"/>
+              <rect x="260" y="188" width="70" height="6" rx="3" fill="#1F1F1F" fill-opacity="0.35"/>
+              <rect x="374" y="184" width="44" height="14" rx="3" fill="#E6F4FF" stroke="#91CAFF"/>
+              <circle cx="383" cy="191" r="2.5" fill="#1677FF"/>
+              <rect x="468" y="188" width="24" height="6" rx="3" fill="#1677FF"/>
+              <line x1="166" y1="206" x2="548" y2="206" stroke="#F0F0F0"/>
+              <!-- Row 3 -->
+              <rect x="180" y="218" width="52" height="6" rx="3" fill="#1F1F1F" fill-opacity="0.72"/>
+              <rect x="260" y="218" width="76" height="6" rx="3" fill="#1F1F1F" fill-opacity="0.35"/>
+              <rect x="374" y="214" width="44" height="14" rx="3" fill="#FFFBE6" stroke="#FFE58F"/>
+              <circle cx="383" cy="221" r="2.5" fill="#FAAD14"/>
+              <rect x="468" y="218" width="24" height="6" rx="3" fill="#1677FF"/>
+            </g>
+            <!-- Floating Right Drawer Accent -->
+            <g filter="url(#sh-antd)">
+              <rect x="444" y="64" width="132" height="176" rx="8" fill="#FFFFFF" stroke="#E6F4FF" stroke-width="1.5"/>
+              <rect x="458" y="78" width="66" height="8" rx="4" fill="#1677FF"/>
+              <rect x="458" y="98" width="104" height="18" rx="4" fill="#FAFAFA" stroke="#D9D9D9"/>
+              <rect x="458" y="124" width="104" height="18" rx="4" fill="#FAFAFA" stroke="#D9D9D9"/>
+              <rect x="458" y="150" width="104" height="32" rx="4" fill="#FAFAFA" stroke="#D9D9D9"/>
+              <rect x="512" y="206" width="50" height="20" rx="4" fill="#1677FF"/>
+              <rect x="458" y="206" width="46" height="20" rx="4" fill="#FFFFFF" stroke="#D9D9D9"/>
+            </g>
+          </svg>
+          <span class="cover-badge"><i style="background:#1677FF;"></i>管理后台 · Ant Design 5 / Pro 范式</span>
+        </a>
+        <div class="card-body">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Ant Design 5 风格 · 管理后台</h2>
+              <div class="card-subtitle">对标 Ant Design 5 / Ant Design Pro（MIT 参考）</div>
+            </div>
+            <span class="preset-id">antd-admin</span>
+          </div>
+          <p class="card-desc">完整 10 级蓝/中性色阶、14px / 1.5714 排印与 3 层阴影；按官方 6 大类落地 28 个高频组件，内置查询表格、详情描述、表单结果 3 套 Pro 范式。</p>
+          <div class="palette-bar">
+            <span>主色阶 & 语义色</span>
+            <span class="palette-dots" aria-hidden="true">
+              <i style="background:#E6F4FF;"></i>
+              <i style="background:#91CAFF;"></i>
+              <i style="background:#1677FF;"></i>
+              <i style="background:#0958D9;"></i>
+              <i style="background:#001529;"></i>
+              <i style="background:#52C41A;"></i>
+              <i style="background:#FAAD14;"></i>
+              <i style="background:#FF4D4F;"></i>
+            </span>
+          </div>
+          <div class="spec-metrics">
+            <span class="chip">6 大类 · 28 组件</span>
+            <span class="chip">3 套 Pro 页面范式</span>
+            <span class="chip">Web 1440 / 1280px</span>
+            <span class="chip">含 tokens.json & AI_RULES</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn primary" href="./antd-admin/spec.html">打开完整规范文档</a>
+            <button class="btn" type="button" data-copy="使用内置设计规范 antd-admin（assets/design-systems/antd-admin/spec.html 与 AI_RULES.md）生成桌面管理后台原型">复制调用提示词</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. TDesign Mobile -->
+      <article class="card" data-category="mobile">
+        <a class="card-cover" href="./tdesign-mobile/spec.html" aria-label="查看 TDesign Mobile 风格移动端规范">
+          <svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TDesign Mobile 风格移动端视觉缩略图">
+            <defs>
+              <linearGradient id="bg-td" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#EEF3FF"/>
+                <stop offset="50%" stop-color="#F2F6FF"/>
+                <stop offset="100%" stop-color="#E6EEFF"/>
+              </linearGradient>
+              <linearGradient id="td-card-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0052D9"/>
+                <stop offset="100%" stop-color="#366EF4"/>
+              </linearGradient>
+              <filter id="sh-td" x="-10%" y="-8%" width="120%" height="124%">
+                <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#002A70" flood-opacity="0.16"/>
+              </filter>
+            </defs>
+            <rect width="600" height="280" fill="url(#bg-td)"/>
+            <!-- TDesign signature crisp geometric bands -->
+            <path d="M-20 220L170 40L245 40L55 220Z" fill="#0052D9" fill-opacity="0.06"/>
+            <path d="M430 280L590 120L640 120L480 280Z" fill="#0052D9" fill-opacity="0.08"/>
+            <!-- Left Floating Component Card -->
+            <g filter="url(#sh-td)">
+              <rect x="44" y="64" width="144" height="156" rx="14" fill="#FFFFFF"/>
+              <rect x="58" y="80" width="76" height="8" rx="4" fill="#0052D9"/>
+              <rect x="58" y="100" width="116" height="24" rx="12" fill="#0052D9"/>
+              <rect x="86" y="109" width="60" height="6" rx="3" fill="#FFFFFF"/>
+              <rect x="58" y="134" width="116" height="22" rx="11" fill="#F2F3FF"/>
+              <rect x="86" y="142" width="56" height="6" rx="3" fill="#0052D9"/>
+              <rect x="58" y="168" width="116" height="36" rx="8" fill="#F3F3F3"/>
+              <circle cx="74" cy="186" r="8" fill="#2BA471"/>
+              <rect x="90" y="182" width="68" height="8" rx="4" fill="#000000" fill-opacity="0.55"/>
+            </g>
+            <!-- Center Hero Phone (390px proportion) -->
+            <g filter="url(#sh-td)">
+              <rect x="218" y="18" width="164" height="248" rx="26" fill="#181C24"/>
+              <rect x="224" y="24" width="152" height="236" rx="21" fill="#F3F3F3"/>
+              <!-- Top Navbar + MiniProgram Capsule -->
+              <path d="M224 45C224 33.4 233.4 24 245 24H355C366.6 24 376 33.4 376 45V66H224V45Z" fill="#FFFFFF"/>
+              <rect x="236" y="44" width="52" height="8" rx="4" fill="#181C24"/>
+              <rect x="330" y="40" width="36" height="15" rx="7.5" fill="#FFFFFF" stroke="#DCDCDC"/>
+              <circle cx="340" cy="47.5" r="2" fill="#181C24"/>
+              <circle cx="356" cy="47.5" r="3" fill="none" stroke="#181C24" stroke-width="1.3"/>
+              <!-- Hero Banner inside Phone -->
+              <rect x="234" y="74" width="132" height="52" rx="10" fill="url(#td-card-grad)"/>
+              <rect x="244" y="86" width="68" height="7" rx="3.5" fill="#FFFFFF"/>
+              <rect x="244" y="99" width="92" height="5" rx="2.5" fill="#FFFFFF" fill-opacity="0.72"/>
+              <!-- 4-col Grid -->
+              <rect x="234" y="134" width="132" height="36" rx="9" fill="#FFFFFF"/>
+              <rect x="244" y="142" width="18" height="18" rx="6" fill="#F2F3FF"/>
+              <rect x="274" y="142" width="18" height="18" rx="6" fill="#E3F9E9"/>
+              <rect x="304" y="142" width="18" height="18" rx="6" fill="#FFF1E9"/>
+              <rect x="334" y="142" width="18" height="18" rx="6" fill="#F2F3FF"/>
+              <!-- Service Card -->
+              <rect x="234" y="178" width="132" height="44" rx="9" fill="#FFFFFF"/>
+              <rect x="244" y="188" width="70" height="7" rx="3.5" fill="#181C24" fill-opacity="0.8"/>
+              <rect x="244" y="201" width="44" height="6" rx="3" fill="#D54941"/>
+              <rect x="318" y="196" width="38" height="16" rx="8" fill="#0052D9"/>
+              <!-- TabBar -->
+              <path d="M224 232H376V239C376 250.6 366.6 260 355 260H245C233.4 260 224 250.6 224 239V232Z" fill="#FFFFFF"/>
+              <rect x="248" y="242" width="18" height="6" rx="3" fill="#0052D9"/>
+              <rect x="291" y="242" width="18" height="6" rx="3" fill="#DCDCDC"/>
+              <rect x="334" y="242" width="18" height="6" rx="3" fill="#DCDCDC"/>
+            </g>
+            <!-- Right Floating ActionSheet Card -->
+            <g filter="url(#sh-td)">
+              <rect x="412" y="88" width="144" height="134" rx="14" fill="#FFFFFF"/>
+              <rect x="468" y="96" width="32" height="4" rx="2" fill="#DCDCDC"/>
+              <rect x="426" y="110" width="76" height="8" rx="4" fill="#181C24"/>
+              <rect x="426" y="128" width="54" height="22" rx="6" fill="#F2F3FF" stroke="#0052D9"/>
+              <rect x="488" y="128" width="54" height="22" rx="6" fill="#F6F6F6"/>
+              <rect x="426" y="158" width="54" height="22" rx="6" fill="#F6F6F6"/>
+              <rect x="426" y="190" width="116" height="22" rx="11" fill="#0052D9"/>
+            </g>
+          </svg>
+          <span class="cover-badge"><i style="background:#0052D9;"></i>App / 小程序 · TDesign Mobile 范式</span>
+        </a>
+        <div class="card-body">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">TDesign Mobile 风格 · App / 小程序</h2>
+              <div class="card-subtitle">对标腾讯 TDesign Mobile（MIT 参考）</div>
+            </div>
+            <span class="preset-id">tdesign-mobile</span>
+          </div>
+          <p class="card-desc">完整 10 级腾讯蓝与 14 级灰阶、移动端字阶与 44px 触控热区规范；按官方 5 大类落地 24 个高频组件，内置 390px / 375px 可切换实机画框。</p>
+          <div class="palette-bar">
+            <span>主色阶 & 语义色</span>
+            <span class="palette-dots" aria-hidden="true">
+              <i style="background:#F2F3FF;"></i>
+              <i style="background:#B5C7FF;"></i>
+              <i style="background:#0052D9;"></i>
+              <i style="background:#003CAB;"></i>
+              <i style="background:#F3F3F3;"></i>
+              <i style="background:#2BA471;"></i>
+              <i style="background:#E37318;"></i>
+              <i style="background:#D54941;"></i>
+            </span>
+          </div>
+          <div class="spec-metrics">
+            <span class="chip">5 大类 · 24 组件</span>
+            <span class="chip">390 / 375px 双视口切换</span>
+            <span class="chip">含小程序胶囊 & 半屏弹层</span>
+            <span class="chip">含 tokens.json & AI_RULES</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn primary" href="./tdesign-mobile/spec.html">打开完整规范文档</a>
+            <button class="btn" type="button" data-copy="使用内置设计规范 tdesign-mobile（assets/design-systems/tdesign-mobile/spec.html 与 AI_RULES.md）生成 390px 移动端 App/小程序原型">复制调用提示词</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. Semi Design Workspace -->
+      <article class="card" data-category="workspace">
+        <a class="card-cover" href="./semi-workspace/spec.html" aria-label="查看 Semi Design 风格现代协同工作台规范">
+          <svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Semi Design 风格明暗双主题协同工作台视觉缩略图">
+            <defs>
+              <linearGradient id="bg-semi-l" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#F4F6FA"/>
+                <stop offset="100%" stop-color="#E9EEF8"/>
+              </linearGradient>
+              <linearGradient id="bg-semi-d" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1E212B"/>
+                <stop offset="100%" stop-color="#12141A"/>
+              </linearGradient>
+              <filter id="sh-semi" x="-8%" y="-8%" width="116%" height="124%">
+                <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#0F172A" flood-opacity="0.16"/>
+              </filter>
+            </defs>
+            <!-- Split Light & Dark Canvas (Semi DSM iconic duality) -->
+            <rect x="0" y="0" width="335" height="280" fill="url(#bg-semi-l)"/>
+            <rect x="335" y="0" width="265" height="280" fill="url(#bg-semi-d)"/>
+            <line x1="335" y1="0" x2="335" y2="280" stroke="#0064FA" stroke-opacity="0.25" stroke-dasharray="4 4"/>
+            <!-- Light Workspace Window -->
+            <g filter="url(#sh-semi)">
+              <rect x="34" y="36" width="318" height="208" rx="12" fill="#FFFFFF" stroke="#E5E7EB"/>
+              <rect x="34" y="36" width="84" height="208" rx="12" fill="#F9FAFB"/>
+              <rect x="48" y="54" width="56" height="16" rx="5" fill="#1C1F23" fill-opacity="0.06"/>
+              <rect x="48" y="82" width="56" height="18" rx="5" fill="#0064FA" fill-opacity="0.12"/>
+              <rect x="56" y="88" width="36" height="6" rx="3" fill="#0064FA"/>
+              <rect x="56" y="112" width="42" height="6" rx="3" fill="#1C1F23" fill-opacity="0.32"/>
+              <rect x="56" y="130" width="34" height="6" rx="3" fill="#1C1F23" fill-opacity="0.32"/>
+              <!-- Kanban Lanes -->
+              <rect x="132" y="54" width="98" height="174" rx="8" fill="#F4F5F7"/>
+              <rect x="140" y="64" width="44" height="6" rx="3" fill="#1C1F23" fill-opacity="0.65"/>
+              <rect x="140" y="80" width="82" height="58" rx="7" fill="#FFFFFF" stroke="#E5E7EB"/>
+              <rect x="148" y="90" width="30" height="11" rx="5.5" fill="#0064FA" fill-opacity="0.12"/>
+              <rect x="148" y="108" width="64" height="6" rx="3" fill="#1C1F23" fill-opacity="0.72"/>
+              <rect x="148" y="122" width="66" height="4" rx="2" fill="#0064FA"/>
+              <rect x="140" y="146" width="82" height="54" rx="7" fill="#FFFFFF" stroke="#E5E7EB"/>
+              <rect x="148" y="156" width="28" height="11" rx="5.5" fill="#3BB346" fill-opacity="0.15"/>
+              <rect x="148" y="174" width="58" height="6" rx="3" fill="#1C1F23" fill-opacity="0.72"/>
+              <!-- Lane 2 -->
+              <rect x="240" y="54" width="98" height="174" rx="8" fill="#F4F5F7"/>
+              <rect x="248" y="64" width="48" height="6" rx="3" fill="#0064FA"/>
+              <rect x="248" y="80" width="82" height="64" rx="7" fill="#FFFFFF" stroke="#0064FA" stroke-width="1.3"/>
+              <rect x="256" y="90" width="32" height="11" rx="5.5" fill="#FC8800" fill-opacity="0.16"/>
+              <rect x="256" y="108" width="64" height="6" rx="3" fill="#1C1F23" fill-opacity="0.8"/>
+              <rect x="256" y="122" width="46" height="6" rx="3" fill="#1C1F23" fill-opacity="0.35"/>
+            </g>
+            <!-- Dark Inspector & SideSheet Window -->
+            <g filter="url(#sh-semi)">
+              <rect x="364" y="44" width="202" height="196" rx="12" fill="#16161A" stroke="rgba(255,255,255,0.12)"/>
+              <rect x="380" y="62" width="62" height="16" rx="8" fill="#3B82F6" fill-opacity="0.22"/>
+              <rect x="392" y="67" width="38" height="6" rx="3" fill="#60A5FA"/>
+              <rect x="380" y="90" width="142" height="9" rx="4.5" fill="#F3F4F6"/>
+              <rect x="380" y="108" width="112" height="6" rx="3" fill="#F3F4F6" fill-opacity="0.45"/>
+              <rect x="380" y="128" width="170" height="44" rx="8" fill="#23252F" stroke="rgba(255,255,255,0.08)"/>
+              <rect x="392" y="140" width="64" height="6" rx="3" fill="#F3F4F6" fill-opacity="0.72"/>
+              <rect x="392" y="154" width="146" height="6" rx="3" fill="rgba(255,255,255,0.1)"/>
+              <rect x="392" y="154" width="102" height="6" rx="3" fill="#3B82F6"/>
+              <circle cx="394" cy="202" r="11" fill="#0064FA"/>
+              <circle cx="410" cy="202" r="11" fill="#3BB346" stroke="#16161A" stroke-width="2"/>
+              <circle cx="426" cy="202" r="11" fill="#7C3AED" stroke="#16161A" stroke-width="2"/>
+              <rect x="494" y="191" width="56" height="22" rx="6" fill="#3B82F6"/>
+            </g>
+          </svg>
+          <span class="cover-badge"><i style="background:#0064FA;"></i>现代工作台 · Semi Design Light/Dark 范式</span>
+        </a>
+        <div class="card-body">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Semi Design 风格 · 现代协同工作台</h2>
+              <div class="card-subtitle">对标字节跳动 Semi Design（MIT 参考）</div>
+            </div>
+            <span class="preset-id">semi-workspace</span>
+          </div>
+          <p class="card-desc">完整对齐 <code>bg-0..4</code> / <code>fill-0..2</code> / <code>text-0..3</code> 与 <code>[theme-mode="dark"]</code>（<code>#16161A</code>）双主题体系；落地 5 大类 24 组件与 3 套协同范式。</p>
+          <div class="palette-bar">
+            <span>主色 & 明暗双主题表面</span>
+            <span class="palette-dots" aria-hidden="true">
+              <i style="background:#0064FA;"></i>
+              <i style="background:#3B82F6;"></i>
+              <i style="background:#FFFFFF;"></i>
+              <i style="background:#F4F5F7;"></i>
+              <i style="background:#16161A;"></i>
+              <i style="background:#3BB346;"></i>
+              <i style="background:#FC8800;"></i>
+              <i style="background:#7C3AED;"></i>
+            </span>
+          </div>
+          <div class="spec-metrics">
+            <span class="chip">5 大类 · 24 组件</span>
+            <span class="chip">Light / Dark 一键换肤</span>
+            <span class="chip">3 套协同工作台范式</span>
+            <span class="chip">含 tokens.json & AI_RULES</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn primary" href="./semi-workspace/spec.html">打开完整规范文档</a>
+            <button class="btn" type="button" data-copy="使用内置设计规范 semi-workspace（assets/design-systems/semi-workspace/spec.html 与 AI_RULES.md）生成支持明暗主题的现代协同工作台原型">复制调用提示词</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. Ant Design X AI -->
+      <article class="card" data-category="ai-workspace">
+        <a class="card-cover" href="./antdx-ai/spec.html" aria-label="查看 Ant Design X 风格 AI 工作台规范">
+          <svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ant Design X 风格 AI 应用与 Agent 工作台视觉缩略图">
+            <defs>
+              <linearGradient id="bg-ax" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#EEF4FF"/>
+                <stop offset="50%" stop-color="#F4F2FF"/>
+                <stop offset="100%" stop-color="#EAF6FF"/>
+              </linearGradient>
+              <linearGradient id="ax-glow" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1677FF"/>
+                <stop offset="55%" stop-color="#5B6AF0"/>
+                <stop offset="100%" stop-color="#8B5CF6"/>
+              </linearGradient>
+              <filter id="sh-ax" x="-8%" y="-8%" width="116%" height="124%">
+                <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#1E1B4B" flood-opacity="0.12"/>
+              </filter>
+            </defs>
+            <rect width="600" height="280" fill="url(#bg-ax)"/>
+            <circle cx="96" cy="54" r="90" fill="#1677FF" fill-opacity="0.09"/>
+            <circle cx="516" cy="226" r="102" fill="#8B5CF6" fill-opacity="0.10"/>
+            <!-- Main LUI + Artifact Split Window -->
+            <g filter="url(#sh-ax)">
+              <rect x="34" y="28" width="532" height="224" rx="14" fill="#FFFFFF" stroke="#E5E7EB"/>
+              <!-- Conversations Sidebar -->
+              <path d="M48 28H146V252H48C40.268 252 34 245.732 34 238V42C34 34.268 40.268 28 48 28Z" fill="#FAFBFC"/>
+              <line x1="146" y1="28" x2="146" y2="252" stroke="#EEF0F4"/>
+              <rect x="46" y="42" width="88" height="22" rx="7" fill="url(#ax-glow)"/>
+              <rect x="66" y="50" width="48" height="6" rx="3" fill="#FFFFFF"/>
+              <rect x="46" y="78" width="88" height="24" rx="7" fill="#E6F4FF"/>
+              <rect x="56" y="87" width="60" height="6" rx="3" fill="#1677FF"/>
+              <rect x="56" y="116" width="68" height="6" rx="3" fill="#111827" fill-opacity="0.28"/>
+              <rect x="56" y="136" width="56" height="6" rx="3" fill="#111827" fill-opacity="0.24"/>
+              <!-- Center Chat Stream -->
+              <rect x="146" y="28" width="246" height="224" fill="#F7F8FA"/>
+              <!-- User Bubble -->
+              <rect x="242" y="44" width="136" height="26" rx="12" fill="#E6F4FF" stroke="#BAE0FF"/>
+              <rect x="256" y="54" width="106" height="6" rx="3" fill="#1677FF" fill-opacity="0.72"/>
+              <!-- ThoughtChain Card -->
+              <rect x="162" y="80" width="214" height="50" rx="10" fill="#FFFFFF" stroke="#D6E4FF"/>
+              <circle cx="176" cy="95" r="5" fill="#52C41A"/>
+              <rect x="188" y="92" width="112" height="6" rx="3" fill="#5B6AF0"/>
+              <circle cx="176" cy="114" r="4" fill="#1677FF" fill-opacity="0.35"/>
+              <rect x="188" y="111" width="154" height="5" rx="2.5" fill="#111827" fill-opacity="0.32"/>
+              <!-- AI Bubble -->
+              <rect x="162" y="138" width="214" height="46" rx="12" fill="#FFFFFF" stroke="#E5E7EB"/>
+              <rect x="174" y="150" width="174" height="6" rx="3" fill="#111827" fill-opacity="0.65"/>
+              <rect x="174" y="164" width="136" height="6" rx="3" fill="#111827" fill-opacity="0.35"/>
+              <rect x="318" y="161" width="18" height="12" rx="6" fill="#E6F4FF"/>
+              <!-- Sender Input -->
+              <rect x="160" y="196" width="218" height="44" rx="12" fill="#FFFFFF" stroke="#91CAFF" stroke-width="1.3"/>
+              <rect x="172" y="206" width="118" height="6" rx="3" fill="#111827" fill-opacity="0.22"/>
+              <rect x="172" y="220" width="48" height="12" rx="6" fill="#F4F7FF"/>
+              <circle cx="360" cy="218" r="11" fill="url(#ax-glow)"/>
+              <!-- Right Artifact Canvas -->
+              <line x1="392" y1="28" x2="392" y2="252" stroke="#EEF0F4"/>
+              <rect x="408" y="44" width="90" height="8" rx="4" fill="#111827" fill-opacity="0.78"/>
+              <rect x="524" y="40" width="28" height="16" rx="5" fill="#F4F7FF"/>
+              <rect x="408" y="68" width="144" height="106" rx="10" fill="#F8FAFC" stroke="#E5E7EB"/>
+              <rect x="420" y="82" width="84" height="8" rx="4" fill="#5B6AF0"/>
+              <rect x="420" y="100" width="120" height="5" rx="2.5" fill="#111827" fill-opacity="0.36"/>
+              <rect x="420" y="114" width="108" height="5" rx="2.5" fill="#111827" fill-opacity="0.36"/>
+              <rect x="420" y="128" width="116" height="5" rx="2.5" fill="#111827" fill-opacity="0.36"/>
+              <rect x="420" y="146" width="76" height="14" rx="4" fill="#E6F4FF"/>
+              <!-- Citation Chips -->
+              <rect x="408" y="186" width="144" height="52" rx="10" fill="#FFFFFF" stroke="#E5E7EB"/>
+              <rect x="420" y="198" width="58" height="6" rx="3" fill="#111827" fill-opacity="0.5"/>
+              <rect x="420" y="212" width="118" height="5" rx="2.5" fill="#1677FF" fill-opacity="0.65"/>
+              <rect x="420" y="224" width="96" height="5" rx="2.5" fill="#111827" fill-opacity="0.28"/>
+            </g>
+          </svg>
+          <span class="cover-badge"><i style="background:#5B6AF0;"></i>AI / Agent · Ant Design X RICH 范式</span>
+        </a>
+        <div class="card-body">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Ant Design X 风格 · AI / Agent 工作台</h2>
+              <div class="card-subtitle">对标蚂蚁 Ant Design X（MIT 参考）</div>
+            </div>
+            <span class="preset-id">antdx-ai</span>
+          </div>
+          <p class="card-desc">严格按官方 RICH 四阶段落地 16 个 AI 专用组件（Welcome、Prompts、Sender、Suggestion、Think、ThoughtChain、ToolCall、Bubble、Artifact）与 3 套 AI 范式。</p>
+          <div class="palette-bar">
+            <span>AI 唤醒色 & 思维链语义</span>
+            <span class="palette-dots" aria-hidden="true">
+              <i style="background:#1677FF;"></i>
+              <i style="background:#5B6AF0;"></i>
+              <i style="background:#8B5CF6;"></i>
+              <i style="background:#E6F4FF;"></i>
+              <i style="background:#F4F7FF;"></i>
+              <i style="background:#52C41A;"></i>
+              <i style="background:#FAAD14;"></i>
+              <i style="background:#FF4D4F;"></i>
+            </span>
+          </div>
+          <div class="spec-metrics">
+            <span class="chip">RICH 4 阶段 · 16 组件</span>
+            <span class="chip">思维链 / 工具调用 / 斜杠指令</span>
+            <span class="chip">3 套 AI 场景范式</span>
+            <span class="chip">含 tokens.json & AI_RULES</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn primary" href="./antdx-ai/spec.html">打开完整规范文档</a>
+            <button class="btn" type="button" data-copy="使用内置设计规范 antdx-ai（assets/design-systems/antdx-ai/spec.html 与 AI_RULES.md）生成 AI 对话与 Agent 协同工作台原型">复制调用提示词</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section-card">
+      <h2>4 套规范选型对照矩阵</h2>
+      <p>帮产品经理和 AI 快速判断当前 PRD 应选用哪一套内置规范，避免桌面后台与移动端、或传统 CRUD 与协同工作台混用。</p>
+      <div class="matrix-wrap">
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th>预设 ID</th>
+              <th>适用形态</th>
+              <th>视觉基调</th>
+              <th>核心页面结构</th>
+              <th>配套资产文件</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>antd-admin</code></td>
+              <td>运营管理后台、权限与数据中台</td>
+              <td>秩序严谨 · 10 级主蓝 <code>#1677FF</code> · 6px 圆角</td>
+              <td>深色侧栏 + 查询栏 + 数据表格 + 右侧 Drawer</td>
+              <td><code>spec.html</code> · <code>tokens.css</code> · <code>tokens.json</code> · <code>AI_RULES.md</code></td>
+            </tr>
+            <tr>
+              <td><code>tdesign-mobile</code></td>
+              <td>C 端 App、移动 H5、微信小程序</td>
+              <td>包容清爽 · 腾讯蓝 <code>#0052D9</code> · 44px 热区</td>
+              <td>安全区顶栏/胶囊 + 卡片流 + 底部 TabBar + 半屏弹层</td>
+              <td><code>spec.html</code> · <code>tokens.css</code> · <code>tokens.json</code> · <code>AI_RULES.md</code></td>
+            </tr>
+            <tr>
+              <td><code>semi-workspace</code></td>
+              <td>协同看板、研发工具、现代 SaaS</td>
+              <td>通透高密 · 灰阶填充 · 原生 Light/Dark 双主题</td>
+              <td>空间导航 + 看板/列表画布 + 右侧 SideSheet 检查器</td>
+              <td><code>spec.html</code> · <code>tokens.css</code> · <code>tokens.json</code> · <code>AI_RULES.md</code></td>
+            </tr>
+            <tr>
+              <td><code>antdx-ai</code></td>
+              <td>AI 问答、知识助手、Agent 编排</td>
+              <td>清晰透明 · 蓝紫唤醒渐变 · 流式交互反馈</td>
+              <td>会话侧栏 + 思维链气泡流 + Sender + 右侧 Artifact 画布</td>
+              <td><code>spec.html</code> · <code>tokens.css</code> · <code>tokens.json</code> · <code>AI_RULES.md</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>使用与二次扩展方式</h2>
+      <p>开箱即用以上 4 套完整规范；如果需要 Vant 4、shadcn/ui、TDesign Web 或自有企业规范，可参照扩展清单继续沉淀。</p>
+      <div class="steps-grid">
+        <div class="step-box">
+          <strong>1. 一句话调用内置规范</strong>
+          在生成原型时指定预设 ID（如 <code>antd-admin</code>），AI 会自动读取该目录的 <code>AI_RULES.md</code> 与 <code>tokens.json</code> 并复制 <code>tokens.css</code>。
+        </div>
+        <div class="step-box">
+          <strong>2. 复制任意组件 HTML 片段</strong>
+          打开任一 <code>spec.html</code>，所有组件卡片均支持查看并一键复制零依赖 HTML 结构，粘贴到业务原型即可呈现一致质感。
+        </div>
+        <div class="step-box">
+          <strong>3. 接入免费 MCP 高还原或继续扩展</strong>
+          追求准设计稿级还原可接入官方免费 MCP（<code>@ant-design/cli mcp</code>、<code>tdesign-mcp-server</code>、<code>shadcn</code>、<code>context7</code>），详见 <code>references/design-system-mcp.md</code> 与 <code>design-system-catalog.md</code>。
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>PRD → Prototype Built-in Design Systems · Official-Aligned Offline Spec Assets</span>
+      <span>开源参考声明详见根目录 THIRD_PARTY_NOTICES.md（封面与示例均为原创离线矢量/虚构界面，不含第三方商标）</span>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const buttons = document.querySelectorAll('.tab-btn');
+    const cards = document.querySelectorAll('.card');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cards.forEach((card) => {
+          card.style.display = filter === 'all' || card.dataset.category === filter ? '' : 'none';
+        });
+      });
+    });
+
+    const toast = document.getElementById('toast');
+    let timer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(timer);
+      timer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    document.querySelectorAll('[data-copy]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const text = btn.getAttribute('data-copy');
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast('已复制调用提示词，可直接粘贴给 AI');
+        } catch {
+          showToast('请手动引用预设：' + text.slice(0, 26) + '…');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

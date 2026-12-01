@@ -457,10 +457,12 @@ function escapeHtml(value) {
     .replaceAll("'", "&#039;");
 }
 
-function renderInfoGroup(title, content, key, count) {
+function renderInfoGroup(title, content, key, count, options = {}) {
   if (!content) return "";
   const counter = Number.isInteger(count) ? '<span class="info-count">' + count + '</span>' : "";
-  return '<details class="page-info-group" data-info-section="' + key + '"><summary><span>' + escapeHtml(title) + '</span>' + counter + '</summary><div class="page-info-content">' + content + '</div></details>';
+  const openAttr = options.open ? " open" : "";
+  const extraClass = options.secondary ? " is-secondary" : "";
+  return '<details class="page-info-group' + extraClass + '" data-info-section="' + key + '"' + openAttr + '><summary><span>' + escapeHtml(title) + '</span>' + counter + '</summary><div class="page-info-content">' + content + '</div></details>';
 }
 
 function renderQuestion(question, index) {
@@ -473,9 +475,12 @@ function renderQuestion(question, index) {
 
 function renderStateRows(items, showApplicability = false) {
   const labels = { normal: "正常", loading: "加载", empty: "空数据", error: "失败", forbidden: "无权限", expired: "失效" };
-  return items.map(item => '<div class="state-summary' + (item.applicable ? "" : " is-inapplicable") + '"><div><strong>' +
-    escapeHtml(labels[item.id] || item.id) + '</strong>' + (showApplicability ? '<em>' + (item.applicable ? "适用" : "不适用") + '</em>' : "") +
-    '</div><p>' + escapeHtml(item.description) + '</p></div>').join("");
+  return items.map(item => {
+    const tone = ["loading", "empty", "error", "forbidden", "expired", "normal"].includes(item.id) ? ` state-tone-${item.id}` : "";
+    return '<div class="state-summary' + (item.applicable ? "" : " is-inapplicable") + tone + '"><div><strong><i class="state-dot" aria-hidden="true"></i>' +
+      escapeHtml(labels[item.id] || item.id) + '</strong>' + (showApplicability ? '<em>' + (item.applicable ? "适用" : "不适用") + '</em>' : "") +
+      '</div><p>' + escapeHtml(item.description) + '</p></div>';
+  }).join("");
 }
 
 function renderPageInfoPanel(node, page) {
@@ -508,9 +513,6 @@ function renderPageInfoPanel(node, page) {
   const transitions = Array.isArray(handoff.statusTransitions) ? handoff.statusTransitions : [];
   const transitionRows = transitions.map(item => '<div class="transition-row"><div class="transition-path"><span>' + escapeHtml(item.from) +
     '</span><i aria-hidden="true">→</i><span>' + escapeHtml(item.to) + '</span></div><strong>' + escapeHtml(item.trigger) + '</strong><p>' + escapeHtml(item.rule) + '</p></div>').join("");
-  const rules = renderStateRows(applicable) +
-    renderInfoGroup("业务流转", transitionRows, "transitions", transitions.length) +
-    renderInfoGroup("状态适用性记录", renderStateRows(states, true), "applicability", states.length);
   const criteria = Array.isArray(handoff.acceptanceCriteria) ? handoff.acceptanceCriteria : [];
   const criterionRows = criteria.map(item => '<div class="acceptance-row"><strong>' + escapeHtml(item.title) +
     '</strong><dl><div><dt>前置</dt><dd>' + escapeHtml(item.given) + '</dd></div><div><dt>操作</dt><dd>' + escapeHtml(item.when) +
@@ -524,11 +526,13 @@ function renderPageInfoPanel(node, page) {
   panel.innerHTML =
     (pending.length ? '<section class="page-open-questions"><h3>待确认事项 <span>' + pending.length + '</span></h3>' + pending.map(renderQuestion).join("") + '</section>' : "") +
     (spec.purpose ? '<p class="page-purpose">' + escapeHtml(spec.purpose) + '</p>' : "") +
-    renderInfoGroup("背景与适用范围", context ? '<dl class="page-context">' + context + '</dl>' : "", "context") +
-    renderInfoGroup("异常与业务规则", rules, "rules") +
-    renderInfoGroup("验收清单", criterionRows ? '<p class="info-note">以下为核对条件，不代表已执行通过。</p>' + criterionRows : "", "acceptance", criteria.length) +
+    renderInfoGroup("适用场景与边界", context ? '<dl class="page-context">' + context + '</dl>' : "", "context", undefined, { open: true }) +
+    renderInfoGroup("业务状态流转", transitionRows, "transitions", transitions.length, { open: true }) +
+    renderInfoGroup("异常与兜底", renderStateRows(applicable), "rules", applicable.length, { open: true }) +
+    renderInfoGroup("核心验收点", criterionRows ? '<p class="info-note">以下为核对条件，不代表已执行通过。</p>' + criterionRows : "", "acceptance", criteria.length) +
     (docRows ? '<section class="page-documents"><h3>关联文档</h3><div class="handoff-docs">' + docRows + '</div></section>' : "") +
-    renderInfoGroup("已处理事项", resolved.map(renderQuestion).join(""), "resolved-questions", resolved.length);
+    renderInfoGroup("已处理事项", resolved.map(renderQuestion).join(""), "resolved-questions", resolved.length) +
+    renderInfoGroup("状态覆盖明细", renderStateRows(states, true), "applicability", states.length, { secondary: true });
 }
 
 function setHandoffTab(node, tabName) {
@@ -975,15 +979,65 @@ function renderMarkerEditor(node, page, marker, number) {
   return item;
 }
 
+const ANNOTATION_HEADINGS = new Set([
+  "模块定义", "页面定义", "对象定义", "定义",
+  "展示内容", "内容说明", "操作构成", "菜单结构", "列结构", "单项结构", "正文结构", "卡片内容", "卡片结构", "单元内容", "提示内容", "素材规格", "内容", "展示",
+  "数据规则", "取数规则", "取数与排序", "筛选参数", "内容映射", "内容来源", "栏目映射", "投放规则", "顺序规则", "数据",
+  "交互逻辑", "交互规则", "全局操作", "搜索与折叠", "查询结果", "返回逻辑", "字号与分享", "栏目跳转", "行内操作", "文章跳转", "点击与关闭", "模块跳转", "轮播与跳转", "跳转逻辑", "交互",
+  "异常与状态", "状态与异常", "异常处理", "状态说明", "状态处理", "失效处理", "降级处理", "局部异常", "加载与异常", "不足处理", "状态",
+  "布局说明", "布局规则", "响应式规则", "触控规则", "字号关系", "阅读字阶", "视觉规则", "位置规则", "横滑规则", "布局",
+  "合规说明", "合规规则", "合规",
+  "关联文档",
+]);
+
+function formatAnnotationLine(line) {
+  const match = line.match(/^([^：:\n]{1,16}[：:])(\s*\S.*)$/);
+  if (match && !/^(?:https?|mailto|tel|file|data):$/i.test(match[1].trim())) {
+    return '<strong class="annotation-lead">' + escapeHtml(match[1]) + '</strong>' + escapeHtml(match[2]);
+  }
+  return escapeHtml(line);
+}
+
+function renderAnnotationBody(text) {
+  const lines = String(text).split("\n");
+  const chunks = [];
+  let bullets = [];
+  let plain = [];
+  const flushBullets = () => {
+    if (!bullets.length) return;
+    chunks.push('<span class="annotation-bullet-list">' +
+      bullets.map(item => '<span class="annotation-bullet-item">' + formatAnnotationLine(item) + '</span>').join("") +
+      '</span>');
+    bullets = [];
+  };
+  const flushPlain = () => {
+    if (!plain.length) return;
+    chunks.push('<span class="annotation-body-lines">' + plain.map(formatAnnotationLine).join("\n") + '</span>');
+    plain = [];
+  };
+  for (const line of lines) {
+    const bulletMatch = line.match(/^\s*[-•·]\s+(.*)$/);
+    if (bulletMatch) {
+      flushPlain();
+      bullets.push(bulletMatch[1]);
+    } else {
+      flushBullets();
+      plain.push(line);
+    }
+  }
+  flushBullets();
+  flushPlain();
+  return chunks.join("");
+}
+
 function renderAnnotationContent(content) {
   // Presentation only: keep stored notes and free-form text unchanged.
-  const headings = new Set(["模块定义", "展示内容", "数据规则", "交互逻辑", "异常与状态", "布局规则", "合规规则", "关联文档"]);
-  return String(content).split(/\n[\t ]*\n/).map(part => {
+  return String(content).replace(/\r\n/g, "\n").split(/\n[\t ]*\n/).map(part => {
     const newline = part.indexOf("\n");
     const heading = part.slice(0, newline).trim();
-    if (newline > 0 && headings.has(heading)) {
+    if (newline > 0 && ANNOTATION_HEADINGS.has(heading)) {
       return '<span class="annotation-section"><span class="annotation-section-heading">' + escapeHtml(part.slice(0, newline)) +
-        '</span><span class="annotation-section-body">' + escapeHtml(part.slice(newline + 1)) + '</span></span>';
+        '</span><span class="annotation-section-body">' + renderAnnotationBody(part.slice(newline + 1)) + '</span></span>';
     }
     return '<span class="annotation-prose">' + escapeHtml(part) + '</span>';
   }).join("");
@@ -1018,6 +1072,24 @@ function renderMarkerItem(node, page, marker, number) {
     else if (action === "delete") deleteMarker(node, page, marker);
     else if (action === "restore") restoreSystemMarker(node, page, marker);
     else if (!event.target.closest("a") && (event.target.closest(".annotation-disclosure") || !event.detail || !window.getSelection()?.toString())) {
+      if (node._expandAllMarkers) {
+        const disclosure = item.querySelector(".annotation-disclosure");
+        const isExpanded = disclosure?.getAttribute("aria-expanded") === "true";
+        const isActive = item.classList.contains("is-active");
+        if (isExpanded && isActive) {
+          setMarkerItemExpanded(item, false);
+          item.classList.remove("is-active");
+          node._activeMarkerId = null;
+          node.querySelectorAll(".annotation-marker").forEach(el => el.classList.remove("is-active"));
+          syncExpandAllButton(node);
+        } else {
+          setMarkerItemExpanded(item, true);
+          highlightActiveMarker(node, marker.id);
+          focusMarker(node, marker);
+          syncExpandAllButton(node);
+        }
+        return;
+      }
       const expanded = !item.classList.contains("is-active");
       activateMarker(node, expanded ? marker.id : null, false);
       if (expanded) focusMarker(node, marker);
@@ -1114,10 +1186,15 @@ function renderMarkers(node, page) {
   list.innerHTML = "";
   const markerToggle = inspector.querySelector(".marker-toggle input");
   const addButton = inspector.querySelector(".annotation-add-button");
+  const expandAllButton = inspector.querySelector(".annotation-expand-all");
   const placementActive = state.placement?.pageId === page.id;
   const editingActive = state.editingMarker?.pageId === page.id;
   inspector.querySelector(".annotation-count").textContent = `${markers.length} 条标注`;
   inspector.querySelector(".tab-marker-count").textContent = markers.length;
+  if (expandAllButton) {
+    expandAllButton.hidden = markers.length < 2 || editingActive;
+    expandAllButton.onclick = () => toggleExpandAllMarkers(node);
+  }
   markerToggle.checked = state.showMarkers;
   markerToggle.onchange = () => setMarkerVisibility(markerToggle.checked);
   addButton.classList.toggle("is-active", placementActive && !state.placement.markerId);
@@ -1178,8 +1255,12 @@ function renderMarkers(node, page) {
   if (!markers.length) {
     list.innerHTML = '<div class="annotation-empty">当前页面暂无点位说明</div>';
   } else if (editingActive) {
+    node._expandAllMarkers = false;
     activateMarker(node, state.editingMarker.markerId, false);
   } else {
+    if (node._expandAllMarkers) {
+      list.querySelectorAll(".annotation-item").forEach(el => setMarkerItemExpanded(el, true));
+    }
     const previous = node._activeMarkerId;
     const next = previous === null ? null : markers.some(marker => marker.id === previous) ? previous : markers[0].id;
     activateMarker(node, next, false);
@@ -1360,20 +1441,54 @@ function bindMarkerViewport(node, frame) {
   });
 }
 
-function activateMarker(node, markerId, scrollList) {
+function setMarkerItemExpanded(element, expanded) {
+  const disclosure = element.querySelector(".annotation-disclosure");
+  if (!disclosure) return;
+  disclosure.setAttribute("aria-expanded", String(expanded));
+  disclosure.title = expanded ? "收起标注" : "展开标注";
+  element.querySelector(".annotation-description").hidden = !expanded;
+}
+
+function highlightActiveMarker(node, markerId) {
   node._activeMarkerId = markerId;
   node.querySelectorAll(".annotation-marker").forEach((element) => element.classList.toggle("is-active", element.dataset.marker === markerId));
   inspectorFor(node).querySelectorAll(".annotation-item").forEach((element) => {
+    element.classList.toggle("is-active", element.dataset.marker === markerId);
+  });
+}
+
+function syncExpandAllButton(node) {
+  const button = inspectorFor(node).querySelector(".annotation-expand-all");
+  if (!button) return;
+  const items = [...inspectorFor(node).querySelectorAll(".annotation-item .annotation-disclosure")];
+  const allExpanded = items.length >= 2 && items.every(el => el.getAttribute("aria-expanded") === "true");
+  if (!allExpanded && items.every(el => el.getAttribute("aria-expanded") !== "true")) node._expandAllMarkers = false;
+  button.textContent = allExpanded ? "全部收起" : "全部展开";
+  button.setAttribute("aria-pressed", String(allExpanded));
+}
+
+function toggleExpandAllMarkers(node) {
+  const items = [...inspectorFor(node).querySelectorAll(".annotation-item")];
+  const disclosures = items.map(item => item.querySelector(".annotation-disclosure")).filter(Boolean);
+  const shouldExpand = !disclosures.every(el => el.getAttribute("aria-expanded") === "true");
+  node._expandAllMarkers = shouldExpand;
+  items.forEach(item => setMarkerItemExpanded(item, shouldExpand));
+  if (!shouldExpand) highlightActiveMarker(node, null);
+  syncExpandAllButton(node);
+}
+
+function activateMarker(node, markerId, scrollList) {
+  highlightActiveMarker(node, markerId);
+  inspectorFor(node).querySelectorAll(".annotation-item").forEach((element) => {
     const active = element.dataset.marker === markerId;
-    element.classList.toggle("is-active", active);
-    const disclosure = element.querySelector(".annotation-disclosure");
-    if (disclosure) {
-      disclosure.setAttribute("aria-expanded", String(active));
-      disclosure.title = active ? "收起标注" : "展开标注";
-      element.querySelector(".annotation-description").hidden = !active;
+    if (node._expandAllMarkers) {
+      if (active) setMarkerItemExpanded(element, true);
+    } else {
+      setMarkerItemExpanded(element, active);
     }
     if (active && scrollList) element.scrollIntoView({ block: "nearest", behavior: "smooth" });
   });
+  syncExpandAllButton(node);
 }
 
 function focusMarker(node, marker) {

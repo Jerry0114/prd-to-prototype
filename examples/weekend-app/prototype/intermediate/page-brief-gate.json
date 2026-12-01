@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "1.0",
+  "enabled": true,
+  "status": "confirmed",
+  "targetPageIds": [
+    "discover",
+    "experience-detail",
+    "booking",
+    "trips"
+  ],
+  "pageMapSha256": "cebfb0c3f4196e84e07da486f1cb58e81d2950ec8dcda0aaa34eef78a9d37b3a",
+  "documents": [
+    {
+      "pageId": "discover",
+      "title": "发现",
+      "path": "page-briefs/discover.md",
+      "origin": "generated",
+      "openQuestionsResolved": true,
+      "status": "confirmed",
+      "confirmedBy": "user",
+      "confirmedAt": "2026-10-24",
+      "confirmationEvidence": "用户对逐页定义与视觉方案确认项答复：「确认，按这套逐页定义与视觉方案制作」。",
+      "sha256": "95031c5117c43b0216b6944bb75d8a568b6dfa64e10631dee04391e2f2f663ae"
+    },
+    {
+      "pageId": "experience-detail",
+      "title": "活动详情",
+      "path": "page-briefs/experience-detail.md",
+      "origin": "generated",
+      "openQuestionsResolved": true,
+      "status": "confirmed",
+      "confirmedBy": "user",
+      "confirmedAt": "2026-10-24",
+      "confirmationEvidence": "用户对逐页定义与视觉方案确认项答复：「确认，按这套逐页定义与视觉方案制作」。",
+      "sha256": "6e009e16d4e6bfd13076dd2028e9cbf07f65cbff146f0eced964b18235431f93"
+    },
+    {
+      "pageId": "booking",
+      "title": "确认预约",
+      "path": "page-briefs/booking.md",
+      "origin": "generated",
+      "openQuestionsResolved": true,
+      "status": "confirmed",
+      "confirmedBy": "user",
+      "confirmedAt": "2026-10-24",
+      "confirmationEvidence": "用户对逐页定义与视觉方案确认项答复：「确认，按这套逐页定义与视觉方案制作」。",
+      "sha256": "dfa8057ba16f62cdd0179fc269a7290beba084b6a73fa54a4a94aa4cacff9862"
+    },
+    {
+      "pageId": "trips",
+      "title": "我的行程",
+      "path": "page-briefs/trips.md",
+      "origin": "generated",
+      "openQuestionsResolved": true,
+      "status": "confirmed",
+      "confirmedBy": "user",
+      "confirmedAt": "2026-10-24",
+      "confirmationEvidence": "用户对逐页定义与视觉方案确认项答复：「确认，按这套逐页定义与视觉方案制作」。",
+      "sha256": "795c6ac12d014909263c5b932adad99bb0fd18f996251e26f06b014c81b3b10d"
+    }
+  ],
+  "bypass": null
+}

@@ -56,7 +56,7 @@ async function main() {
     await expect(page.locator('#inspector .info-note')).toContainText('不代表已执行通过');
     await annotationTab().click();
   });
-  await test('列表分割线开合不跳动，两面板标题行与嵌套层级稳定', async () => {
+  await test('列表分割线开合不跳动，两面板标题行与扁平主次层级稳定', async () => {
     const same = (a, b) => assert(Math.abs(a - b) < 1);
     try {
       for (const width of [1440, 375]) {
@@ -87,11 +87,12 @@ async function main() {
         const groupOpen = await group.boundingBox();
         same(groupClosed.x, groupOpen.x); same(groupClosed.width, groupOpen.width);
         same(summaryClosed.height, (await summary.boundingBox()).height);
-        const nested = group.locator('[data-info-section="applicability"]');
-        assert((await nested.locator(':scope > summary').boundingBox()).x > groupOpen.x);
-        assert((await nested.locator(':scope > summary').boundingBox()).height < summaryClosed.height);
-        await nested.locator(':scope > summary').click();
-        same(groupOpen.width, (await group.boundingBox()).width);
+        const secondary = page.locator('#inspector [data-info-section="applicability"]');
+        same(groupClosed.x, (await secondary.boundingBox()).x);
+        same(groupClosed.width, (await secondary.boundingBox()).width);
+        assert((await secondary.locator(':scope > summary').boundingBox()).height < summaryClosed.height);
+        await secondary.locator(':scope > summary').click();
+        same(groupOpen.width, (await secondary.boundingBox()).width);
         assert(await page.locator('#inspector .handoff-panel.is-active').evaluate(e => e.scrollWidth <= e.clientWidth));
       }
     } finally {
@@ -99,20 +100,33 @@ async function main() {
       await page.goto(base);
     }
   });
-  await test('标注分段可读且不改原文，自由文本与长标题安全显示', async () => {
+  await test('标注分段、短清单与说明标题可读且不改原文，支持全部展开收起', async () => {
     const file = path.join(fixture, 'intermediate/page-specs/task-list.json');
     const original = fs.readFileSync(file, 'utf8');
-    const content = '展示内容\n<img src=x onerror=alert(1)> 保持文字\n\n自由补充\n保留自定义段落\n\n交互逻辑\n点击后查看结果';
+    const content = '展示内容\n<img src=x onerror=alert(1)> 保持文字\n\n自由补充\n保留自定义段落\n\n交互逻辑\n- 点击筛选：按条件刷新结果。\n- 点击重置：清空输入恢复默认。\n\n布局说明\n单列对齐展示\n\n合规说明\n不暴露敏感数据';
     try {
       const spec = JSON.parse(original);
       spec.annotations[0].content = content;
       spec.annotations[0].title = '长标题与层级验证'.repeat(10);
       fs.writeFileSync(file, JSON.stringify(spec));
       await page.reload();
+      const expandAll = page.locator('#inspector .annotation-expand-all');
+      await expect(expandAll).toBeVisible();
+      await expect(expandAll).toHaveText('全部展开');
+      await expandAll.click();
+      await expect(expandAll).toHaveText('全部收起');
+      await expect(page.locator('#inspector .annotation-item .annotation-description')).toHaveCount(2);
+      for (const el of await page.locator('#inspector .annotation-item .annotation-description').all()) {
+        await expect(el).toBeVisible();
+      }
+      await expandAll.click();
+      await expect(expandAll).toHaveText('全部展开');
       const item = page.locator('#inspector .annotation-item').first();
       const toggle = item.locator('.annotation-disclosure');
       if (await toggle.getAttribute('aria-expanded') !== 'true') await toggle.click();
-      await expect(item.locator('.annotation-section-heading')).toHaveText(['展示内容', '交互逻辑']);
+      await expect(item.locator('.annotation-section-heading')).toHaveText(['展示内容', '交互逻辑', '布局说明', '合规说明']);
+      await expect(item.locator('.annotation-bullet-item')).toHaveCount(2);
+      await expect(item.locator('.annotation-lead')).toHaveText(['点击筛选：', '点击重置：']);
       await expect(item.locator('.annotation-prose')).toHaveText('自由补充\n保留自定义段落');
       await expect(item.locator('.annotation-description img')).toHaveCount(0);
       await expect(item.locator('.annotation-description')).toContainText('<img src=x onerror=alert(1)>');
@@ -146,7 +160,7 @@ async function main() {
       await expect(page.locator('#inspector .page-open-questions')).toBeInViewport();
       await expect(page.locator('#inspector .page-open-questions')).toContainText('当前仅在本次会话保存');
       const contextGroup = page.locator('#inspector [data-info-section="context"]');
-      await contextGroup.locator(':scope > summary').click();
+      await expect(contextGroup).toHaveAttribute('open', '');
       await expect(contextGroup).toContainText('已获得当前项目访问权限');
       await page.screenshot({ path: path.join(output, 'page-info-pending.png') });
       await page.setViewportSize({ width: 375, height: 812 });
@@ -258,11 +272,11 @@ async function main() {
   await test('右侧保留状态规则，业务筛选自然展示无结果与正常内容', async () => {
     await page.locator('[data-handoff-tab="page-info"]').click();
     const rules = page.locator('#inspector [data-info-section="rules"]');
-    await expect(rules).not.toHaveAttribute('open', '');
-    await rules.locator(':scope > summary').click();
+    await expect(rules).toHaveAttribute('open', '');
     await expect(rules.locator(':scope > .page-info-content > .state-summary')).toHaveCount(3);
     await expect(rules).toContainText('列表区域显示失败和重试入口');
-    const record = rules.locator('[data-info-section="applicability"]');
+    const record = page.locator('#inspector [data-info-section="applicability"]');
+    await expect(record).not.toHaveAttribute('open', '');
     await expect(record.locator('.state-summary.is-inapplicable').first()).not.toBeVisible();
     await record.locator(':scope > summary').click();
     await expect(record.locator('.state-summary')).toHaveCount(6);

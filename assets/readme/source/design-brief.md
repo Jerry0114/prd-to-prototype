@@ -1,15 +1,18 @@
-# README 首屏视觉
+# README 视觉系统说明
 
-受众：需要将需求文档转成多页面原型，并向开发交付说明的产品经理与设计协作者。
+## 项目故事
+- 受众：需要将 Markdown PRD 转成可交互多页面 HTML 原型，并向研发交付模块标注与开发说明的产品经理与协作团队。
+- 一句话价值：从 Markdown PRD 出发，经过页面地图与逐页定义两次人工确认，生成可交互的多页面 HTML 原型、模块标注与开发说明。
+- 主证据：仓库内「AI原型生成器」真实查看器截图（`viewer-proof.png`，来自 `docs/preview.png`）与真实移动端成品「拾野 App」（`mobile-proof.png`，来自 `docs/demos/weekend-discover.png`）。
+- 第一步行动：克隆仓库运行 `npm run check && npm run demo`，或将仓库放入 skills 目录调用 `$prd-to-prototype`。
 
-一句话价值：从 PRD 到可交互原型，把需求依据、人工确认和开发说明留在同一条工作流里。
+## 视觉规范
+- 配色：纸白画布 `#FAFBFD`、卡片白 `#FFFFFF`、细边线 `#DDE3F0`、轻选中 `#EEF1FD`、主文字 `#181C27`、次级文字 `#5B6478`、知觉蓝主色 `#2537B8`、深蓝 `#162473`、校验绿 `#16724D`。
+- 字体：系统无衬线字体栈（`-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Segoe UI', 'Noto Sans SC', sans-serif`）与系统等宽字体栈（`ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace`）。
+- 标志性母题：折带 P 品牌标志、编号标注圆点（`①` `②`）、人工确认蓝框关卡与建筑标尺角标。
 
-主证据：仓库内虚构任务板的真实查看器截图，含页面树、原型画布、模块标记和页面说明。
-
-第一步：阅读安装说明，或克隆仓库运行现有案例。
-
-品牌：AI懂点啥；知觉蓝 #2537B8、深蓝 #172777、纸白 #FBFCFF、雾蓝 #F3F5FC、正文 #252934；白陶瓷好奇观察员与蓝色圆眼镜。品牌由维护者提供；不包含原品牌资料文件或私人目录。
-
-构图：以 PRD 输入、两次人工确认和真实 HTML 原型输出串起主图。字体、流程与功能描述用 SVG 确定性排版，位图负责角色与真实截图。README 同时保留文字说明及可点击安装入口。
-
-本文件记录 README 首屏的视觉方案。查看器界面后续更新时，使用当前任务板的真实截图更新 prototype-proof.png 并重建主图，保留其余品牌与流程表达。
+## 资产清单
+- `assets/readme/hero.png`：混合式 SVG 合成首图（`2400 × 1360` PNG，源文件为 `source/hero-layout.svg`、`source/hero-subject.png`、`source/viewer-proof.png`、`source/mobile-proof.png`，可由 `node assets/readme/source/render-hero.cjs` 重新渲染）。
+- `assets/readme/workflow.svg`：五步流程与上游变更追溯纯 SVG 图（`1200 × 440`）。
+- `assets/readme/design-systems.svg`：4 套内置离线开源风格设计规范纯 SVG 示意图（`1200 × 320`，配色取自各预设真实 `tokens.css`）。
+- `assets/readme/section-workflow.svg`、`section-demos.svg`、`section-quickstart.svg`、`section-install.svg`：配套章节标题纯 SVG（`1200 × 124`）。

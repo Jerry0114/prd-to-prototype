@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="440" viewBox="0 0 1200 440"
+     role="img" aria-labelledby="title desc">
+  <title id="title">PRD to Prototype 五步工作流</title>
+  <desc id="desc">展示从 Markdown PRD 到开发交付的五个阶段：需求拆解、人工确认页面范围、人工确认逐页定义、生成多页面原型与模块标注、自动校验与离线查看器交付，以及上游变更失效追溯机制。</desc>
+
+  <defs>
+    <marker id="wf-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M1.5 1.5L8.5 5L1.5 8.5" fill="none" stroke="#2537B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Segoe UI', 'Noto Sans SC', sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect width="1200" height="440" rx="24" fill="#FAFBFD"/>
+  <rect x="1" y="1" width="1198" height="438" rx="23" fill="none" stroke="#DDE3F0" stroke-width="1.5"/>
+
+  <!-- Header Row -->
+  <g id="wf-header">
+    <rect x="48" y="32" width="116" height="32" rx="8" fill="#2537B8"/>
+    <text x="106" y="54" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF" class="mono">WORKFLOW</text>
+    <text x="180" y="56" font-size="24" font-weight="700" fill="#181C27">从需求文档到开发交付的五步流程</text>
+
+    <!-- Legend -->
+    <rect x="774" y="34" width="176" height="28" rx="14" fill="#EEF1FD" stroke="#2537B8" stroke-width="1.2"/>
+    <text x="862" y="53" text-anchor="middle" font-size="16" font-weight="600" fill="#2537B8">蓝框 · 两次人工确认</text>
+
+    <rect x="964" y="34" width="188" height="28" rx="14" fill="#EFF9F4" stroke="#16724D" stroke-width="1.2"/>
+    <text x="1058" y="53" text-anchor="middle" font-size="16" font-weight="600" fill="#16724D">绿框 · 自动校验交付</text>
+  </g>
+
+  <line x1="48" y1="82" x2="1152" y2="82" stroke="#E5E9F3" stroke-width="1.2"/>
+
+  <!-- Five Stage Cards (width=200, gap=26, x=48, 274, 500, 726, 952) -->
+  <!-- Stage 01 -->
+  <g id="stage-1" transform="translate(48 104)">
+    <rect width="200" height="228" rx="16" fill="#FFFFFF" stroke="#DDE3F0" stroke-width="1.5"/>
+    <rect x="16" y="16" width="48" height="28" rx="8" fill="#F2F4FA"/>
+    <text x="40" y="36" text-anchor="middle" font-size="16" font-weight="700" fill="#5B6478" class="mono">01</text>
+    <text x="16" y="82" font-size="22" font-weight="700" fill="#181C27">需求拆解</text>
+    <text x="16" y="114" font-size="18" fill="#5B6478">解析 PRD 原文结构</text>
+    <text x="16" y="142" font-size="18" fill="#5B6478">保留原文行号指纹</text>
+    <text x="16" y="170" font-size="18" fill="#5B6478">区分事实与待定项</text>
+    <rect x="16" y="186" width="168" height="28" rx="7" fill="#F5F7FC"/>
+    <text x="100" y="205" text-anchor="middle" font-size="14" font-weight="600" fill="#5B6478" class="mono">requirements.json</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="250" y1="218" x2="270" y2="218" stroke="#2537B8" stroke-width="2" marker-end="url(#wf-arrow)"/>
+
+  <!-- Stage 02: Gate 1 -->
+  <g id="stage-2" transform="translate(274 104)">
+    <rect width="200" height="228" rx="16" fill="#EEF1FD" stroke="#2537B8" stroke-width="2"/>
+    <circle cx="32" cy="30" r="14" fill="#2537B8"/>
+    <text x="32" y="36" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">1</text>
+    <text x="54" y="36" font-size="16" font-weight="700" fill="#2537B8">人工确认关卡</text>
+    <text x="16" y="82" font-size="22" font-weight="700" fill="#162473">确认页面范围</text>
+    <text x="16" y="114" font-size="18" fill="#32407B">梳理完整页面地图</text>
+    <text x="16" y="142" font-size="18" fill="#32407B">确认页面与入口层级</text>
+    <text x="16" y="170" font-size="18" fill="#32407B">先定边界再展开</text>
+    <rect x="16" y="186" width="168" height="28" rx="7" fill="#FFFFFF" stroke="#C8D3F7" stroke-width="1"/>
+    <text x="100" y="205" text-anchor="middle" font-size="15" font-weight="600" fill="#2537B8" class="mono">page-map.json</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="476" y1="218" x2="496" y2="218" stroke="#2537B8" stroke-width="2" marker-end="url(#wf-arrow)"/>
+
+  <!-- Stage 03: Gate 2 -->
+  <g id="stage-3" transform="translate(500 104)">
+    <rect width="200" height="228" rx="16" fill="#EEF1FD" stroke="#2537B8" stroke-width="2"/>
+    <circle cx="32" cy="30" r="14" fill="#2537B8"/>
+    <text x="32" y="36" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">2</text>
+    <text x="54" y="36" font-size="16" font-weight="700" fill="#2537B8">人工确认关卡</text>
+    <text x="16" y="82" font-size="22" font-weight="700" fill="#162473">确认逐页定义</text>
+    <text x="16" y="114" font-size="18" fill="#32407B">明确功能与交互规则</text>
+    <text x="16" y="142" font-size="18" fill="#32407B">对齐异常与验收清单</text>
+    <text x="16" y="170" font-size="18" fill="#32407B">过闸后再写页面代码</text>
+    <rect x="16" y="186" width="168" height="28" rx="7" fill="#FFFFFF" stroke="#C8D3F7" stroke-width="1"/>
+    <text x="100" y="205" text-anchor="middle" font-size="15" font-weight="600" fill="#2537B8" class="mono">page-brief-gate</text>
+  </g>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="702" y1="218" x2="722" y2="218" stroke="#2537B8" stroke-width="2" marker-end="url(#wf-arrow)"/>
+
+  <!-- Stage 04 -->
+  <g id="stage-4" transform="translate(726 104)">
+    <rect width="200" height="228" rx="16" fill="#FFFFFF" stroke="#DDE3F0" stroke-width="1.5"/>
+    <rect x="16" y="16" width="48" height="28" rx="8" fill="#F2F4FA"/>
+    <text x="40" y="36" text-anchor="middle" font-size="16" font-weight="700" fill="#5B6478" class="mono">04</text>
+    <text x="16" y="82" font-size="22" font-weight="700" fill="#181C27">原型与标注</text>
+    <text x="16" y="114" font-size="18" fill="#5B6478">多页面可交互 HTML</text>
+    <text x="16" y="142" font-size="18" fill="#5B6478">v2.2 按模块标注</text>
+    <text x="16" y="170" font-size="18" fill="#5B6478">内置 4 套离线规范</text>
+    <rect x="16" y="186" width="168" height="28" rx="7" fill="#F5F7FC"/>
+    <text x="100" y="205" text-anchor="middle" font-size="14" font-weight="600" fill="#5B6478" class="mono">page-specs + HTML</text>
+  </g>
+
+  <!-- Arrow 4 -> 5 -->
+  <line x1="928" y1="218" x2="948" y2="218" stroke="#2537B8" stroke-width="2" marker-end="url(#wf-arrow)"/>
+
+  <!-- Stage 05: Verified Delivery -->
+  <g id="stage-5" transform="translate(952 104)">
+    <rect width="200" height="228" rx="16" fill="#F3FBF7" stroke="#16724D" stroke-width="1.8"/>
+    <rect x="16" y="16" width="100" height="28" rx="8" fill="#16724D"/>
+    <text x="66" y="36" text-anchor="middle" font-size="15.5" font-weight="700" fill="#FFFFFF">✓ 校验交付</text>
+    <text x="16" y="82" font-size="22" font-weight="700" fill="#114C34">审阅与交付</text>
+    <text x="16" y="114" font-size="18" fill="#2A5E48">离线查看器跨页体验</text>
+    <text x="16" y="142" font-size="18" fill="#2A5E48">页面说明与未决提醒</text>
+    <text x="16" y="170" font-size="18" fill="#2A5E48">人工备注独立保存</text>
+    <rect x="16" y="186" width="168" height="28" rx="7" fill="#FFFFFF" stroke="#BFE3D2" stroke-width="1"/>
+    <text x="100" y="205" text-anchor="middle" font-size="13.5" font-weight="600" fill="#16724D" class="mono">validate_artifacts</text>
+  </g>
+
+  <!-- Bottom Traceability Strip -->
+  <g id="traceability-bar" transform="translate(48 358)">
+    <rect width="1104" height="54" rx="12" fill="#FFFFFF" stroke="#DDE3F0" stroke-width="1.4"/>
+    <rect x="14" y="12" width="128" height="30" rx="8" fill="#EEF1FD"/>
+    <text x="78" y="33" text-anchor="middle" font-size="17" font-weight="700" fill="#2537B8">上游变更追溯</text>
+    <text x="158" y="34" font-size="18.5" font-weight="500" fill="#252934">PRD 或上游模型变更会自动使相关确认失效；重跑标注保留未更新维度，人工备注单独落盘不丢失。</text>
+  </g>
+</svg>

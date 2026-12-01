@@ -1,0 +1,742 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "weekend-app-demo",
+  "pageId": "booking",
+  "title": "确认预约",
+  "purpose": "让用户确认活动、场次、人数和总费用，完成本地预约。没有支付和联系人采集，不把原型包装成真实交易。",
+  "requirementRefs": [
+    "REQ-003",
+    "REQ-004",
+    "REQ-006",
+    "REQ-007",
+    "REQ-008",
+    "REQ-009",
+    "REQ-010"
+  ],
+  "viewport": {
+    "kind": "mobile",
+    "width": 390,
+    "height": 844
+  },
+  "informationPriority": [
+    "预约页头部",
+    "预约活动摘要",
+    "场次选择",
+    "出行人数",
+    "费用明细",
+    "预约须知与确认",
+    "完整预约须知",
+    "提交预约"
+  ],
+  "sections": [
+    {
+      "id": "booking-header",
+      "title": "预约页头部",
+      "component": "section",
+      "contentRule": "显示确认预约与返回按钮。"
+    },
+    {
+      "id": "booking-summary",
+      "title": "预约活动摘要",
+      "component": "section",
+      "contentRule": "展示当前活动缩略图、标题、时长、难度与每人单价。"
+    },
+    {
+      "id": "booking-slots",
+      "title": "场次选择",
+      "component": "section",
+      "contentRule": "默认第一个有名额场次，日期卡展示星期、日期、时间和剩余量；满额项禁用。"
+    },
+    {
+      "id": "booking-people",
+      "title": "出行人数",
+      "component": "section",
+      "contentRule": "展示人数与加减按钮，默认 1 人，最多 4 人并受剩余名额约束。"
+    },
+    {
+      "id": "booking-prices",
+      "title": "费用明细",
+      "component": "section",
+      "contentRule": "显示每人价格、人数、其他费用 0 与合计，无隐藏费用。"
+    },
+    {
+      "id": "booking-agreement",
+      "title": "预约须知与确认",
+      "component": "section",
+      "contentRule": "提供须知摘要、未预勾选的同意框及完整须知入口。"
+    },
+    {
+      "id": "notice-detail",
+      "title": "完整预约须知",
+      "component": "section",
+      "contentRule": "说明出行准备、取消方式与天气调整；信息为虚构产品方案，不代表真实服务。"
+    },
+    {
+      "id": "booking-actions",
+      "title": "提交预约",
+      "component": "section",
+      "contentRule": "底部展示人数总额与提交预约按钮；无场次或提交中禁用。"
+    }
+  ],
+  "fields": [
+    {
+      "id": "slot",
+      "label": "出发场次",
+      "dataRule": "来自当前活动 slots，默认首个 remaining>0；无可用项为空。",
+      "controlType": "select",
+      "requirementRefs": [
+        "REQ-003"
+      ],
+      "dataSource": "读取当前活动本地 slots；仅 remaining>0 可选。",
+      "moduleId": "booking-slots"
+    },
+    {
+      "id": "people",
+      "label": "人数",
+      "dataRule": "1–min(4,remaining)，无场次时为 0。",
+      "controlType": "number",
+      "requirementRefs": [
+        "REQ-003"
+      ],
+      "moduleId": "booking-people"
+    },
+    {
+      "id": "agreement",
+      "label": "同意预约须知",
+      "dataRule": "每次进入预约页面默认 false，用户明确勾选。",
+      "controlType": "checkbox",
+      "requirementRefs": [
+        "REQ-004"
+      ],
+      "moduleId": "booking-agreement"
+    }
+  ],
+  "actions": [
+    {
+      "id": "back-detail",
+      "label": "返回活动详情",
+      "trigger": "点击返回活动详情",
+      "result": "返回当前活动。",
+      "failure": "保持当前内容与输入，提示原因并允许重试。",
+      "logic": [
+        "返回当前活动。",
+        "本地读取或原子写入，保存成功后才更新结果；不请求外部服务。"
+      ],
+      "requirementRefs": [
+        "REQ-006"
+      ],
+      "targetPageId": "experience-detail",
+      "moduleId": "booking-header"
+    },
+    {
+      "id": "select-slot",
+      "label": "出发日期",
+      "trigger": "点击出发日期",
+      "result": "保存场次选择并联动人数与金额。",
+      "failure": "保持当前内容与输入，提示原因并允许重试。",
+      "logic": [
+        "保存场次选择并联动人数与金额。",
+        "本地读取或原子写入，保存成功后才更新结果；不请求外部服务。"
+      ],
+      "requirementRefs": [
+        "REQ-003"
+      ],
+      "targetPageId": null,
+      "moduleId": "booking-slots"
+    },
+    {
+      "id": "change-people",
+      "label": "人数加减",
+      "trigger": "点击人数加减",
+      "result": "保存人数并更新总额。",
+      "failure": "保持当前内容与输入，提示原因并允许重试。",
+      "logic": [
+        "保存人数并更新总额。",
+        "本地读取或原子写入，保存成功后才更新结果；不请求外部服务。"
+      ],
+      "requirementRefs": [
+        "REQ-003"
+      ],
+      "targetPageId": null,
+      "moduleId": "booking-people"
+    },
+    {
+      "id": "read-notice",
+      "label": "预约须知",
+      "trigger": "点击预约须知",
+      "result": "打开须知弹层。",
+      "failure": "保持当前内容与输入，提示原因并允许重试。",
+      "logic": [
+        "打开须知弹层。",
+        "本地读取或原子写入，保存成功后才更新结果；不请求外部服务。"
+      ],
+      "requirementRefs": [
+        "REQ-004"
+      ],
+      "targetPageId": null,
+      "moduleId": "booking-agreement"
+    },
+    {
+      "id": "close-notice",
+      "label": "关闭预约须知",
+      "trigger": "点击关闭预约须知",
+      "result": "返回原表单。",
+      "failure": "保持当前内容与输入，提示原因并允许重试。",
+      "logic": [
+        "返回原表单。",
+        "本地读取或原子写入，保存成功后才更新结果；不请求外部服务。"
+      ],
+      "requirementRefs": [
+        "REQ-004"
+      ],
+      "targetPageId": null,
+      "moduleId": "notice-detail"
+    },
+    {
+      "id": "submit-booking",
+      "label": "提交预约",
+      "trigger": "点击提交预约",
+      "result": "新增已预约记录，进入行程并显示一次成功反馈。",
+      "failure": "保持当前内容与输入，提示原因并允许重试。",
+      "logic": [
+        "新增已预约记录，进入行程并显示一次成功反馈。",
+        "本地读取或原子写入，保存成功后才更新结果；不请求外部服务。"
+      ],
+      "requirementRefs": [
+        "REQ-004"
+      ],
+      "targetPageId": "trips",
+      "moduleId": "booking-actions"
+    }
+  ],
+  "states": [
+    {
+      "id": "normal",
+      "applicable": true,
+      "description": "显示当前页面的业务内容与主要操作。"
+    },
+    {
+      "id": "empty",
+      "applicable": true,
+      "description": "无匹配体验、有效活动、可用场次或行程记录时保留导航和恢复入口。"
+    },
+    {
+      "id": "error",
+      "applicable": true,
+      "description": "本地读取或保存失败时提示重试；失败不产生成功结果，不丢失当前输入。"
+    },
+    {
+      "id": "loading",
+      "applicable": true,
+      "description": "本地预约提交处理中禁用重复提交，不提前显示成功。"
+    },
+    {
+      "id": "forbidden",
+      "applicable": false,
+      "description": "虚构公开案例不包含登录权限模型。"
+    },
+    {
+      "id": "expired",
+      "applicable": false,
+      "description": "固定演示时间线，不根据系统日期失效。"
+    }
+  ],
+  "annotations": [
+    {
+      "id": "booking-note-1",
+      "title": "预约页头部",
+      "scope": "module",
+      "moduleId": "booking-header",
+      "content": "展示内容\n显示确认预约与返回按钮。\n\n交互逻辑\n返回当前活动详情；保留场次和人数。",
+      "requirementRefs": [
+        "REQ-006"
+      ],
+      "covers": [
+        "section:booking-header",
+        "action:back-detail"
+      ],
+      "requiredDimensions": [
+        "content",
+        "interaction"
+      ],
+      "ruleSources": [
+        {
+          "dimension": "content",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-006"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "interaction",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-006"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        }
+      ],
+      "anchor": {
+        "anchorId": "booking-header",
+        "offset": {
+          "x": 8,
+          "y": 8
+        },
+        "fallback": {
+          "x": 8,
+          "y": 10,
+          "coordinateSpace": "reference-viewport-percent"
+        },
+        "bindingStatus": "bound"
+      }
+    },
+    {
+      "id": "booking-note-2",
+      "title": "预约活动摘要",
+      "scope": "module",
+      "moduleId": "booking-summary",
+      "content": "展示内容\n展示当前活动缩略图、标题、时长、难度与每人单价。",
+      "requirementRefs": [
+        "REQ-003"
+      ],
+      "covers": [
+        "section:booking-summary"
+      ],
+      "requiredDimensions": [
+        "content"
+      ],
+      "ruleSources": [
+        {
+          "dimension": "content",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-003"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        }
+      ],
+      "anchor": {
+        "anchorId": "booking-summary",
+        "offset": {
+          "x": 8,
+          "y": 8
+        },
+        "fallback": {
+          "x": 8,
+          "y": 16,
+          "coordinateSpace": "reference-viewport-percent"
+        },
+        "bindingStatus": "bound"
+      }
+    },
+    {
+      "id": "booking-note-3",
+      "title": "场次选择",
+      "scope": "module",
+      "moduleId": "booking-slots",
+      "content": "展示内容\n默认第一个有名额场次，日期卡展示星期、日期、时间和剩余量；满额项禁用。\n\n数据规则\n主活动日期 2026-05-16/17/23，初始剩余 6/2/0；本地演示日期不随系统时间失效。\n\n交互逻辑\n切换后保留人数，若超过剩余量则降低至上限并提示。",
+      "requirementRefs": [
+        "REQ-003",
+        "REQ-007"
+      ],
+      "covers": [
+        "section:booking-slots",
+        "field:slot",
+        "action:select-slot"
+      ],
+      "requiredDimensions": [
+        "content",
+        "data",
+        "interaction"
+      ],
+      "ruleSources": [
+        {
+          "dimension": "content",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-003",
+            "REQ-007"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "data",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-003",
+            "REQ-007"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "interaction",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-003",
+            "REQ-007"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        }
+      ],
+      "anchor": {
+        "anchorId": "booking-slots",
+        "offset": {
+          "x": 8,
+          "y": 8
+        },
+        "fallback": {
+          "x": 8,
+          "y": 22,
+          "coordinateSpace": "reference-viewport-percent"
+        },
+        "bindingStatus": "bound"
+      }
+    },
+    {
+      "id": "booking-note-4",
+      "title": "出行人数",
+      "scope": "module",
+      "moduleId": "booking-people",
+      "content": "展示内容\n展示人数与加减按钮，默认 1 人，最多 4 人并受剩余名额约束。\n\n交互逻辑\n边界按钮禁用；变化后明细和底部金额即时同步。",
+      "requirementRefs": [
+        "REQ-003"
+      ],
+      "covers": [
+        "section:booking-people",
+        "field:people",
+        "action:change-people"
+      ],
+      "requiredDimensions": [
+        "content",
+        "interaction"
+      ],
+      "ruleSources": [
+        {
+          "dimension": "content",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-003"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "interaction",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-003"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        }
+      ],
+      "anchor": {
+        "anchorId": "booking-people",
+        "offset": {
+          "x": 8,
+          "y": 8
+        },
+        "fallback": {
+          "x": 8,
+          "y": 28,
+          "coordinateSpace": "reference-viewport-percent"
+        },
+        "bindingStatus": "bound"
+      }
+    },
+    {
+      "id": "booking-note-5",
+      "title": "费用明细",
+      "scope": "module",
+      "moduleId": "booking-prices",
+      "content": "展示内容\n显示每人价格、人数、其他费用 0 与合计，无隐藏费用。\n\n数据规则\n以整数元计算；总额为单价乘人数，不存在支付结果。\n\n交互逻辑\n随场次人数实时计算；单价 168 元时两人为 336 元。",
+      "requirementRefs": [
+        "REQ-003"
+      ],
+      "covers": [
+        "section:booking-prices"
+      ],
+      "requiredDimensions": [
+        "content",
+        "data",
+        "interaction"
+      ],
+      "ruleSources": [
+        {
+          "dimension": "content",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-003"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "data",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-003"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "interaction",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-003"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        }
+      ],
+      "anchor": {
+        "anchorId": "booking-prices",
+        "offset": {
+          "x": 8,
+          "y": 8
+        },
+        "fallback": {
+          "x": 8,
+          "y": 34,
+          "coordinateSpace": "reference-viewport-percent"
+        },
+        "bindingStatus": "bound"
+      }
+    },
+    {
+      "id": "booking-note-6",
+      "title": "预约须知与确认",
+      "scope": "module",
+      "moduleId": "booking-agreement",
+      "content": "展示内容\n提供须知摘要、未预勾选的同意框及完整须知入口。\n\n交互逻辑\n缺少同意时就地提示；打开须知后不自动勾选。",
+      "requirementRefs": [
+        "REQ-004",
+        "REQ-009"
+      ],
+      "covers": [
+        "section:booking-agreement",
+        "field:agreement",
+        "action:read-notice"
+      ],
+      "requiredDimensions": [
+        "content",
+        "interaction"
+      ],
+      "ruleSources": [
+        {
+          "dimension": "content",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-004",
+            "REQ-009"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "interaction",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-004",
+            "REQ-009"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        }
+      ],
+      "anchor": {
+        "anchorId": "booking-agreement",
+        "offset": {
+          "x": 8,
+          "y": 8
+        },
+        "fallback": {
+          "x": 8,
+          "y": 40,
+          "coordinateSpace": "reference-viewport-percent"
+        },
+        "bindingStatus": "bound"
+      }
+    },
+    {
+      "id": "booking-note-7",
+      "title": "完整预约须知",
+      "scope": "module",
+      "moduleId": "notice-detail",
+      "content": "展示内容\n说明出行准备、取消方式与天气调整；信息为虚构产品方案，不代表真实服务。\n\n交互逻辑\n关闭返回表单，保留已选日期人数与勾选。",
+      "requirementRefs": [
+        "REQ-004",
+        "REQ-009"
+      ],
+      "covers": [
+        "section:notice-detail",
+        "action:close-notice"
+      ],
+      "requiredDimensions": [
+        "content",
+        "interaction"
+      ],
+      "ruleSources": [
+        {
+          "dimension": "content",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-004",
+            "REQ-009"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "interaction",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-004",
+            "REQ-009"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        }
+      ],
+      "anchor": {
+        "anchorId": "notice-detail",
+        "offset": {
+          "x": 8,
+          "y": 8
+        },
+        "fallback": {
+          "x": 8,
+          "y": 46,
+          "coordinateSpace": "reference-viewport-percent"
+        },
+        "bindingStatus": "bound",
+        "previewTriggerId": "notice-detail",
+        "previewOffset": {
+          "x": 14,
+          "y": 52
+        }
+      }
+    },
+    {
+      "id": "booking-note-8",
+      "title": "提交预约",
+      "scope": "module",
+      "moduleId": "booking-actions",
+      "content": "展示内容\n底部展示人数总额与提交预约按钮；无场次或提交中禁用。\n\n交互逻辑\n校验须知与名额；350ms 本地处理期间防重复。成功原子扣名额并写唯一预约，再进入行程；失败不扣名额、不跳转且保留输入。",
+      "requirementRefs": [
+        "REQ-003",
+        "REQ-004",
+        "REQ-007",
+        "REQ-008"
+      ],
+      "covers": [
+        "section:booking-actions",
+        "action:submit-booking"
+      ],
+      "requiredDimensions": [
+        "content",
+        "interaction"
+      ],
+      "ruleSources": [
+        {
+          "dimension": "content",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-003",
+            "REQ-004",
+            "REQ-007",
+            "REQ-008"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "interaction",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-003",
+            "REQ-004",
+            "REQ-007",
+            "REQ-008"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        }
+      ],
+      "anchor": {
+        "anchorId": "booking-actions",
+        "offset": {
+          "x": 8,
+          "y": 8
+        },
+        "fallback": {
+          "x": 8,
+          "y": 52,
+          "coordinateSpace": "reference-viewport-percent"
+        },
+        "bindingStatus": "bound"
+      }
+    }
+  ],
+  "handoff": {
+    "version": "2.2",
+    "audience": "frontend-development",
+    "completenessTarget": "implement-without-opening-prd",
+    "annotationPolicy": {
+      "strategy": "module-complete",
+      "moduleSource": "sections",
+      "coverageScope": "full-page",
+      "requiredDimensions": [],
+      "minimumApplicableDimensions": 1
+    },
+    "coverageDimensions": [
+      "fields",
+      "content",
+      "actions",
+      "states",
+      "navigation",
+      "acceptance"
+    ],
+    "pageOverview": {},
+    "statusTransitions": [],
+    "acceptanceCriteria": [
+      {
+        "id": "AC-booking-1",
+        "title": "场次与人数联动",
+        "given": "5月16日选择 4 人",
+        "when": "切换仅剩2名的5月17日",
+        "then": "人数变2并提示，金额变336，满额5月23日禁用。",
+        "requirementRefs": [
+          "REQ-003"
+        ]
+      },
+      {
+        "id": "AC-booking-2",
+        "title": "须知与重复提交",
+        "given": "选择2人但未勾须知",
+        "when": "提交后勾选并快速重复提交",
+        "then": "先给校验提示，再仅新增一条336元预约并扣2个名额。",
+        "requirementRefs": [
+          "REQ-003",
+          "REQ-004"
+        ]
+      },
+      {
+        "id": "AC-booking-3",
+        "title": "写入失败",
+        "given": "浏览器阻止写入",
+        "when": "同意须知后提交",
+        "then": "不生成预约、不扣名额、不跳转，表单可重试。",
+        "requirementRefs": [
+          "REQ-008"
+        ]
+      }
+    ],
+    "relatedDocs": [
+      {
+        "label": "案例 PRD 与模拟边界",
+        "path": "docs/PRD.md"
+      },
+      {
+        "label": "本页已确认定义",
+        "path": "intermediate/page-briefs/booking.md"
+      }
+    ]
+  },
+  "designSystemRefs": [
+    "assets/weekend.css",
+    "select-controls.css"
+  ],
+  "openQuestions": []
+}

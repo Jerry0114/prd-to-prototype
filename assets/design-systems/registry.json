@@ -1,0 +1,144 @@
+{
+  "schemaVersion": "1.1",
+  "updatedAt": "2026-12-01",
+  "indexHtml": "assets/design-systems/index.html",
+  "catalogDoc": "references/design-system-catalog.md",
+  "presets": [
+    {
+      "id": "antd-admin",
+      "name": "Ant Design 5 风格 · 管理后台",
+      "shortName": "AntD 5 后台",
+      "category": "admin",
+      "targetPlatform": "web",
+      "viewports": [1440, 1280],
+      "primaryColor": "#1677FF",
+      "surfaceColor": "#F5F5F5",
+      "themes": ["light"],
+      "componentCount": 28,
+      "templateCount": 3,
+      "inspiredBy": {
+        "name": "Ant Design 5 / Ant Design Pro",
+        "vendor": "Ant Group",
+        "license": "MIT",
+        "url": "https://ant.design/index-cn",
+        "repo": "https://github.com/ant-design/ant-design"
+      },
+      "summary": "对标 Ant Design 5 / Pro 标准：10 级主蓝与中性色阶、14px/1.5714 排印、3 层阴影、6 大类 28 个中后台高频组件与 3 套 Pro 典型页范式。",
+      "recommendedFor": [
+        "运营管理后台与权限中台",
+        "多条件查询表格与批量操作",
+        "详情描述页与多步配置表单",
+        "高密度企业级 CRUD 业务"
+      ],
+      "files": {
+        "specHtml": "assets/design-systems/antd-admin/spec.html",
+        "tokensCss": "assets/design-systems/antd-admin/tokens.css",
+        "tokensJson": "assets/design-systems/antd-admin/tokens.json",
+        "aiRules": "assets/design-systems/antd-admin/AI_RULES.md"
+      },
+      "cssPrefix": "ad-"
+    },
+    {
+      "id": "tdesign-mobile",
+      "name": "TDesign Mobile 风格 · App / 小程序移动端",
+      "shortName": "TDesign 移动",
+      "category": "mobile",
+      "targetPlatform": "mobile",
+      "viewports": [390, 375],
+      "primaryColor": "#0052D9",
+      "surfaceColor": "#F3F3F3",
+      "themes": ["light"],
+      "componentCount": 24,
+      "templateCount": 3,
+      "inspiredBy": {
+        "name": "TDesign Mobile",
+        "vendor": "Tencent",
+        "license": "MIT",
+        "url": "https://tdesign.tencent.com/mobile-vue/overview",
+        "repo": "https://github.com/Tencent/tdesign-mobile-vue"
+      },
+      "summary": "对标 TDesign Mobile 标准：10 级腾讯蓝与 14 级灰阶、44px 触控热区与安全区、5 大类 24 个高频移动组件与 390/375px 双视口 3 场景实机范式。",
+      "recommendedFor": [
+        "C 端服务与生活类 App",
+        "微信小程序与移动 H5",
+        "移动端列表、预约表单与半屏弹层",
+        "移动审批与结果页流程"
+      ],
+      "files": {
+        "specHtml": "assets/design-systems/tdesign-mobile/spec.html",
+        "tokensCss": "assets/design-systems/tdesign-mobile/tokens.css",
+        "tokensJson": "assets/design-systems/tdesign-mobile/tokens.json",
+        "aiRules": "assets/design-systems/tdesign-mobile/AI_RULES.md"
+      },
+      "cssPrefix": "tm-"
+    },
+    {
+      "id": "semi-workspace",
+      "name": "Semi Design 风格 · 现代协同工作台",
+      "shortName": "Semi 工作台",
+      "category": "workspace",
+      "targetPlatform": "web",
+      "viewports": [1440, 1280],
+      "primaryColor": "#0064FA",
+      "surfaceColor": "#F9FAFB",
+      "themes": ["light", "dark"],
+      "componentCount": 24,
+      "templateCount": 3,
+      "inspiredBy": {
+        "name": "Semi Design",
+        "vendor": "ByteDance",
+        "license": "MIT",
+        "url": "https://semi.design/zh-CN",
+        "repo": "https://github.com/DouyinFE/semi-design"
+      },
+      "summary": "对标 Semi Design 标准：bg-0..4 / fill-0..2 / text-0..3 语义层级与原生 Light/Dark（#16161A）双主题、5 大类 24 个协作组件与 3 套工作台范式。",
+      "recommendedFor": [
+        "团队协作与研发项目看板",
+        "现代 SaaS 效率工具与知识工作区",
+        "多栏协同与右侧 SideSheet 检查器",
+        "需要明暗双主题的桌面产品"
+      ],
+      "files": {
+        "specHtml": "assets/design-systems/semi-workspace/spec.html",
+        "tokensCss": "assets/design-systems/semi-workspace/tokens.css",
+        "tokensJson": "assets/design-systems/semi-workspace/tokens.json",
+        "aiRules": "assets/design-systems/semi-workspace/AI_RULES.md"
+      },
+      "cssPrefix": "sw-"
+    },
+    {
+      "id": "antdx-ai",
+      "name": "Ant Design X 风格 · AI 应用 / Agent 工作台",
+      "shortName": "AntD X · AI",
+      "category": "ai-workspace",
+      "targetPlatform": "web",
+      "viewports": [1440, 1280],
+      "primaryColor": "#1677FF",
+      "surfaceColor": "#F7F8FA",
+      "themes": ["light"],
+      "componentCount": 16,
+      "templateCount": 3,
+      "inspiredBy": {
+        "name": "Ant Design X",
+        "vendor": "Ant Group",
+        "license": "MIT",
+        "url": "https://x.ant.design/index-cn",
+        "repo": "https://github.com/ant-design/x"
+      },
+      "summary": "对标 Ant Design X RICH 范式：唤醒/表达/确认/角色协同 4 阶段 16 个 AI 专用组件（Welcome、Prompts、Sender、Suggestion、Think、ThoughtChain、ToolCall、Bubble、Artifact）与 3 套 AI 范式。",
+      "recommendedFor": [
+        "对话式 AI 与企业知识库助手",
+        "多步骤 Agent 任务规划与工具调用",
+        "LUI 对话 + 右侧 Artifact 分屏协同",
+        "嵌入业务系统的 Copilot 侧边栏"
+      ],
+      "files": {
+        "specHtml": "assets/design-systems/antdx-ai/spec.html",
+        "tokensCss": "assets/design-systems/antdx-ai/tokens.css",
+        "tokensJson": "assets/design-systems/antdx-ai/tokens.json",
+        "aiRules": "assets/design-systems/antdx-ai/AI_RULES.md"
+      },
+      "cssPrefix": "ax-"
+    }
+  ]
+}

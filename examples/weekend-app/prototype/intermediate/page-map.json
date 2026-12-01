@@ -1,0 +1,214 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "weekend-app-demo",
+  "requirementsPath": "requirements.json",
+  "requirementsSha256": "90ebb81ef384d813ebc1dce59f42e1c189320d57a3daa8aaf879b0751e20ac7d",
+  "confirmation": {
+    "status": "confirmed",
+    "confirmedBy": "user",
+    "confirmedAt": "2026-10-24",
+    "evidence": "用户对页面范围确认项答复：「确认这 7 页的范围」。PC 3 页、App 4 页，页内抽屉/弹层范围已明确。"
+  },
+  "pages": [
+    {
+      "id": "discover",
+      "title": "发现",
+      "module": "周末体验",
+      "kind": "mobile",
+      "parentPageId": null,
+      "requirementRefs": [
+        "REQ-001",
+        "REQ-006",
+        "REQ-007",
+        "REQ-008",
+        "REQ-009",
+        "REQ-010"
+      ],
+      "states": [
+        "normal",
+        "empty",
+        "error"
+      ],
+      "implementationStatus": "built",
+      "targetVersion": "demo-v2",
+      "reason": "用户于2026-10-24确认后制作的原创公开案例"
+    },
+    {
+      "id": "experience-detail",
+      "title": "活动详情",
+      "module": "周末体验",
+      "kind": "mobile",
+      "parentPageId": null,
+      "requirementRefs": [
+        "REQ-002",
+        "REQ-006",
+        "REQ-007",
+        "REQ-008",
+        "REQ-009",
+        "REQ-010"
+      ],
+      "states": [
+        "normal",
+        "empty",
+        "error"
+      ],
+      "implementationStatus": "built",
+      "targetVersion": "demo-v2",
+      "reason": "用户于2026-10-24确认后制作的原创公开案例"
+    },
+    {
+      "id": "booking",
+      "title": "确认预约",
+      "module": "周末体验",
+      "kind": "mobile",
+      "parentPageId": null,
+      "requirementRefs": [
+        "REQ-003",
+        "REQ-004",
+        "REQ-006",
+        "REQ-007",
+        "REQ-008",
+        "REQ-009",
+        "REQ-010"
+      ],
+      "states": [
+        "normal",
+        "empty",
+        "error"
+      ],
+      "implementationStatus": "built",
+      "targetVersion": "demo-v2",
+      "reason": "用户于2026-10-24确认后制作的原创公开案例"
+    },
+    {
+      "id": "trips",
+      "title": "我的行程",
+      "module": "周末体验",
+      "kind": "mobile",
+      "parentPageId": null,
+      "requirementRefs": [
+        "REQ-004",
+        "REQ-005",
+        "REQ-006",
+        "REQ-007",
+        "REQ-008",
+        "REQ-009",
+        "REQ-010"
+      ],
+      "states": [
+        "normal",
+        "empty",
+        "error"
+      ],
+      "implementationStatus": "built",
+      "targetVersion": "demo-v2",
+      "reason": "用户于2026-10-24确认后制作的原创公开案例"
+    }
+  ],
+  "navigation": [
+    {
+      "id": "weekend-app",
+      "type": "folder",
+      "title": "周末体验",
+      "children": [
+        {
+          "id": "nav-discover",
+          "type": "page",
+          "title": "发现",
+          "pageId": "discover"
+        },
+        {
+          "id": "nav-experience-detail",
+          "type": "page",
+          "title": "活动详情",
+          "pageId": "experience-detail"
+        },
+        {
+          "id": "nav-booking",
+          "type": "page",
+          "title": "确认预约",
+          "pageId": "booking"
+        },
+        {
+          "id": "nav-trips",
+          "type": "page",
+          "title": "我的行程",
+          "pageId": "trips"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "route-01",
+      "from": "discover",
+      "to": "experience-detail",
+      "trigger": "点击推荐或体验卡并携带活动 ID",
+      "requirementRefs": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-006"
+      ]
+    },
+    {
+      "id": "route-02",
+      "from": "discover",
+      "to": "trips",
+      "trigger": "点击底部行程",
+      "requirementRefs": [
+        "REQ-005",
+        "REQ-006"
+      ]
+    },
+    {
+      "id": "route-03",
+      "from": "experience-detail",
+      "to": "discover",
+      "trigger": "返回并恢复发现页条件与滚动位置",
+      "requirementRefs": [
+        "REQ-006"
+      ]
+    },
+    {
+      "id": "route-04",
+      "from": "experience-detail",
+      "to": "booking",
+      "trigger": "点击预约当前活动",
+      "requirementRefs": [
+        "REQ-002",
+        "REQ-003",
+        "REQ-006"
+      ]
+    },
+    {
+      "id": "route-05",
+      "from": "booking",
+      "to": "experience-detail",
+      "trigger": "返回对应活动详情",
+      "requirementRefs": [
+        "REQ-006"
+      ]
+    },
+    {
+      "id": "route-06",
+      "from": "booking",
+      "to": "trips",
+      "trigger": "预约保存成功后查看新增行程",
+      "requirementRefs": [
+        "REQ-004",
+        "REQ-005"
+      ]
+    },
+    {
+      "id": "route-07",
+      "from": "trips",
+      "to": "discover",
+      "trigger": "点击底部发现或空列表入口",
+      "requirementRefs": [
+        "REQ-005",
+        "REQ-006"
+      ]
+    }
+  ],
+  "uncoveredRequirements": []
+}

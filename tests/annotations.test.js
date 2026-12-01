@@ -140,5 +140,32 @@ try {
     assert.notEqual(run("rerun_annotation_content.js", ["--project", dir]).status, 0);
     assert.deepEqual(fs.readFileSync(file), before);
   }));
+  test("v2.2 超长不分点、重复关联文档、通用状态套话与查看器自检给出温和警告", () => withFixture((dir, file, spec) => {
+    spec.annotations[0].content = "展示内容\n" + "这是一段没有换行且超过一百二十字的长说明用于测试提醒能力".repeat(5) + "\n\n交互逻辑\n点击筛选更新列表。\n\n关联文档\ndocs/PRD.md";
+    spec.annotations[0].requiredDimensions = ["content", "interaction"];
+    delete spec.annotations[0].ruleSources;
+    spec.annotations[1].content += "\n\n关联文档\ndocs/PRD.md";
+    spec.annotations.push({
+      id: "task-list-page-extra",
+      scope: "page",
+      title: "补充页面规则",
+      content: "异常与状态\n列表异常由重试入口承接。\n\n关联文档\ndocs/PRD.md",
+      covers: ["section:filters"],
+      requirementRefs: ["REQ-001"],
+      anchor: { anchorId: null, offset: { x: 0, y: 0 }, fallback: { x: 10, y: 10, coordinateSpace: "reference-viewport-percent" }, bindingStatus: "fallback-only" },
+    });
+    spec.states.find(s => s.id === "loading").description = "保持布局稳定并显示加载反馈，重复提交操作暂时禁用。";
+    spec.handoff.acceptanceCriteria[0].given = "在查看器打开当前页";
+    spec.handoff.acceptanceCriteria[0].then = "模块标注跟随自身 DOM 位置";
+    write(file, spec);
+    const manifestPath = path.join(dir, "prototype.json"), manifest = JSON.parse(fs.readFileSync(manifestPath));
+    delete manifest.pages[0].markers; write(manifestPath, manifest);
+    const result = run("validate_artifacts.js", ["--project", dir]);
+    const report = fs.readFileSync(path.join(dir, "intermediate/validation-report.md"), "utf8");
+    assert.equal(result.status, 0, result.stdout + report);
+    for (const code of ["ANNOTATION_WALL_OF_TEXT", "ANNOTATION_DOCS_REPEATED", "STATE_DESCRIPTION_GENERIC", "ACCEPTANCE_TOOL_SELF_CHECK"]) {
+      assert(report.includes(code), `预期报告包含 ${code}:\n${report}`);
+    }
+  }));
   console.log("\n标注规则测试：" + passed + " 组通过");
 } finally { fs.rmSync(temp, { recursive: true, force: true }); }

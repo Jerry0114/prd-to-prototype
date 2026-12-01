@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="zh-CN" theme-mode="light" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semi Design 风格 · 现代协同工作台完整设计规范（semi-workspace）</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./tokens.css">
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sw-font-sans);
+      color: var(--sw-text-0);
+      background: var(--sw-bg-1);
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      transition: background 180ms ease, color 180ms ease;
+    }
+
+    .doc-shell { display: grid; grid-template-columns: 256px minmax(0, 1fr); min-height: 100vh; }
+
+    .doc-nav {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--sw-bg-0);
+      border-right: 1px solid var(--sw-border);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .back-link { font-size: 12px; color: var(--sw-text-2); text-decoration: none; font-weight: 500; }
+    .back-link:hover { color: var(--sw-primary); }
+    .nav-brand { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+    .nav-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #1c1f23, #0064fa);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .nav-title { font-size: 15px; font-weight: 700; line-height: 1.2; }
+    .nav-sub { font-size: 11.5px; color: var(--sw-text-3); font-family: var(--sw-font-mono); margin-top: 2px; }
+    .nav-group-label { font-size: 11px; font-weight: 600; color: var(--sw-text-3); padding: 8px 10px 4px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .nav-list { display: flex; flex-direction: column; gap: 2px; }
+    .nav-list a { display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; border-radius: 6px; color: var(--sw-text-2); text-decoration: none; font-size: 13px; }
+    .nav-list a:hover { background: var(--sw-fill-0); color: var(--sw-text-0); }
+    .nav-list a.active { background: var(--sw-primary-light); color: var(--sw-primary); font-weight: 600; }
+    .nav-count { font-size: 11px; color: var(--sw-text-3); font-family: var(--sw-font-mono); }
+    .nav-meta { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--sw-border); font-size: 12px; color: var(--sw-text-3); line-height: 1.7; }
+
+    .doc-main { padding: 30px 40px 84px; max-width: 1240px; width: 100%; }
+
+    .spec-hero {
+      position: relative;
+      background: var(--sw-bg-0);
+      border: 1px solid var(--sw-border);
+      border-radius: 16px;
+      padding: 32px 34px;
+      margin-bottom: 30px;
+      box-shadow: var(--sw-shadow-sm);
+      overflow: hidden;
+    }
+    .spec-hero::after {
+      content: "";
+      position: absolute;
+      right: -30px;
+      top: -40px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 100, 250, 0.14), transparent 70%);
+      pointer-events: none;
+    }
+    .hero-row { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; flex-wrap: nowrap; }
+    .hero-row > div:first-child { min-width: 0; flex: 1; }
+    .hero-eyebrow { display: inline-flex; padding: 3px 10px; border-radius: 999px; background: var(--sw-primary-light); color: var(--sw-primary); font-size: 12px; font-weight: 600; margin-bottom: 10px; }
+    .spec-hero h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.02em; }
+    .spec-hero p { margin: 0; color: var(--sw-text-2); max-width: 640px; }
+    .hero-kpis { position: relative; z-index: 1; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--sw-border); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .hero-kpi { font-size: 12px; color: var(--sw-text-3); }
+    .hero-kpi strong { display: block; font-size: 16px; color: var(--sw-text-0); margin-bottom: 2px; }
+
+    .section { margin-bottom: 36px; scroll-margin-top: 22px; }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--sw-border); }
+    .section-head h2 { margin: 0; font-size: 20px; letter-spacing: -0.015em; }
+    .section-head span { font-size: 12.5px; color: var(--sw-text-3); }
+
+    .swatch-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .swatch { background: var(--sw-bg-0); border: 1px solid var(--sw-border); border-radius: 10px; overflow: hidden; cursor: pointer; transition: transform 140ms ease, border-color 140ms ease; }
+    .swatch:hover { transform: translateY(-2px); border-color: var(--sw-primary); }
+    .swatch-color { height: 48px; border-bottom: 1px solid var(--sw-border); }
+    .swatch-info { padding: 10px 12px; font-size: 12px; }
+    .swatch-name { font-weight: 600; }
+    .swatch-val { font-family: var(--sw-font-mono); color: var(--sw-text-3); margin-top: 2px; }
+
+    .icon-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+    .icon-tile {
+      background: var(--sw-bg-0);
+      border: 1px solid var(--sw-border);
+      border-radius: 9px;
+      padding: 14px 8px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      color: var(--sw-text-2);
+      font-size: 11.5px;
+      transition: border-color 140ms, color 140ms, background 140ms;
+    }
+    .icon-tile:hover { border-color: var(--sw-primary); color: var(--sw-primary); background: var(--sw-primary-light); }
+
+    .comp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .comp-card { background: var(--sw-bg-0); border: 1px solid var(--sw-border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--sw-shadow-sm); }
+    .comp-head { padding: 12px 16px; border-bottom: 1px solid var(--sw-border); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .comp-title { font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+    .comp-en { font-family: var(--sw-font-mono); font-size: 11px; color: var(--sw-text-3); font-weight: 400; }
+    .comp-stage { padding: 18px 16px; background: var(--sw-bg-1); flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+    .comp-code { display: none; margin: 0; padding: 12px 16px; background: #14171f; color: #e6edf3; font-family: var(--sw-font-mono); font-size: 11.5px; line-height: 1.6; overflow-x: auto; }
+    .comp-code.open { display: block; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+    /* Live 3-Template Workspace */
+    .ws-stage {
+      background: var(--sw-bg-1);
+      border: 1px solid var(--sw-border-strong);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--sw-shadow-elevated);
+      display: grid;
+      grid-template-columns: 204px minmax(0, 1fr);
+      min-height: 560px;
+    }
+    .ws-left { background: var(--sw-bg-0); border-right: 1px solid var(--sw-border); padding: 14px 12px; display: flex; flex-direction: column; gap: 8px; }
+    .ws-space-btn { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 8px; background: var(--sw-fill-0); font-weight: 700; font-size: 13px; }
+    .ws-nav-item { border: 0; background: transparent; color: var(--sw-text-1); text-align: left; padding: 8px 10px; border-radius: 6px; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; }
+    .ws-nav-item:hover { background: var(--sw-fill-0); }
+    .ws-nav-item.active { background: var(--sw-primary-light); color: var(--sw-primary); font-weight: 600; }
+
+    .ws-main { display: flex; flex-direction: column; min-width: 0; }
+    .ws-topbar { height: 52px; padding: 0 18px; background: var(--sw-bg-0); border-bottom: 1px solid var(--sw-border); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .ws-body { padding: 16px 18px; flex: 1; display: flex; flex-direction: column; gap: 14px; }
+
+    .board-split { display: grid; grid-template-columns: minmax(0, 1fr) 268px; gap: 14px; flex: 1; }
+    .kanban { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .lane { background: var(--sw-bg-2); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .lane-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; color: var(--sw-text-1); padding: 2px 4px; }
+    .task-card { background: var(--sw-bg-3); border: 1px solid var(--sw-border); border-radius: 8px; padding: 10px 11px; cursor: pointer; display: flex; flex-direction: column; gap: 7px; }
+    .task-card:hover { border-color: var(--sw-border-strong); }
+    .task-card.selected { border-color: var(--sw-primary); box-shadow: var(--sw-focus-ring); }
+    .task-title { font-size: 13px; font-weight: 600; color: var(--sw-text-0); }
+
+    .list-view { background: var(--sw-bg-0); border: 1px solid var(--sw-border); border-radius: 10px; overflow: hidden; }
+    .list-row { display: grid; grid-template-columns: 1fr 84px 72px 58px; gap: 10px; align-items: center; padding: 11px 14px; border-bottom: 1px solid var(--sw-border); cursor: pointer; font-size: 13px; }
+    .list-row:last-child { border-bottom: 0; }
+    .list-row:hover { background: var(--sw-fill-0); }
+    .list-row.selected { background: var(--sw-primary-light); }
+
+    .inspector-box { background: var(--sw-bg-0); border: 1px solid var(--sw-border); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .kpi-card { background: var(--sw-bg-0); border: 1px solid var(--sw-border); border-radius: 10px; padding: 14px 16px; }
+    .kpi-card small { font-size: 12px; color: var(--sw-text-2); }
+    .kpi-card strong { display: block; font-size: 22px; margin-top: 4px; }
+
+    /* SideSheet overlay */
+    .sheet-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); display: none; justify-content: flex-end; z-index: 90; }
+    .sheet-overlay.open { display: flex; }
+    .sidesheet { width: min(420px, 92vw); height: 100%; background: var(--sw-bg-0); border-left: 1px solid var(--sw-border); box-shadow: var(--sw-shadow-elevated); display: flex; flex-direction: column; }
+    .sidesheet-head { padding: 16px 20px; border-bottom: 1px solid var(--sw-border); display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
+    .sidesheet-body { padding: 20px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+    .sidesheet-foot { padding: 12px 20px; border-top: 1px solid var(--sw-border); display: flex; justify-content: flex-end; gap: 8px; }
+
+    pre.code-block { margin: 0; background: #14171f; color: #e6edf3; padding: 16px 18px; border-radius: 10px; overflow-x: auto; font-family: var(--sw-font-mono); font-size: 12px; line-height: 1.65; }
+    .toast { position: fixed; top: 20px; right: 24px; background: var(--sw-text-0); color: var(--sw-bg-0); padding: 9px 14px; border-radius: 8px; font-size: 13px; opacity: 0; transform: translateY(-8px); pointer-events: none; transition: opacity 160ms ease, transform 160ms ease; z-index: 120; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 1120px) {
+      .doc-shell { grid-template-columns: 1fr; }
+      .doc-nav { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--sw-border); }
+      .doc-main { padding: 20px; }
+      .hero-kpis, .swatch-grid, .comp-grid, .ws-stage, .board-split, .kanban, .kpi-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="doc-shell">
+    <aside class="doc-nav">
+      <div>
+        <a class="back-link" href="../index.html">← 返回规范总览</a>
+        <div class="nav-brand">
+          <span class="nav-badge">SM</span>
+          <div>
+            <div class="nav-title">Semi Design 风格</div>
+            <div class="nav-sub">preset: semi-workspace</div>
+          </div>
+        </div>
+      </div>
+
+      <input class="sw-input" id="comp-search" placeholder="筛选组件（如 Banner / Sheet）" style="width:100%;">
+
+      <div>
+        <div class="nav-group-label">Foundation 基础</div>
+        <nav class="nav-list">
+          <a class="active" href="#foundation-color">语义表面与双主题 <span class="nav-count">L/D</span></a>
+          <a href="#foundation-icons">工作台线性 SVG 图标 <span class="nav-count">12</span></a>
+        </nav>
+
+        <div class="nav-group-label">官方 5 大组件分类</div>
+        <nav class="nav-list">
+          <a href="#cat-base">基础与导航 <span class="nav-count">8</span></a>
+          <a href="#cat-input">输入与筛选 <span class="nav-count">6</span></a>
+          <a href="#cat-display">展示与反馈 <span class="nav-count">10</span></a>
+        </nav>
+
+        <div class="nav-group-label">工作台范式与接入</div>
+        <nav class="nav-list">
+          <a href="#ws-templates">3 套现代工作台范式 <span class="nav-count">Live</span></a>
+          <a href="#integration">AI 调用与契约文件</a>
+        </nav>
+      </div>
+
+      <div class="nav-meta">
+        对标：Semi Design（MIT）<br>
+        推荐视口：1440px / 1280px<br>
+        配套：<code>tokens.css</code> · <code>tokens.json</code> · <code>AI_RULES.md</code>
+      </div>
+    </aside>
+
+    <main class="doc-main">
+      <header class="spec-hero">
+        <div class="hero-row">
+          <div>
+            <span class="hero-eyebrow">Official-Aligned Spec · Collaborative Workspace</span>
+            <h1>Semi Design 风格 · 现代协同工作台规范</h1>
+            <p>
+              对标字节跳动 Semi Design 语义表面层级（<code>bg-0..4</code> / <code>fill-0..2</code> / <code>text-0..3</code>）与 <code>[theme-mode="dark"]</code>（<code>#16161A</code>）明暗双主题体系，专注团队看板、效率工具与现代 SaaS 工作区。
+            </p>
+          </div>
+          <div class="row">
+            <button class="sw-btn sw-btn-outline" type="button" id="theme-toggle-btn">切换深色主题</button>
+            <button class="sw-btn sw-btn-light" type="button" onclick="openSideSheet()">体验 SideSheet</button>
+            <button class="sw-btn sw-btn-solid" type="button" id="copy-prompt-btn">复制 AI 调用提示词</button>
+          </div>
+        </div>
+        <div class="hero-kpis">
+          <div class="hero-kpi"><strong>Light / Dark 双生</strong>一键切换，深色底 #16161A</div>
+          <div class="hero-kpi"><strong>Fill 0 / 1 / 2 填充</strong>柔和半透明灰阶替代重边框</div>
+          <div class="hero-kpi"><strong>5 大类 · 24 组件</strong>含卡片单选、Banner、SideSheet</div>
+          <div class="hero-kpi"><strong>3 套工作台范式</strong>概览 / 看板列表 / 空间设置</div>
+        </div>
+      </header>
+
+      <!-- Foundation Color -->
+      <section class="section" id="foundation-color">
+        <div class="section-head">
+          <h2>Foundation · 语义表面层级与双主题色板</h2>
+          <span>点击色卡复制变量；右上角切换深色模式可实时观察全页语义映射</span>
+        </div>
+        <div class="swatch-grid">
+          <div class="swatch" data-token="var(--sw-primary)"><div class="swatch-color" style="background:var(--sw-primary);"></div><div class="swatch-info"><div class="swatch-name">品牌主色 Primary</div><div class="swatch-val">--sw-primary · #0064FA</div></div></div>
+          <div class="swatch" data-token="var(--sw-bg-0)"><div class="swatch-color" style="background:var(--sw-bg-0);"></div><div class="swatch-info"><div class="swatch-name">最底层面板 Bg 0</div><div class="swatch-val">--sw-bg-0 · #FFF / #16161A</div></div></div>
+          <div class="swatch" data-token="var(--sw-bg-2)"><div class="swatch-color" style="background:var(--sw-bg-2);"></div><div class="swatch-info"><div class="swatch-name">泳道/画布 Bg 2</div><div class="swatch-val">--sw-bg-2 · #F4F5F7 / #1F2026</div></div></div>
+          <div class="swatch" data-token="var(--sw-fill-0)"><div class="swatch-color" style="background:var(--sw-fill-1);"></div><div class="swatch-info"><div class="swatch-name">控件填充 Fill 0..2</div><div class="swatch-val">--sw-fill-0 / 1 / 2</div></div></div>
+          <div class="swatch" data-token="var(--sw-success)"><div class="swatch-color" style="background:var(--sw-success);"></div><div class="swatch-info"><div class="swatch-name">完成 Success</div><div class="swatch-val">--sw-success · #3BB346</div></div></div>
+          <div class="swatch" data-token="var(--sw-warning)"><div class="swatch-color" style="background:var(--sw-warning);"></div><div class="swatch-info"><div class="swatch-name">风险 Warning</div><div class="swatch-val">--sw-warning · #FC8800</div></div></div>
+          <div class="swatch" data-token="var(--sw-danger)"><div class="swatch-color" style="background:var(--sw-danger);"></div><div class="swatch-info"><div class="swatch-name">阻塞 Danger</div><div class="swatch-val">--sw-danger · #F93920</div></div></div>
+          <div class="swatch" data-token="var(--sw-purple)"><div class="swatch-color" style="background:var(--sw-purple);"></div><div class="swatch-info"><div class="swatch-name">研发/设计 Purple</div><div class="swatch-val">--sw-purple · #7C3AED</div></div></div>
+        </div>
+      </section>
+
+      <!-- Foundation Icons -->
+      <section class="section" id="foundation-icons">
+        <div class="section-head">
+          <h2>Foundation · 工作台离线线性 SVG 图标</h2>
+          <span>点击即可复制 SVG 代码</span>
+        </div>
+        <div class="icon-grid" id="icon-grid"></div>
+      </section>
+
+      <!-- Cat: Base & Nav -->
+      <section class="section" id="cat-base">
+        <div class="section-head">
+          <h2>基础与导航 · Base &amp; Navigation</h2>
+          <span>Button 4 变体 / Tabs / Segmented / AvatarGroup</span>
+        </div>
+        <div class="comp-grid">
+          <div class="comp-card" data-comp="button 按钮 solid light outline borderless">
+            <div class="comp-head">
+              <div class="comp-title">4 种按钮变体 <span class="comp-en">Button</span></div>
+              <div class="row" style="gap:6px;">
+                <button class="sw-btn sw-btn-sm" type="button" onclick="toggleCode(this)">代码</button>
+                <button class="sw-btn sw-btn-sm" type="button" onclick="copyCode(this)">复制</button>
+              </div>
+            </div>
+            <div class="comp-stage">
+              <div class="row">
+                <button class="sw-btn sw-btn-solid" type="button" onclick="showToast('点击 Solid 主按钮')">实心 Solid</button>
+                <button class="sw-btn sw-btn-light" type="button">浅色 Light</button>
+                <button class="sw-btn" type="button">填充默认</button>
+                <button class="sw-btn sw-btn-outline" type="button">描边 Outline</button>
+                <button class="sw-btn sw-btn-borderless" type="button">无边 Borderless</button>
+              </div>
+              <div class="row">
+                <button class="sw-btn sw-btn-danger sw-btn-sm" type="button">归档删除</button>
+                <div style="display:flex;margin-left:auto;">
+                  <span class="sw-avatar" style="background:#0064fa;">林</span>
+                  <span class="sw-avatar" style="background:#3bb346;margin-left:-8px;">苏</span>
+                  <span class="sw-avatar" style="background:#7c3aed;margin-left:-8px;">陈</span>
+                </div>
+              </div>
+            </div>
+            <pre class="comp-code">&lt;button class="sw-btn sw-btn-solid"&gt;新建事项&lt;/button&gt;
+&lt;button class="sw-btn sw-btn-light"&gt;批量操作&lt;/button&gt;
+&lt;button class="sw-btn sw-btn-outline"&gt;筛选&lt;/button&gt;</pre>
+          </div>
+
+          <div class="comp-card" data-comp="tabs segmented 页签 分段控制">
+            <div class="comp-head">
+              <div class="comp-title">页签与分段控制器 <span class="comp-en">Tabs &amp; Segmented</span></div>
+              <div class="row" style="gap:6px;">
+                <button class="sw-btn sw-btn-sm" type="button" onclick="toggleCode(this)">代码</button>
+                <button class="sw-btn sw-btn-sm" type="button" onclick="copyCode(this)">复制</button>
+              </div>
+            </div>
+            <div class="comp-stage">
+              <div class="sw-tabs">
+                <button class="sw-tab active" type="button" onclick="switchSTab(this)">迭代看板</button>
+                <button class="sw-tab" type="button" onclick="switchSTab(this)">需求池</button>
+                <button class="sw-tab" type="button" onclick="switchSTab(this)">版本里程碑</button>
+              </div>
+              <div class="row">
+                <div class="sw-segmented">
+                  <button type="button" class="active" onclick="switchSeg(this)">看板</button>
+                  <button type="button" onclick="switchSeg(this)">列表</button>
+                  <button type="button" onclick="switchSeg(this)">日历</button>
+                </div>
+              </div>
+            </div>
+            <pre class="comp-code">&lt;div class="sw-segmented"&gt;
+  &lt;button class="active"&gt;看板&lt;/button&gt;&lt;button&gt;列表&lt;/button&gt;
+&lt;/div&gt;</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cat: Input -->
+      <section class="section" id="cat-input">
+        <div class="section-head">
+          <h2>输入与筛选 · Input &amp; Selection</h2>
+          <span>Input / TagInput / RadioCard / Switch / Slider</span>
+        </div>
+        <div class="comp-grid">
+          <div class="comp-card" data-comp="input taginput switch 输入 标签 开关">
+            <div class="comp-head">
+              <div class="comp-title">无边框填充输入与标签输入 <span class="comp-en">Input &amp; TagInput</span></div>
+              <div class="row" style="gap:6px;">
+                <button class="sw-btn sw-btn-sm" type="button" onclick="toggleCode(this)">代码</button>
+                <button class="sw-btn sw-btn-sm" type="button" onclick="copyCode(this)">复制</button>
+              </div>
+            </div>
+            <div class="comp-stage">
+              <div class="row">
+                <input class="sw-input" style="flex:1;" placeholder="搜索需求、负责人或按 ⌘K">
+                <button class="sw-switch" type="button" role="switch" aria-checked="true" aria-label="仅看我负责" onclick="toggleSSwitch(this)"></button>
+              </div>
+              <div class="sw-tag-input">
+                <span class="sw-tag sw-tag-blue">Q4 重点 ×</span>
+                <span class="sw-tag sw-tag-purple">设计评审 ×</span>
+                <span style="font-size:12px;color:var(--sw-text-3);">添加标签…</span>
+              </div>
+            </div>
+            <pre class="comp-code">&lt;input class="sw-input" placeholder="搜索或按 ⌘K"&gt;
+&lt;div class="sw-tag-input"&gt;&lt;span class="sw-tag sw-tag-blue"&gt;Q4 重点&lt;/span&gt;&lt;/div&gt;</pre>
+          </div>
+
+          <div class="comp-card" data-comp="radio card 卡片单选 权限可见性">
+            <div class="comp-head">
+              <div class="comp-title">卡片式单选组 <span class="comp-en">Radio Card</span></div>
+              <div class="row" style="gap:6px;">
+                <button class="sw-btn sw-btn-sm" type="button" onclick="toggleCode(this)">代码</button>
+                <button class="sw-btn sw-btn-sm" type="button" onclick="copyCode(this)">复制</button>
+              </div>
+            </div>
+            <div class="comp-stage">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;" id="demo-rcards">
+                <div class="sw-radio-card active" onclick="pickRadioCard(this)">
+                  <strong style="font-size:13px;">团队成员可见</strong>
+                  <span style="font-size:12px;color:var(--sw-text-2);">空间内所有协作者均可查看与评论</span>
+                </div>
+                <div class="sw-radio-card" onclick="pickRadioCard(this)">
+                  <strong style="font-size:13px;">仅受邀成员可见</strong>
+                  <span style="font-size:12px;color:var(--sw-text-2);">仅核心负责人与指定审批人可访问</span>
+                </div>
+              </div>
+            </div>
+            <pre class="comp-code">&lt;div class="sw-radio-card active"&gt;
+  &lt;strong&gt;团队成员可见&lt;/strong&gt;
+&lt;/div&gt;</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cat: Display & Feedback -->
+      <section class="section" id="cat-display">
+        <div class="section-head">
+          <h2>展示与反馈 · Display &amp; Feedback</h2>
+          <span>Banner / Collapsible / SideSheet / Progress / Tag</span>
+        </div>
+        <div class="comp-grid">
+          <div class="comp-card" data-comp="banner collapsible 横幅 折叠面板">
+            <div class="comp-head">
+              <div class="comp-title">横幅提示与折叠面板 <span class="comp-en">Banner &amp; Collapsible</span></div>
+              <div class="row" style="gap:6px;">
+                <button class="sw-btn sw-btn-sm" type="button" onclick="toggleCode(this)">代码</button>
+                <button class="sw-btn sw-btn-sm" type="button" onclick="copyCode(this)">复制</button>
+              </div>
+            </div>
+            <div class="comp-stage">
+              <div class="sw-banner">
+                <span>Sprint 12 将于本周五 18:00 封板，请及时更新阻塞项。</span>
+                <button class="sw-btn sw-btn-sm sw-btn-light" type="button" onclick="showToast('已定位至 1 条 P0 阻塞项')">查看</button>
+              </div>
+              <details class="sw-collapse" open>
+                <summary><span>自动化规则：状态变更同步通知</span><span style="color:var(--sw-text-3);">▾</span></summary>
+                <div class="sw-collapse-body">当事项流转至“已验收”时，自动推送摘要至研发群并归档关联测试报告。</div>
+              </details>
+            </div>
+            <pre class="comp-code">&lt;div class="sw-banner"&gt;Sprint 12 将于本周五封板。&lt;/div&gt;</pre>
+          </div>
+
+          <div class="comp-card" data-comp="sidesheet tag progress 侧边面板 标签 进度条">
+            <div class="comp-head">
+              <div class="comp-title">侧边滑出面板与状态胶囊 <span class="comp-en">SideSheet &amp; Tag</span></div>
+              <div class="row" style="gap:6px;">
+                <button class="sw-btn sw-btn-sm" type="button" onclick="toggleCode(this)">代码</button>
+                <button class="sw-btn sw-btn-sm" type="button" onclick="copyCode(this)">复制</button>
+              </div>
+            </div>
+            <div class="comp-stage">
+              <div class="row">
+                <span class="sw-tag sw-tag-pill sw-tag-blue">开发中</span>
+                <span class="sw-tag sw-tag-pill sw-tag-green">已验收</span>
+                <span class="sw-tag sw-tag-pill sw-tag-orange">待评审</span>
+                <span class="sw-tag sw-tag-pill sw-tag-red">P0 阻塞</span>
+                <span class="sw-tag sw-tag-pill sw-tag-purple">设计稿</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div class="sw-progress" style="flex:1;"><i style="width:76%;"></i></div>
+                <span style="font-size:12px;font-weight:600;color:var(--sw-text-2);">76%</span>
+              </div>
+              <div>
+                <button class="sw-btn sw-btn-light" type="button" onclick="openSideSheet()">打开 SideSheet 侧边面板</button>
+              </div>
+            </div>
+            <pre class="comp-code">&lt;span class="sw-tag sw-tag-pill sw-tag-blue"&gt;开发中&lt;/span&gt;</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live 3-Template Workspace -->
+      <section class="section" id="ws-templates">
+        <div class="section-head">
+          <h2>3 套现代协同工作台范式（支持明暗双主题实时切换）</h2>
+          <span>切换左侧空间菜单体验：概览驾驶舱 / 看板与紧凑列表 / 空间设置</span>
+        </div>
+
+        <div class="ws-stage">
+          <aside class="ws-left">
+            <div class="ws-space-btn">
+              <span>极光研发空间</span>
+              <span class="sw-tag sw-tag-blue">Pro</span>
+            </div>
+            <button class="ws-nav-item" type="button" data-wpage="overview"><span>概览驾驶舱</span></button>
+            <button class="ws-nav-item active" type="button" data-wpage="board"><span>Q4 迭代看板</span><span class="sw-tag sw-tag-blue" id="ws-count">5</span></button>
+            <button class="ws-nav-item" type="button" data-wpage="settings"><span>工作区设置</span></button>
+            <div style="margin-top:auto;padding:10px;border-radius:8px;background:var(--sw-fill-0);font-size:12px;color:var(--sw-text-2);">
+              <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+                <span>周期燃尽</span><strong style="color:var(--sw-text-0);">68%</strong>
+              </div>
+              <div class="sw-progress"><i style="width:68%;"></i></div>
+            </div>
+          </aside>
+
+          <div class="ws-main">
+            <div class="ws-topbar">
+              <div class="row" style="gap:10px;">
+                <strong id="ws-title" style="font-size:15px;">Q4 迭代看板</strong>
+                <span class="sw-tag sw-tag-green">Sprint 12</span>
+              </div>
+              <div class="row" style="gap:8px;" id="ws-top-actions"></div>
+            </div>
+            <div class="ws-body" id="ws-body"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="integration">
+        <div class="section-head">
+          <h2>AI 调用与契约文件</h2>
+          <span>配套 tokens.css + tokens.json + AI_RULES.md</span>
+        </div>
+        <pre class="code-block">&lt;!-- 1. 复制 assets/design-systems/semi-workspace/tokens.css 到 prototype/assets/design-tokens.css --&gt;
+&lt;link rel="stylesheet" href="../assets/design-tokens.css"&gt;
+
+&lt;!-- 2. 官方双主题切换：在 &lt;html&gt; 切换 theme-mode="light" / "dark" --&gt;
+&lt;!-- 3. 在 page-specs/&lt;page-id&gt;.json 登记引用 --&gt;
+"designSystemRefs": ["assets/design-tokens.css (preset: semi-workspace)"]</pre>
+      </section>
+    </main>
+  </div>
+
+  <!-- SideSheet -->
+  <div class="sheet-overlay" id="sidesheet" role="dialog" aria-modal="true">
+    <div class="sidesheet">
+      <div class="sidesheet-head">
+        <span>新建迭代事项</span>
+        <button class="sw-btn sw-btn-borderless sw-btn-sm" type="button" onclick="closeSideSheet()">✕</button>
+      </div>
+      <div class="sidesheet-body">
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <label style="font-size:13px;font-weight:600;" for="ss-title">事项标题</label>
+          <input class="sw-input" id="ss-title" placeholder="例如：优化看板批量拖拽性能">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <label style="font-size:13px;font-weight:600;" for="ss-owner">负责人</label>
+          <select class="sw-select" id="ss-owner"><option>林默</option><option>苏晴</option><option>陈屿</option><option>周安</option></select>
+        </div>
+        <div class="sw-banner">创建后会自动加入当前 Sprint 的“待启动”泳道，并支持在右侧属性栏直接流转。</div>
+      </div>
+      <div class="sidesheet-foot">
+        <button class="sw-btn" type="button" onclick="closeSideSheet()">取消</button>
+        <button class="sw-btn sw-btn-solid" type="button" id="ss-submit">创建事项</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const swIcons = [
+      ['layout', '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'],
+      ['kanban', '<rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="4" height="14" rx="1"/>'],
+      ['moon', '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'],
+      ['sun', '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'],
+      ['command', '<path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>'],
+      ['sliders', '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M2 14h4M10 8h4M18 16h4"/>'],
+      ['layers', '<path d="m12 2 9 5-9 5-9-5zM3 12l9 5 9-5M3 17l9 5 9-5"/>'],
+      ['git-branch', '<circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M6 9v6M18 9a9 9 0 0 1-9 9"/>'],
+      ['inbox', '<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1z"/>'],
+      ['sparkles', '<path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>'],
+      ['sidebar', '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>'],
+      ['check-square', '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="m8.5 12.5 2.5 2.5 4.8-5.2"/>']
+    ];
+    document.getElementById('icon-grid').innerHTML = swIcons.map(([name, path]) => {
+      const svg = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`;
+      return `<button class="icon-tile" type="button" data-svg="${svg.replace(/"/g, '&quot;')}">${svg}<span>${name}</span></button>`;
+    }).join('');
+
+    const tasks = [
+      { id: 'WS-101', title: '重构多租户工作空间切换器', status: 'doing', priority: 'P0', tag: '前端', owner: '林默', progress: 75, note: '支持键盘上下选择与最近访问置顶，不丢失当前筛选条件。' },
+      { id: 'WS-102', title: '补充审批流节点异常兜底文案', status: 'todo', priority: 'P1', tag: '产品', owner: '苏晴', progress: 20, note: '明确超时转交、无审批人时的降级提示与恢复路径。' },
+      { id: 'WS-103', title: '上线深色模式数据图表配色表', status: 'doing', priority: 'P1', tag: '设计', owner: '陈屿', progress: 60, note: '保持 4.5:1 以上文字对比度，避免高饱和色刺眼。' },
+      { id: 'WS-104', title: 'Webhook 事件重放与失败重试机制', status: 'todo', priority: 'P2', tag: '后端', owner: '周安', progress: 10, note: '失败后按指数退避最多重试 3 次。' },
+      { id: 'WS-105', title: '统一导出 CSV 字段脱敏策略', status: 'done', priority: 'P1', tag: '合规', owner: '林默', progress: 100, note: '已完成测试与安全复核，默认隐藏手机号中间四位。' }
+    ];
+    const statusMeta = {
+      todo: { label: '待启动', cls: 'sw-tag-orange' },
+      doing: { label: '开发中', cls: 'sw-tag-blue' },
+      done: { label: '已验收', cls: 'sw-tag-green' }
+    };
+
+    let wsPage = 'board';
+    let viewMode = 'board';
+    let selectedId = 'WS-101';
+
+    const toastEl = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2000);
+    }
+
+    window.toggleCode = (btn) => btn.closest('.comp-card').querySelector('.comp-code').classList.toggle('open');
+    window.copyCode = async (btn) => {
+      try { await navigator.clipboard.writeText(btn.closest('.comp-card').querySelector('.comp-code').textContent); } catch {}
+      showToast('已复制组件 HTML 代码片段');
+    };
+    window.switchSTab = (el) => { el.parentElement.querySelectorAll('.sw-tab').forEach((t) => t.classList.remove('active')); el.classList.add('active'); };
+    window.switchSeg = (el) => { el.parentElement.querySelectorAll('button').forEach((b) => b.classList.remove('active')); el.classList.add('active'); };
+    window.toggleSSwitch = (el) => { const c = el.getAttribute('aria-checked') === 'true'; el.setAttribute('aria-checked', String(!c)); };
+    window.pickRadioCard = (el) => { el.parentElement.querySelectorAll('.sw-radio-card').forEach((c) => c.classList.remove('active')); el.classList.add('active'); };
+
+    const ssEl = document.getElementById('sidesheet');
+    window.openSideSheet = () => ssEl.classList.add('open');
+    window.closeSideSheet = () => ssEl.classList.remove('open');
+    ssEl.addEventListener('click', (e) => { if (e.target === ssEl) closeSideSheet(); });
+
+    function renderWorkspace() {
+      document.querySelectorAll('[data-wpage]').forEach((b) => b.classList.toggle('active', b.dataset.wpage === wsPage));
+      document.getElementById('ws-count').textContent = tasks.length;
+      const titleEl = document.getElementById('ws-title');
+      const actionsEl = document.getElementById('ws-top-actions');
+      const bodyEl = document.getElementById('ws-body');
+
+      if (wsPage === 'overview') {
+        titleEl.textContent = '研发空间概览驾驶舱';
+        actionsEl.innerHTML = '<button class="sw-btn sw-btn-solid sw-btn-sm" type="button" onclick="openSideSheet()">+ 新建事项</button>';
+        bodyEl.innerHTML = `
+          <div class="kpi-grid">
+            <div class="kpi-card"><small>迭代总事项</small><strong>${tasks.length}</strong></div>
+            <div class="kpi-card"><small>开发中</small><strong style="color:var(--sw-primary);">${tasks.filter(t=>t.status==='doing').length}</strong></div>
+            <div class="kpi-card"><small>已验收</small><strong style="color:var(--sw-success);">${tasks.filter(t=>t.status==='done').length}</strong></div>
+            <div class="kpi-card"><small>按期交付率</small><strong>94%</strong></div>
+          </div>
+          <div class="sw-card" style="padding:18px;display:flex;flex-direction:column;gap:12px;">
+            <strong style="font-size:14px;">团队当前负荷分布</strong>
+            <div style="display:grid;grid-template-columns:120px 1fr 48px;gap:10px;align-items:center;font-size:13px;">
+              <span>林默（前端）</span><div class="sw-progress"><i style="width:82%;"></i></div><strong>82%</strong>
+              <span>苏晴（产品）</span><div class="sw-progress"><i style="width:64%;background:var(--sw-success);"></i></div><strong>64%</strong>
+              <span>陈屿（设计）</span><div class="sw-progress"><i style="width:70%;background:var(--sw-purple);"></i></div><strong>70%</strong>
+            </div>
+          </div>
+          <div class="sw-banner">本周期尚有 1 条 P0 事项在研，建议在看板中优先跟进联调进度。<button class="sw-btn sw-btn-sm sw-btn-light" type="button" onclick="wsPage='board';renderWorkspace()">前往看板</button></div>
+        `;
+      } else if (wsPage === 'board') {
+        titleEl.textContent = 'Q4 迭代看板';
+        actionsEl.innerHTML = `
+          <div class="sw-segmented">
+            <button type="button" class="${viewMode==='board'?'active':''}" onclick="setView('board')">看板视图</button>
+            <button type="button" class="${viewMode==='list'?'active':''}" onclick="setView('list')">紧凑列表</button>
+          </div>
+          <button class="sw-btn sw-btn-solid sw-btn-sm" type="button" onclick="openSideSheet()">+ 新建事项</button>
+        `;
+        const t = tasks.find((x) => x.id === selectedId) || tasks[0];
+        const cols = [
+          { key: 'todo', title: '待启动', items: tasks.filter(x => x.status === 'todo') },
+          { key: 'doing', title: '开发中', items: tasks.filter(x => x.status === 'doing') },
+          { key: 'done', title: '已验收', items: tasks.filter(x => x.status === 'done') }
+        ];
+        const leftContent = viewMode === 'board'
+          ? `<div class="kanban">${cols.map(col => `
+              <div class="lane">
+                <div class="lane-head"><span>${col.title}</span><span class="sw-tag">${col.items.length}</span></div>
+                ${col.items.map(item => `
+                  <div class="task-card ${item.id===selectedId?'selected':''}" onclick="selectTask('${item.id}')">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                      <span style="font-family:var(--sw-font-mono);font-size:11px;color:var(--sw-text-3);">${item.id}</span>
+                      <span class="sw-tag ${item.priority==='P0'?'sw-tag-red':'sw-tag-purple'}">${item.priority}</span>
+                    </div>
+                    <div class="task-title">${item.title}</div>
+                    <div class="sw-progress"><i style="width:${item.progress}%;"></i></div>
+                  </div>
+                `).join('')}
+              </div>
+            `).join('')}</div>`
+          : `<div class="list-view">${tasks.map(item => `
+              <div class="list-row ${item.id===selectedId?'selected':''}" onclick="selectTask('${item.id}')">
+                <div><code style="font-family:var(--sw-font-mono);font-size:11.5px;margin-right:8px;color:var(--sw-text-2);">${item.id}</code>${item.title}</div>
+                <div><span class="sw-tag sw-tag-pill ${statusMeta[item.status].cls}">${statusMeta[item.status].label}</span></div>
+                <div style="color:var(--sw-text-2);">${item.owner}</div>
+                <div style="font-weight:600;">${item.progress}%</div>
+              </div>
+            `).join('')}</div>`;
+        bodyEl.innerHTML = `
+          <div class="board-split">
+            <div>${leftContent}</div>
+            <div class="inspector-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-family:var(--sw-font-mono);font-size:12px;color:var(--sw-text-2);">${t.id}</span>
+                <span class="sw-tag sw-tag-pill ${statusMeta[t.status].cls}">${statusMeta[t.status].label}</span>
+              </div>
+              <strong style="font-size:14.5px;line-height:1.45;">${t.title}</strong>
+              <div>
+                <div style="font-size:12px;color:var(--sw-text-2);margin-bottom:6px;">流转状态</div>
+                <div class="row" style="gap:6px;">
+                  ${['todo','doing','done'].map(st => `<button type="button" class="sw-btn sw-btn-sm ${t.status===st?'sw-btn-light':''}" onclick="moveStatus('${t.id}','${st}')">${statusMeta[st].label}</button>`).join('')}
+                </div>
+              </div>
+              <div style="font-size:12px;color:var(--sw-text-2);">负责人：<strong>${t.owner}</strong> · 进度 <strong>${t.progress}%</strong></div>
+              <div class="sw-progress"><i style="width:${t.progress}%;"></i></div>
+              <div style="padding:10px 12px;border-radius:8px;background:var(--sw-fill-0);font-size:12.5px;color:var(--sw-text-1);">${t.note}</div>
+            </div>
+          </div>
+        `;
+      } else {
+        titleEl.textContent = '工作区设置';
+        actionsEl.innerHTML = '<button class="sw-btn sw-btn-solid sw-btn-sm" type="button" onclick="showToast(\'空间配置已实时保存\')">保存设置</button>';
+        bodyEl.innerHTML = `
+          <div class="sw-card" style="padding:18px;max-width:600px;display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <label style="font-size:13px;font-weight:600;">空间名称</label>
+              <input class="sw-input" value="极光研发空间">
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <label style="font-size:13px;font-weight:600;">可见范围</label>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <div class="sw-radio-card active" onclick="pickRadioCard(this)"><strong>全员只读</strong><span style="font-size:12px;color:var(--sw-text-2);">组织成员可浏览公开看板</span></div>
+                <div class="sw-radio-card" onclick="pickRadioCard(this)"><strong>私有空间</strong><span style="font-size:12px;color:var(--sw-text-2);">仅空间成员可进入</span></div>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding-top:6px;">
+              <div><strong style="font-size:13px;">状态流转自动同步通知</strong><div style="font-size:12px;color:var(--sw-text-2);">事项验收完成后通知关联协作群</div></div>
+              <button class="sw-switch" type="button" role="switch" aria-checked="true" onclick="toggleSSwitch(this)"></button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    window.setView = (m) => { viewMode = m; renderWorkspace(); };
+    window.selectTask = (id) => { selectedId = id; renderWorkspace(); };
+    window.moveStatus = (id, next) => {
+      const t = tasks.find((x) => x.id === id);
+      if (!t) return;
+      t.status = next;
+      t.progress = next === 'done' ? 100 : next === 'doing' ? Math.max(t.progress, 50) : 15;
+      renderWorkspace();
+      showToast(`${t.id} 已流转至「${statusMeta[next].label}」`);
+    };
+
+    document.querySelectorAll('[data-wpage]').forEach((b) => b.addEventListener('click', () => { wsPage = b.dataset.wpage; renderWorkspace(); }));
+    document.getElementById('ss-submit').addEventListener('click', () => {
+      const title = document.getElementById('ss-title').value.trim();
+      if (!title) { showToast('请输入事项标题'); return; }
+      const item = { id: 'WS-' + (101 + tasks.length), title, status: 'todo', priority: 'P1', tag: '协作', owner: document.getElementById('ss-owner').value, progress: 10, note: '通过 SideSheet 新建，支持右侧流转。' };
+      tasks.unshift(item);
+      selectedId = item.id;
+      document.getElementById('ss-title').value = '';
+      closeSideSheet();
+      wsPage = 'board';
+      renderWorkspace();
+      showToast(`已创建事项 ${item.id}`);
+    });
+
+    const themeBtn = document.getElementById('theme-toggle-btn');
+    themeBtn.addEventListener('click', () => {
+      const root = document.documentElement;
+      const isDark = root.getAttribute('theme-mode') === 'dark';
+      const next = isDark ? 'light' : 'dark';
+      root.setAttribute('theme-mode', next);
+      root.setAttribute('data-theme', next);
+      themeBtn.textContent = next === 'dark' ? '切换浅色主题' : '切换深色主题';
+      showToast(next === 'dark' ? '已切换至官方深色主题（#16161A）' : '已切换至官方浅色主题');
+    });
+
+    document.getElementById('comp-search').addEventListener('input', (e) => {
+      const kw = e.target.value.trim().toLowerCase();
+      document.querySelectorAll('.comp-card').forEach((c) => {
+        const hay = (c.dataset.comp + ' ' + c.querySelector('.comp-title').textContent).toLowerCase();
+        c.style.display = !kw || hay.includes(kw) ? '' : 'none';
+      });
+    });
+    document.querySelectorAll('[data-token]').forEach((el) => el.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(el.dataset.token); } catch {}
+      showToast(`已复制 Token：${el.dataset.token}`);
+    }));
+    document.querySelectorAll('.icon-tile').forEach((el) => el.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(el.dataset.svg); } catch {}
+      showToast(`已复制 SVG 图标：${el.textContent.trim()}`);
+    }));
+    document.getElementById('copy-prompt-btn').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText('使用内置设计规范 semi-workspace（assets/design-systems/semi-workspace/spec.html 与 AI_RULES.md）制作现代协同工作台原型。'); } catch {}
+      showToast('已复制 AI 调用提示词');
+    });
+    document.querySelectorAll('.nav-list a').forEach((a) => a.addEventListener('click', () => {
+      document.querySelectorAll('.nav-list a').forEach((n) => n.classList.remove('active'));
+      a.classList.add('active');
+    }));
+
+    renderWorkspace();
+  </script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "1.0",
+  "enabled": true,
+  "status": "confirmed",
+  "targetPageIds": [
+    "overview",
+    "project-board",
+    "asset-library"
+  ],
+  "pageMapSha256": "c17665dfe98a40aa24fffd8cf6fb99b1f7490265d842ff5ded5aa3cdb0c3d9df",
+  "documents": [
+    {
+      "pageId": "overview",
+      "title": "工作总览",
+      "path": "page-briefs/overview.md",
+      "origin": "generated",
+      "openQuestionsResolved": true,
+      "status": "confirmed",
+      "confirmedBy": "user",
+      "confirmedAt": "2026-10-24",
+      "confirmationEvidence": "用户对逐页定义与视觉方案确认项答复：「确认，按这套逐页定义与视觉方案制作」。",
+      "sha256": "9d71ec9689dc2cc48b051353c400eaff26bc7cc3c33ee836c1dc5e9bb6462b29"
+    },
+    {
+      "pageId": "project-board",
+      "title": "项目看板",
+      "path": "page-briefs/project-board.md",
+      "origin": "generated",
+      "openQuestionsResolved": true,
+      "status": "confirmed",
+      "confirmedBy": "user",
+      "confirmedAt": "2026-10-24",
+      "confirmationEvidence": "用户对逐页定义与视觉方案确认项答复：「确认，按这套逐页定义与视觉方案制作」。",
+      "sha256": "2537b6e9a14da1867eab8124104e8b10c9cbaee428dcf9c10215f716ed4a7227"
+    },
+    {
+      "pageId": "asset-library",
+      "title": "项目素材库",
+      "path": "page-briefs/asset-library.md",
+      "origin": "generated",
+      "openQuestionsResolved": true,
+      "status": "confirmed",
+      "confirmedBy": "user",
+      "confirmedAt": "2026-10-24",
+      "confirmationEvidence": "用户对逐页定义与视觉方案确认项答复：「确认，按这套逐页定义与视觉方案制作」。",
+      "sha256": "c4e16a95b93f657fb0d982dffa92a6092f8d398fb9a4b9e57ead202f4257f106"
+    }
+  ],
+  "bypass": null
+}

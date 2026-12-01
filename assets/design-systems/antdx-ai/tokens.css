@@ -1,0 +1,278 @@
+/* ==========================================================================
+   Ant Design X Style · Official-Aligned AI & Agent (RICH Paradigm) CSS
+   Preset ID: antdx-ai (v1.1)
+   Inspired by Ant Design X (MIT License)
+   Pure offline CSS — system fonts, zero external CDN dependencies
+   ========================================================================== */
+
+:root {
+  /* AntD 5 Base + AI Semantic Accents */
+  --ax-primary: #1677ff;
+  --ax-primary-hover: #4096ff;
+  --ax-primary-soft: #e6f4ff;
+  --ax-primary-border: #91caff;
+  --ax-ai-accent: #5b6af0;
+  --ax-ai-violet: #7c3aed;
+  --ax-ai-surface: #f4f7ff;
+  --ax-ai-gradient: linear-gradient(135deg, #1677ff 0%, #5b6af0 58%, #7c3aed 100%);
+  --ax-ai-gradient-soft: linear-gradient(135deg, rgba(22, 119, 255, 0.08) 0%, rgba(124, 58, 237, 0.08) 100%);
+
+  /* Functional Semantic Colors */
+  --ax-success: #52c41a;
+  --ax-success-bg: #f6ffed;
+  --ax-success-border: #b7eb8f;
+  --ax-warning: #faad14;
+  --ax-warning-bg: #fffbe6;
+  --ax-error: #ff4d4f;
+  --ax-error-bg: #fff2f0;
+
+  /* Neutral Text */
+  --ax-text-1: rgba(0, 0, 0, 0.88);
+  --ax-text-2: rgba(0, 0, 0, 0.65);
+  --ax-text-3: rgba(0, 0, 0, 0.45);
+
+  /* Surfaces & Borders */
+  --ax-bg-canvas: #f7f8fa;
+  --ax-bg-panel: #ffffff;
+  --ax-bg-subtle: #f4f5f8;
+  --ax-bg-user-bubble: #e6f4ff;
+  --ax-border: #e5e7eb;
+  --ax-border-subtle: #f0f1f4;
+
+  /* Typography */
+  --ax-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --ax-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Radius & Elevation */
+  --ax-radius-sm: 6px;
+  --ax-radius-md: 10px;
+  --ax-radius-lg: 14px;
+  --ax-radius-xl: 18px;
+  --ax-radius-pill: 999px;
+  --ax-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --ax-shadow-sender: 0 4px 18px rgba(15, 23, 42, 0.07);
+  --ax-shadow-float: 0 10px 28px rgba(15, 23, 42, 0.12);
+  --ax-focus-ring: 0 0 0 2px rgba(22, 119, 255, 0.2);
+
+  --ax-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ax-duration: 160ms;
+}
+
+/* Buttons & Chips */
+.ax-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--ax-radius-sm);
+  border: 1px solid var(--ax-border);
+  background: var(--ax-bg-panel);
+  color: var(--ax-text-1);
+  font-family: var(--ax-font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--ax-duration), border-color var(--ax-duration), color var(--ax-duration);
+}
+.ax-btn:hover { border-color: var(--ax-primary-border); color: var(--ax-primary); background: var(--ax-ai-surface); }
+.ax-btn-primary { background: var(--ax-primary); border-color: var(--ax-primary); color: #fff; }
+.ax-btn-primary:hover { background: var(--ax-primary-hover); border-color: var(--ax-primary-hover); color: #fff; }
+.ax-btn-ai { background: var(--ax-ai-gradient); border-color: transparent; color: #fff; }
+.ax-btn-ai:hover { opacity: 0.92; color: #fff; background: var(--ax-ai-gradient); border-color: transparent; }
+.ax-btn-stop { background: var(--ax-error-bg); border-color: #ffccc7; color: var(--ax-error); }
+.ax-btn-pill { border-radius: var(--ax-radius-pill); }
+.ax-btn-sm { height: 26px; padding: 0 10px; font-size: 12px; }
+
+.ax-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: var(--ax-radius-pill);
+  font-size: 12px;
+  background: var(--ax-bg-subtle);
+  border: 1px solid var(--ax-border);
+  color: var(--ax-text-2);
+}
+.ax-chip-ai { background: var(--ax-ai-surface); border-color: #d6e4ff; color: var(--ax-primary); font-weight: 500; }
+
+/* ==================== 1. Awaken (Welcome / Prompts / Conversations) ==================== */
+.ax-welcome {
+  background: var(--ax-ai-gradient-soft);
+  border: 1px solid #dce6ff;
+  border-radius: var(--ax-radius-lg);
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.ax-welcome-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--ax-ai-gradient);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.ax-prompt-card {
+  text-align: left;
+  background: var(--ax-bg-panel);
+  border: 1px solid var(--ax-border);
+  border-radius: var(--ax-radius-md);
+  padding: 12px 14px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color var(--ax-duration), background var(--ax-duration), transform var(--ax-duration);
+}
+.ax-prompt-card:hover { border-color: var(--ax-primary-border); background: var(--ax-ai-surface); transform: translateY(-1px); }
+.ax-prompt-title { font-size: 13px; font-weight: 600; color: var(--ax-text-1); }
+.ax-prompt-desc { font-size: 12px; color: var(--ax-text-3); }
+
+/* ==================== 2. Express (Sender / Attachments / Suggestion) ==================== */
+.ax-attachments { display: flex; flex-wrap: wrap; gap: 8px; }
+.ax-attach-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--ax-bg-subtle);
+  border: 1px solid var(--ax-border);
+  font-size: 12px;
+  color: var(--ax-text-1);
+}
+
+.ax-sender {
+  position: relative;
+  background: var(--ax-bg-panel);
+  border: 1px solid var(--ax-border);
+  border-radius: var(--ax-radius-lg);
+  padding: 10px 12px;
+  box-shadow: var(--ax-shadow-sender);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color var(--ax-duration), box-shadow var(--ax-duration);
+}
+.ax-sender:focus-within { border-color: var(--ax-primary); box-shadow: var(--ax-focus-ring); }
+.ax-sender textarea {
+  border: 0;
+  outline: none;
+  resize: none;
+  width: 100%;
+  min-height: 40px;
+  font-family: var(--ax-font-sans);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ax-text-1);
+  background: transparent;
+}
+.ax-sender-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+.ax-suggestion-pop {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 8px);
+  background: #fff;
+  border: 1px solid var(--ax-border);
+  border-radius: 10px;
+  box-shadow: var(--ax-shadow-float);
+  padding: 6px;
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 20;
+}
+.ax-suggestion-pop.open { display: flex; }
+.ax-suggestion-item {
+  border: 0;
+  background: transparent;
+  padding: 8px 10px;
+  border-radius: 7px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--ax-text-1);
+}
+.ax-suggestion-item:hover { background: var(--ax-ai-surface); color: var(--ax-primary); }
+
+/* ==================== 3. Confirm (Think / ThoughtChain / ToolCall) ==================== */
+.ax-think-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: var(--ax-radius-pill);
+  background: var(--ax-ai-surface);
+  border: 1px solid #d6e4ff;
+  color: var(--ax-ai-accent);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.ax-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ax-ai-accent);
+  animation: ax-blink 1.2s ease-in-out infinite;
+}
+@keyframes ax-blink { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.8); } }
+
+.ax-thought { border: 1px solid var(--ax-border); background: var(--ax-bg-subtle); border-radius: var(--ax-radius-md); overflow: hidden; font-size: 12.5px; }
+.ax-thought summary { list-style: none; padding: 8px 12px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; font-weight: 600; color: var(--ax-text-2); }
+.ax-thought summary::-webkit-details-marker { display: none; }
+.ax-thought-steps { padding: 8px 12px 10px; border-top: 1px solid var(--ax-border-subtle); display: flex; flex-direction: column; gap: 7px; }
+.ax-thought-step { display: flex; align-items: flex-start; gap: 8px; color: var(--ax-text-2); }
+.ax-step-dot { width: 15px; height: 15px; border-radius: 50%; background: var(--ax-success-bg); color: var(--ax-success); border: 1px solid var(--ax-success-border); display: inline-grid; place-items: center; font-size: 9px; flex-shrink: 0; margin-top: 2px; }
+
+.ax-tool-card {
+  border: 1px solid var(--ax-border);
+  border-radius: var(--ax-radius-md);
+  background: #fff;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ax-tool-head { display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+.ax-tool-code { font-family: var(--ax-font-mono); font-size: 11.5px; color: var(--ax-text-2); background: var(--ax-bg-subtle); padding: 6px 8px; border-radius: 6px; }
+
+/* ==================== 4. Role & Feedback (Bubble / Sources / Actions) ==================== */
+.ax-bubble { max-width: 88%; padding: 12px 14px; border-radius: var(--ax-radius-lg); font-size: 13.5px; line-height: 1.65; color: var(--ax-text-1); }
+.ax-bubble-user { align-self: flex-end; background: var(--ax-bg-user-bubble); border: 1px solid #cce6ff; border-bottom-right-radius: 4px; }
+.ax-bubble-ai { align-self: flex-start; background: var(--ax-bg-panel); border: 1px solid var(--ax-border); border-top-left-radius: 4px; box-shadow: var(--ax-shadow-sm); }
+
+.ax-cite {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 99px;
+  background: var(--ax-primary-soft);
+  color: var(--ax-primary);
+  font-size: 11px;
+  font-weight: 600;
+  margin-left: 3px;
+  cursor: pointer;
+}
+
+.ax-actions { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

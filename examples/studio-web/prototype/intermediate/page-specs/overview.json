@@ -1,0 +1,614 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "studio-web-demo",
+  "pageId": "overview",
+  "title": "工作总览",
+  "purpose": "面向设计团队成员，快速了解项目节奏、待处理任务与最近协作。作为 PC 案例首屏和录屏起点，把用户引到具体任务，不做纯数据展示。",
+  "requirementRefs": [
+    "REQ-001",
+    "REQ-003",
+    "REQ-006",
+    "REQ-007",
+    "REQ-008",
+    "REQ-009",
+    "REQ-010"
+  ],
+  "viewport": {
+    "kind": "web",
+    "width": 1440,
+    "height": 960
+  },
+  "informationPriority": [
+    "工作区导航",
+    "欢迎区",
+    "本周重点项目",
+    "进行中项目",
+    "我的待办",
+    "团队动态"
+  ],
+  "sections": [
+    {
+      "id": "navigation",
+      "title": "工作区导航",
+      "component": "section",
+      "contentRule": "显示栖木品牌、工作区与三页入口；项目列表为山屿咖啡、木间家居、向晚市集。"
+    },
+    {
+      "id": "welcome",
+      "title": "欢迎区",
+      "component": "section",
+      "contentRule": "展示小林的问候与固定演示日期 2026-05-12，进入项目按钮指向主项目。"
+    },
+    {
+      "id": "featured-project",
+      "title": "本周重点项目",
+      "component": "section",
+      "contentRule": "展示山屿咖啡封面、标题、介绍、成员、完成数与总数及进度。"
+    },
+    {
+      "id": "other-projects",
+      "title": "进行中项目",
+      "component": "section",
+      "contentRule": "木间家居、向晚市集各有独立任务集合与可核对的进度。"
+    },
+    {
+      "id": "today-tasks",
+      "title": "我的待办",
+      "component": "section",
+      "contentRule": "展示当前成员小林未完成任务，最多 4 项，包含标题、所属项目、状态和截止日期。"
+    },
+    {
+      "id": "activity",
+      "title": "团队动态",
+      "component": "section",
+      "contentRule": "展示最近三条团队动态，含成员头像代号、动作和时间。"
+    }
+  ],
+  "fields": [],
+  "actions": [
+    {
+      "id": "nav-overview",
+      "label": "工作总览",
+      "trigger": "点击工作总览",
+      "result": "进入工作总览。",
+      "failure": "保持当前内容与输入，提示原因并允许重试。",
+      "logic": [
+        "进入工作总览。",
+        "本地读取或原子写入，保存成功后才更新结果；不请求外部服务。"
+      ],
+      "requirementRefs": [
+        "REQ-001"
+      ],
+      "targetPageId": "overview",
+      "moduleId": "navigation"
+    },
+    {
+      "id": "nav-board",
+      "label": "项目看板",
+      "trigger": "点击项目看板",
+      "result": "进入当前项目看板。",
+      "failure": "保持当前内容与输入，提示原因并允许重试。",
+      "logic": [
+        "进入当前项目看板。",
+        "本地读取或原子写入，保存成功后才更新结果；不请求外部服务。"
+      ],
+      "requirementRefs": [
+        "REQ-006"
+      ],
+      "targetPageId": "project-board",
+      "moduleId": "navigation"
+    },
+    {
+      "id": "nav-assets",
+      "label": "素材库",
+      "trigger": "点击素材库",
+      "result": "进入当前项目素材库。",
+      "failure": "保持当前内容与输入，提示原因并允许重试。",
+      "logic": [
+        "进入当前项目素材库。",
+        "本地读取或原子写入，保存成功后才更新结果；不请求外部服务。"
+      ],
+      "requirementRefs": [
+        "REQ-006"
+      ],
+      "targetPageId": "asset-library",
+      "moduleId": "navigation"
+    },
+    {
+      "id": "enter-project",
+      "label": "进入项目",
+      "trigger": "点击进入项目",
+      "result": "打开主项目看板。",
+      "failure": "保持当前内容与输入，提示原因并允许重试。",
+      "logic": [
+        "打开主项目看板。",
+        "本地读取或原子写入，保存成功后才更新结果；不请求外部服务。"
+      ],
+      "requirementRefs": [
+        "REQ-001"
+      ],
+      "targetPageId": "project-board",
+      "moduleId": "welcome"
+    },
+    {
+      "id": "open-featured",
+      "label": "山屿咖啡项目",
+      "trigger": "点击山屿咖啡项目",
+      "result": "进入山屿咖啡看板。",
+      "failure": "保持当前内容与输入，提示原因并允许重试。",
+      "logic": [
+        "进入山屿咖啡看板。",
+        "本地读取或原子写入，保存成功后才更新结果；不请求外部服务。"
+      ],
+      "requirementRefs": [
+        "REQ-001"
+      ],
+      "targetPageId": "project-board",
+      "moduleId": "featured-project"
+    },
+    {
+      "id": "open-other",
+      "label": "配套项目",
+      "trigger": "点击配套项目",
+      "result": "携带对应项目 ID 进入看板。",
+      "failure": "保持当前内容与输入，提示原因并允许重试。",
+      "logic": [
+        "携带对应项目 ID 进入看板。",
+        "本地读取或原子写入，保存成功后才更新结果；不请求外部服务。"
+      ],
+      "requirementRefs": [
+        "REQ-001"
+      ],
+      "targetPageId": "project-board",
+      "moduleId": "other-projects"
+    },
+    {
+      "id": "open-todo",
+      "label": "待办任务",
+      "trigger": "点击待办任务",
+      "result": "携带项目 ID 与任务 ID 进入对应看板并打开抽屉。",
+      "failure": "保持当前内容与输入，提示原因并允许重试。",
+      "logic": [
+        "携带项目 ID 与任务 ID 进入对应看板并打开抽屉。",
+        "本地读取或原子写入，保存成功后才更新结果；不请求外部服务。"
+      ],
+      "requirementRefs": [
+        "REQ-001"
+      ],
+      "targetPageId": "project-board",
+      "moduleId": "today-tasks"
+    }
+  ],
+  "states": [
+    {
+      "id": "normal",
+      "applicable": true,
+      "description": "显示当前页面的业务内容与主要操作。"
+    },
+    {
+      "id": "empty",
+      "applicable": true,
+      "description": "没有匹配结果或对象不存在时保留导航与条件，提供清除或返回入口。"
+    },
+    {
+      "id": "error",
+      "applicable": true,
+      "description": "本地读取或保存失败时提示重试；失败不产生成功结果，不丢失当前输入。"
+    },
+    {
+      "id": "loading",
+      "applicable": false,
+      "description": "本地同步读取，不单独展示加载状态。"
+    },
+    {
+      "id": "forbidden",
+      "applicable": false,
+      "description": "虚构公开案例不包含登录权限模型。"
+    },
+    {
+      "id": "expired",
+      "applicable": false,
+      "description": "固定演示时间线，不根据系统日期失效。"
+    }
+  ],
+  "annotations": [
+    {
+      "id": "overview-note-1",
+      "title": "工作区导航",
+      "scope": "module",
+      "moduleId": "navigation",
+      "content": "展示内容\n显示栖木品牌、工作区与三页入口；项目列表为山屿咖啡、木间家居、向晚市集。\n\n交互逻辑\n总览无项目参数；项目看板与素材库携带当前项目 ID；不存在的项目显示恢复入口。",
+      "requirementRefs": [
+        "REQ-001",
+        "REQ-006"
+      ],
+      "covers": [
+        "section:navigation",
+        "action:nav-overview",
+        "action:nav-board",
+        "action:nav-assets"
+      ],
+      "requiredDimensions": [
+        "content",
+        "interaction"
+      ],
+      "ruleSources": [
+        {
+          "dimension": "content",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-001",
+            "REQ-006"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "interaction",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-001",
+            "REQ-006"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        }
+      ],
+      "anchor": {
+        "anchorId": "navigation",
+        "offset": {
+          "x": 8,
+          "y": 8
+        },
+        "fallback": {
+          "x": 8,
+          "y": 10,
+          "coordinateSpace": "reference-viewport-percent"
+        },
+        "bindingStatus": "bound"
+      }
+    },
+    {
+      "id": "overview-note-2",
+      "title": "欢迎区",
+      "scope": "module",
+      "moduleId": "welcome",
+      "content": "展示内容\n展示小林的问候与固定演示日期 2026-05-12，进入项目按钮指向主项目。\n\n交互逻辑\n点击进入项目打开山屿咖啡看板。",
+      "requirementRefs": [
+        "REQ-001"
+      ],
+      "covers": [
+        "section:welcome",
+        "action:enter-project"
+      ],
+      "requiredDimensions": [
+        "content",
+        "interaction"
+      ],
+      "ruleSources": [
+        {
+          "dimension": "content",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-001"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "interaction",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-001"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        }
+      ],
+      "anchor": {
+        "anchorId": "welcome",
+        "offset": {
+          "x": 8,
+          "y": 8
+        },
+        "fallback": {
+          "x": 8,
+          "y": 16,
+          "coordinateSpace": "reference-viewport-percent"
+        },
+        "bindingStatus": "bound"
+      }
+    },
+    {
+      "id": "overview-note-3",
+      "title": "本周重点项目",
+      "scope": "module",
+      "moduleId": "featured-project",
+      "content": "展示内容\n展示山屿咖啡封面、标题、介绍、成员、完成数与总数及进度。\n\n数据规则\n初始主项目完成 2/12；完成数为 done 数量，总数为当前所有任务数，新增任务和状态修改后重新计算。\n\n交互逻辑\n点击整张项目卡进入该项目看板。",
+      "requirementRefs": [
+        "REQ-001",
+        "REQ-003",
+        "REQ-007"
+      ],
+      "covers": [
+        "section:featured-project",
+        "action:open-featured"
+      ],
+      "requiredDimensions": [
+        "content",
+        "data",
+        "interaction"
+      ],
+      "ruleSources": [
+        {
+          "dimension": "content",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-001",
+            "REQ-003",
+            "REQ-007"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "data",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-001",
+            "REQ-003",
+            "REQ-007"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "interaction",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-001",
+            "REQ-003",
+            "REQ-007"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        }
+      ],
+      "anchor": {
+        "anchorId": "featured-project",
+        "offset": {
+          "x": 8,
+          "y": 8
+        },
+        "fallback": {
+          "x": 8,
+          "y": 22,
+          "coordinateSpace": "reference-viewport-percent"
+        },
+        "bindingStatus": "bound"
+      }
+    },
+    {
+      "id": "overview-note-4",
+      "title": "进行中项目",
+      "scope": "module",
+      "moduleId": "other-projects",
+      "content": "展示内容\n木间家居、向晚市集各有独立任务集合与可核对的进度。\n\n交互逻辑\n点击项目进入其独立看板。",
+      "requirementRefs": [
+        "REQ-001",
+        "REQ-007"
+      ],
+      "covers": [
+        "section:other-projects",
+        "action:open-other"
+      ],
+      "requiredDimensions": [
+        "content",
+        "interaction"
+      ],
+      "ruleSources": [
+        {
+          "dimension": "content",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-001",
+            "REQ-007"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "interaction",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-001",
+            "REQ-007"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        }
+      ],
+      "anchor": {
+        "anchorId": "other-projects",
+        "offset": {
+          "x": 8,
+          "y": 8
+        },
+        "fallback": {
+          "x": 8,
+          "y": 28,
+          "coordinateSpace": "reference-viewport-percent"
+        },
+        "bindingStatus": "bound"
+      }
+    },
+    {
+      "id": "overview-note-5",
+      "title": "我的待办",
+      "scope": "module",
+      "moduleId": "today-tasks",
+      "content": "展示内容\n展示当前成员小林未完成任务，最多 4 项，包含标题、所属项目、状态和截止日期。\n\n交互逻辑\n点击待办进入对应项目，自动打开任务抽屉；没有待办保留标题并显示完成反馈。",
+      "requirementRefs": [
+        "REQ-001",
+        "REQ-003"
+      ],
+      "covers": [
+        "section:today-tasks",
+        "action:open-todo"
+      ],
+      "requiredDimensions": [
+        "content",
+        "interaction"
+      ],
+      "ruleSources": [
+        {
+          "dimension": "content",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-001",
+            "REQ-003"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "interaction",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-001",
+            "REQ-003"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        }
+      ],
+      "anchor": {
+        "anchorId": "today-tasks",
+        "offset": {
+          "x": 8,
+          "y": 8
+        },
+        "fallback": {
+          "x": 8,
+          "y": 34,
+          "coordinateSpace": "reference-viewport-percent"
+        },
+        "bindingStatus": "bound"
+      }
+    },
+    {
+      "id": "overview-note-6",
+      "title": "团队动态",
+      "scope": "module",
+      "moduleId": "activity",
+      "content": "展示内容\n展示最近三条团队动态，含成员头像代号、动作和时间。\n\n交互逻辑\n只有成功写入的任务状态、新建和评论进入动态，不把保存失败显示成已完成事件。",
+      "requirementRefs": [
+        "REQ-001",
+        "REQ-003",
+        "REQ-007"
+      ],
+      "covers": [
+        "section:activity"
+      ],
+      "requiredDimensions": [
+        "content",
+        "interaction"
+      ],
+      "ruleSources": [
+        {
+          "dimension": "content",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-001",
+            "REQ-003",
+            "REQ-007"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "interaction",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-001",
+            "REQ-003",
+            "REQ-007"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        }
+      ],
+      "anchor": {
+        "anchorId": "activity",
+        "offset": {
+          "x": 8,
+          "y": 8
+        },
+        "fallback": {
+          "x": 8,
+          "y": 40,
+          "coordinateSpace": "reference-viewport-percent"
+        },
+        "bindingStatus": "bound"
+      }
+    }
+  ],
+  "handoff": {
+    "version": "2.2",
+    "audience": "frontend-development",
+    "completenessTarget": "implement-without-opening-prd",
+    "annotationPolicy": {
+      "strategy": "module-complete",
+      "moduleSource": "sections",
+      "coverageScope": "full-page",
+      "requiredDimensions": [],
+      "minimumApplicableDimensions": 1
+    },
+    "coverageDimensions": [
+      "fields",
+      "content",
+      "actions",
+      "states",
+      "navigation",
+      "acceptance"
+    ],
+    "pageOverview": {},
+    "statusTransitions": [],
+    "acceptanceCriteria": [
+      {
+        "id": "AC-overview-1",
+        "title": "进度联动",
+        "given": "主项目为 2/12",
+        "when": "完成一个进行中任务并返回",
+        "then": "显示 3/12，任务列表和动态同步。",
+        "requirementRefs": [
+          "REQ-001",
+          "REQ-003"
+        ]
+      },
+      {
+        "id": "AC-overview-2",
+        "title": "进入对应任务",
+        "given": "待办包含不同项目",
+        "when": "点击其中一个待办",
+        "then": "进入正确项目并打开对应任务。",
+        "requirementRefs": [
+          "REQ-001"
+        ]
+      },
+      {
+        "id": "AC-overview-3",
+        "title": "新增任务计数",
+        "given": "项目存在已保存任务",
+        "when": "新建成功后返回总览",
+        "then": "总任务数增加一，完成数不变。",
+        "requirementRefs": [
+          "REQ-001",
+          "REQ-004"
+        ]
+      }
+    ],
+    "relatedDocs": [
+      {
+        "label": "案例 PRD 与模拟边界",
+        "path": "docs/PRD.md"
+      },
+      {
+        "label": "本页已确认定义",
+        "path": "intermediate/page-briefs/overview.md"
+      }
+    ]
+  },
+  "designSystemRefs": [
+    "assets/studio.css",
+    "select-controls.css"
+  ],
+  "openQuestions": []
+}

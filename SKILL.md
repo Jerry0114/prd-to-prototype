@@ -38,7 +38,7 @@ node scripts/init-prototype-project.mjs \
 5. 为本轮每个 `built` 或 `planned` 页面准备一份独立页面定义 MD。默认生成到 `intermediate/page-briefs/<page-id>.md`；用户已提供结构完整的逐页规格时，可原样登记为 `origin: "provided"`，不复制、不改写权威原文。页面定义至少包含页面定位、用户与场景、功能结构或信息架构、内容与数据规则、关键交互与路由、页面状态、原型制作说明和待确认项，模板见 `references/page-brief-template.md`。
 6. 创建 `intermediate/page-brief-gate.json`，默认 `enabled: true`、`status: "needs-confirmation"`。一次性向产品经理展示页面地图和每份页面定义 MD，逐页说明定位、结构、关键逻辑与待确认项，然后暂停；未经用户明确确认，不得生成业务 HTML、CSS、JS 或把关卡标记为 `confirmed`。
 7. 用户确认后，为每份 MD 记录 `confirmedBy: "user"`、确认时间、确认依据、待确认项已关闭状态和 SHA-256，并在关卡中记录当前 `page-map.json` 的 SHA-256，再运行 `scripts/check_page_brief_gate.js`。来源、需求模型、页面地图或逐页 MD 任一层在确认后变化，均使下游确认失效。
-8. 判断设计资产。读取 `references/design-system.md`，按目标端与项目已有规范选择通用或用户提供的设计系统；记录资产来源与适用范围。
+8. 判断设计资产。读取 `references/design-system.md` 与 `assets/design-systems/registry.json`，优先采用用户提供的项目规范；未提供时按产品形态从内置 4 套开源风格规范（`antd-admin` 管理后台、`tdesign-mobile` App/小程序、`semi-workspace` 现代工作台、`antdx-ai` AI/Agent 工作台）中选择并复制其 `tokens.css` 到 `prototype/assets/design-tokens.css`，记录资产来源与适用范围。
 9. 为确认生成的每个页面创建独立的 `page-specs/<page-id>.json`。按开发交接视角定义字段、区块、交互、状态和页面说明；新页面使用模块标注 v2.2，并完整读取 `references/annotation-authoring-rules.md`。
 10. 运行 `scripts/sync_viewer.js --project <原型目录>`，从 Skill 内置主资产复制标准查看器。不得为单个案例重新设计或重写 `index.html`、`viewer.css`、`viewer.js`；需要人工编辑标注时，通过 `scripts/serve_prototype_project.js` 启动当前项目的受限写入服务。
 11. 生成或更新业务 HTML 页面和 `prototype.json`。允许页面采用不同技术栈，但每页必须输出独立 HTML 入口并遵守查看器消息协议；写入可见文案前必须完成目标用户视角审查，研发规则只进入页面规格和标注。
@@ -108,7 +108,7 @@ Schema 内置于 Skill 的 `schemas/`，校验脚本会直接读取；目标项�
 - 每次只展示一个页面的独立画布；
 - 按页面 `viewport.kind` 自动选择移动端手机容器或 Web 横向容器；
 - 页面模式默认适应可用画布并居中，左右面板可独立收起；窄屏使用抽屉，保持业务页面声明的实际视口；
-- 右侧只保留“标注 / 页面说明”，默认打开标注；页面说明按需展开背景、异常与业务规则、验收清单，并提供紧凑文档链接；有待确认事项时入口显示数量，问题在面板顶部展开，无事项不占位。标注正文为标题和内容，人工增改、删除和重定位的差异及快照仍写入 `annotations/manual-annotations.json`；
+- 右侧只保留“标注 / 页面说明”，默认打开标注并支持一键展开/收起全部标注；标注正文以标题和分段内容保存，查看器自动把 `- 项名：规则` 渲染为易扫读的要点列表；页面说明采用扁平结构，按顺序呈现待确认事项、页面目标与适用场景、业务状态流转、异常与兜底、核心验收点、关联文档与底部状态覆盖明细，无事项不占位；人工增改、删除和重定位的差异及快照仍写入 `annotations/manual-annotations.json`；
 - 数字标记在业务 iframe 加载后绑定页面规格中的真实 DOM 锚点；隐藏模块默认定位到打开它的可见入口，打开后迁移到真实内容，并在滚动、异步渲染和布局变化后保持同步；
 - `25% / 50% / 75% / 100% / 125% / 150% / 200%` 七档缩放，另提供自动适应；右侧说明面板不随画布缩放；
 - 单独的流程总览入口；
@@ -120,7 +120,7 @@ Schema 内置于 Skill 的 `schemas/`，校验脚本会直接读取；目标项�
 
 项目可以调整业务页面、项目名称和 `prototype.json` 数据。自定义查看器或 Logo 时，先修改当前 Skill 副本的主资产，再统一同步；不要只改生成目录而造成校验不一致。`sync_viewer.js` 始终以 Skill 查看器主资产为源，同步到项目模板镜像和目标案例。需要优化查看器时，只修改 Skill 的 `assets/prototype-viewer/`，再同步到所有案例。
 
-页面规格的 `handoff.relatedDocs[].path` 是查看器“交付”页签可直接打开的文件路径。优先保留原始 Markdown 文档并使用从 `prototype/` 根部开始的相对路径，例如 `docs/功能需求.md`；标准查看器会将 `.md` / `.markdown` 安全转换为统一风格的 HTML 阅读页，不下载文件，也不执行 Markdown 中的原始 HTML、脚本、iframe、SVG 或越界资源。已有 `.html` / `.htm` 文档保持直接打开。需要在独立预览中提供的交付文档必须保存于当前 `prototype/` 目录；不得指向业务项目外的 PRD、源资料、Kit 规范、本机绝对路径或使用 `..` 越出原型目录。交付文档自身引用的图片和其他本地资源也必须位于当前 `prototype/` 内。
+页面规格的 `handoff.relatedDocs[].path` 是查看器“页面说明”中可直接打开的文件路径。优先保留原始 Markdown 文档并使用从 `prototype/` 根部开始的相对路径，例如 `docs/功能需求.md`；标准查看器会将 `.md` / `.markdown` 安全转换为统一风格的 HTML 阅读页，不下载文件，也不执行 Markdown 中的原始 HTML、脚本、iframe、SVG 或越界资源。已有 `.html` / `.htm` 文档保持直接打开。需要在独立预览中提供的交付文档必须保存于当前 `prototype/` 目录；不得指向业务项目外的 PRD、源资料、Kit 规范、本机绝对路径或使用 `..` 越出原型目录。交付文档自身引用的图片和其他本地资源也必须位于当前 `prototype/` 内。
 
 同步命令：
 
@@ -140,7 +140,7 @@ node scripts/serve_prototype_project.js \
 
 ## 项目设计系统
 
-开源版不附带任何企业专用设计系统、字体、图标库或品牌素材。优先使用用户提供且有使用权的设计系统；没有时采用项目内的通用 CSS 与系统字体。Web 与移动端分别确定视口、布局和交互，避免跨端混用。参考 `references/design-system.md`。
+开源版不附带任何企业私有设计系统、商业字体、第三方图标库或品牌素材。优先使用用户提供且有使用权的设计系统；未提供时，优先从内置的 4 套离线开源风格规范资产（`assets/design-systems/`：`antd-admin`、`tdesign-mobile`、`semi-workspace`、`antdx-ai`）中按产品形态选用并接入，也可按 `references/design-system-catalog.md` 继续扩展；对高还原场景，支持配合免费官方设计规范 MCP（如 `@ant-design/cli mcp`、`tdesign-mcp-server`、`shadcn`、`context7`）实时获取官方组件与 DOM 规范，详见 `references/design-system-mcp.md`。Web 与移动端分别确定视口、布局和交互，避免跨端混用。详见 `references/design-system.md`。
 
 采用通用原生下拉框时，业务页面必须在自己的样式后引入同步到原型根目录的 `select-controls.css`。单选下拉箭头距尾端 12px，文字起始留白 12px、尾端留白 36px，保留原生键盘操作；不得只调整查看器而让业务原型继续使用贴边箭头。项目已有完整下拉组件时遵循其规范，仍需验证文字与箭头留白。详见设计系统参考中的“原生下拉组件”。
 
@@ -172,10 +172,10 @@ node scripts/serve_prototype_project.js \
 
 按两个阅读任务组织说明，数据模型不随页签合并而删除：
 
-- **标注**：解释当前模块的展示、业务规则、触发结果、输入校验与局部异常；默认可见。
-- **页面说明**：用 `purpose` 一句话说明当前页目标；只在存在特殊角色、来源或前置条件时填写 `handoff.pageOverview`，v2.2 可省略无实际价值的分组和重复 description。公共状态与业务流转仍写入 `states / handoff.statusTransitions`，默认优先呈现适用异常，普通正常态与不适用声明折叠保留。无流转不生成占位。
+- **标注**：解释当前模块的隐性口径、业务规则、触发结果、输入校验与局部异常；默认可见。同一维度含 2 条及以上规则时，必须采用 `- 项名/动作：明确规则` 清单化短句，禁止粘成大段文字墙或只罗列动词；整页共享文档统一放页面说明，不在每条标注末尾重复贴路径。
+- **页面说明**：用 `purpose` 一句话（建议 40 字以内）讲清“谁用这页解决什么核心任务”；只在存在特殊角色、来源或前置条件时填写 `handoff.pageOverview`，v2.2 可省略无实际价值的分组和重复 description。业务状态流转（`handoff.statusTransitions`）与页面异常兜底（`states`）分开平铺呈现，只写本页具体表现与恢复动作，禁止“保持布局稳定并显示加载反馈”“显示符合业务语境的空结果”等万能套话；全量状态适用性明细收拢在底部按需查看，无流转不生成占位。
 - `openQuestions` 保留影响、当前假设和状态，有未决事项则计数提醒并在页面说明顶部展示；已处理事项折叠追溯。
-- `handoff.acceptanceCriteria` 按关键成功、边界与恢复路径写具体 GIVEN / WHEN / THEN，引用实际相关需求，不只生成一条“主流程”；它是核对条件，不表示已执行通过。文档仍通过 `handoff.relatedDocs` 交付。
+- `handoff.acceptanceCriteria` 聚焦 3~5 条核心业务成功路径、关键边界与恢复路径，用短句写清 GIVEN / WHEN / THEN 并引用实际相关需求；它是核对条件，不表示已执行通过，严禁把查看器或锚点自检写进业务验收清单。文档仍通过 `handoff.relatedDocs` 交付。
 
 不要在每页复制项目总目的、泛化角色或“不涉及权限/过期”等长段。列表无匹配与详情对象不存在分别说明触发、保留内容与恢复动作；其他未明确规则进入待确认，不为填模板编造。v2.0/v2.1 的角色与前置条件兼容约束保持，不能用 v2.2 的可选规则绕过旧版校验。
 
@@ -209,7 +209,7 @@ node scripts/serve_prototype_project.js \
 - 本轮范围内的 `section`、`field`、`action` 和适用状态必须被至少一个 `annotations[].covers` 覆盖；
 - 选择型字段写明固定选项，或明确动态数据来源、默认值和空值语义；
 - 操作写明触发条件、结果、禁用与失败恢复；请求参数、分页、并发和重复提交只在该操作实际适用时补充；
-- 页面说明统一写入 `content`，按段落标题展开结构化规则；PRD、接口或业务规则统一写入“关联文档”段。
+- 页面说明统一写入 `content`，按段落标题展开结构化规则；多条规则使用 `- 项名：规则` 短清单写法；整页共享的 PRD、接口或业务规则统一放入 `handoff.relatedDocs`，仅当本模块独有特定接口或子规则章节时才在标注中写“关联文档”段。
 - 未确认的接口字段、数据全集、权限和业务口径明确标记为待确认，不伪造事实；
 - 标注数量由模块数量决定，不为追求少点位合并独立模块；复杂管理页可在模块主标注之外增加字段组或操作组标注，重复列表项仍由所属列表模块统一说明。
 

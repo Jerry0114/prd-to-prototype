@@ -5,7 +5,7 @@ const path = require("node:path");
 const crypto = require("node:crypto");
 const { inspectPageBriefGate } = require("./check_page_brief_gate.js");
 const { validateSchema, formatSchemaErrors } = require("./lib/schema-validator");
-const { contentIssues, dimensions } = require("./lib/annotation-content");
+const { contentIssues, dimensions, parseContent } = require("./lib/annotation-content");
 
 function parseArgs(argv) {
   const args = { project: null };
@@ -51,6 +51,9 @@ const internalCopyPatterns = [
   { label: "原型交互说明", pattern: /落地页已唤起|未真实外发/ },
   { label: "技术字段", pattern: /\b(?:column_id|content_id|source_page|source_module|published_at)\b/ },
 ];
+
+const genericStateDescriptionPattern = /保持布局稳定并显示加载反馈|显示符合业务语境的空结果|保留可恢复上下文[，,]说明失败模块并提供重试/;
+const acceptanceToolSelfCheckPattern = /在查看器打开|模块标注跟随|隐藏模块在真实入口预览|锚点绑定|DOM\s*锚点/i;
 
 function decodeBasicHtml(value) {
   return value
@@ -506,10 +509,28 @@ function main() {
         }
       }
       const seenContent = new Set();
+      const docBlockCounts = new Map();
       for (const annotation of annotations) {
         const normalized = String(annotation.content).replace(/\s/g, "");
         if (seenContent.has(normalized)) addWarning("ANNOTATION_CONTENT_DUPLICATE", `${pageId}/${annotation.id} 与同页标注正文相同，请复核模块边界`);
         seenContent.add(normalized);
+        const parts = parseContent(annotation.content);
+        if (parts.some(part => part.dimension !== "docs" && part.body.split("\n").some(line => line.trim().length > 120))) {
+          addWarning("ANNOTATION_WALL_OF_TEXT", `${pageId}/${annotation.id} 存在超长未分点段落，建议改写为“- 项名：规则”短清单提升窄栏可读性`);
+        }
+        const docsPart = parts.find(part => part.dimension === "docs");
+        if (docsPart && docsPart.body) {
+          const docKey = docsPart.body.replace(/\s+/g, " ").trim();
+          docBlockCounts.set(docKey, (docBlockCounts.get(docKey) || 0) + 1);
+        }
+      }
+      if ([...docBlockCounts.values()].some(count => count >= 3)) {
+        addWarning("ANNOTATION_DOCS_REPEATED", `${pageId} 有 3 条及以上标注重复粘贴相同“关联文档”，建议整页共享文档只保留在页面说明的 relatedDocs 中`);
+      }
+      for (const stateItem of states) {
+        if (stateItem.applicable && stateItem.id !== "normal" && genericStateDescriptionPattern.test(String(stateItem.description || ""))) {
+          addWarning("STATE_DESCRIPTION_GENERIC", `${pageId}/state:${stateItem.id} 命中通用模板套话，建议写清本页具体表现与恢复动作`);
+        }
       }
     }
     if (!isHandoffV2) {
@@ -715,6 +736,9 @@ function main() {
           }
           if (!Array.isArray(criterion.requirementRefs) || criterion.requirementRefs.length === 0) {
             addError("HANDOFF_ACCEPTANCE_REQ_MISSING", `${pageId}/${criterion.id} 没有需求引用`);
+          }
+          if (isConciseHandoff && acceptanceToolSelfCheckPattern.test([criterion.title, criterion.given, criterion.when, criterion.then].join(" "))) {
+            addWarning("ACCEPTANCE_TOOL_SELF_CHECK", `${pageId}/${criterion.id} 包含查看器或锚点自检措辞，建议业务验收清单只写产品与开发需核对的业务路径`);
           }
           for (const requirementId of criterion.requirementRefs || []) {
             if (!requirementIds.has(requirementId)) {

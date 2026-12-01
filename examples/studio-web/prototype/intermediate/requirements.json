@@ -1,0 +1,206 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "studio-web-demo",
+  "sourceDocuments": [
+    {
+      "id": "DOC-001",
+      "path": "../docs/PRD.md",
+      "title": "栖木 Studio · 创意项目协作台 PRD",
+      "version": "1.0",
+      "sha256": "35351a873201e9e13eca994ce49fe7703fd79a41063b6da2e002b72497448a37"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "title": "工作总览",
+      "type": "page",
+      "statement": "工作总览展示项目进度、今日待办与近期动态；项目卡进入对应项目看板，待办进入看板并打开对应任务。",
+      "sourceRefs": [
+        {
+          "documentId": "DOC-001",
+          "startLine": 11,
+          "endLine": 11,
+          "quote": "工作总览展示项目进度、今日待办与近期动态；项目卡进入对应项目看板，待办进入看板并打开对应任务。"
+        }
+      ],
+      "classification": "proposed",
+      "confidence": 0.9,
+      "confirmationStatus": "confirmed",
+      "priority": "P0",
+      "prototypeCritical": true
+    },
+    {
+      "id": "REQ-002",
+      "title": "项目看板",
+      "type": "page",
+      "statement": "项目看板提供待开始、进行中、待确认、已完成四列，卡片展示任务标题、负责人、截止日、优先级、评论数与附件数；支持关键词搜索和负责人筛选，组合条件取交集，无结果可以清除筛选。",
+      "sourceRefs": [
+        {
+          "documentId": "DOC-001",
+          "startLine": 12,
+          "endLine": 12,
+          "quote": "项目看板提供待开始、进行中、待确认、已完成四列，卡片展示任务标题、负责人、截止日、优先级、评论数与附件数；支持关键词搜索和负责人筛选，组合条件取交集，无结果可以清除筛选。"
+        }
+      ],
+      "classification": "proposed",
+      "confidence": 0.9,
+      "confirmationStatus": "confirmed",
+      "priority": "P0",
+      "prototypeCritical": true
+    },
+    {
+      "id": "REQ-003",
+      "title": "任务详情与协作",
+      "type": "interaction",
+      "statement": "任务详情采用抽屉，包含任务说明、负责人、截止日、优先级、子任务、附件与评论；支持修改任务状态、勾选子任务与发表非空评论，修改后卡片、列计数与总览进度同步更新。",
+      "sourceRefs": [
+        {
+          "documentId": "DOC-001",
+          "startLine": 13,
+          "endLine": 13,
+          "quote": "任务详情采用抽屉，包含任务说明、负责人、截止日、优先级、子任务、附件与评论；支持修改任务状态、勾选子任务与发表非空评论，修改后卡片、列计数与总览进度同步更新。"
+        }
+      ],
+      "classification": "proposed",
+      "confidence": 0.9,
+      "confirmationStatus": "confirmed",
+      "priority": "P0",
+      "prototypeCritical": true
+    },
+    {
+      "id": "REQ-004",
+      "title": "新建任务",
+      "type": "interaction",
+      "statement": "新建任务采用弹层，填写标题、负责人、截止日与优先级；标题必填且不超过 60 字，负责人从虚构团队成员中选择，提交成功后加入待开始列，取消不保存。",
+      "sourceRefs": [
+        {
+          "documentId": "DOC-001",
+          "startLine": 14,
+          "endLine": 14,
+          "quote": "新建任务采用弹层，填写标题、负责人、截止日与优先级；标题必填且不超过 60 字，负责人从虚构团队成员中选择，提交成功后加入待开始列，取消不保存。"
+        }
+      ],
+      "classification": "proposed",
+      "confidence": 0.9,
+      "confirmationStatus": "confirmed",
+      "priority": "P0",
+      "prototypeCritical": true
+    },
+    {
+      "id": "REQ-005",
+      "title": "素材库",
+      "type": "page",
+      "statement": "素材库展示主项目的交付素材，支持关键词搜索、全部/品牌/包装/摄影分类筛选、收藏与素材预览；预览展示大图、名称、格式、版本、更新人和更新时间，可关闭并返回原滚动位置。",
+      "sourceRefs": [
+        {
+          "documentId": "DOC-001",
+          "startLine": 15,
+          "endLine": 15,
+          "quote": "素材库展示主项目的交付素材，支持关键词搜索、全部/品牌/包装/摄影分类筛选、收藏与素材预览；预览展示大图、名称、格式、版本、更新人和更新时间，可关闭并返回原滚动位置。"
+        }
+      ],
+      "classification": "proposed",
+      "confidence": 0.9,
+      "confirmationStatus": "confirmed",
+      "priority": "P0",
+      "prototypeCritical": true
+    },
+    {
+      "id": "REQ-006",
+      "title": "项目导航与恢复",
+      "type": "interaction",
+      "statement": "三页共享工作区导航；从看板进入素材库时保留当前项目，返回后保留搜索、筛选和任务状态；素材库的项目标题可返回对应看板。",
+      "sourceRefs": [
+        {
+          "documentId": "DOC-001",
+          "startLine": 16,
+          "endLine": 16,
+          "quote": "三页共享工作区导航；从看板进入素材库时保留当前项目，返回后保留搜索、筛选和任务状态；素材库的项目标题可返回对应看板。"
+        }
+      ],
+      "classification": "proposed",
+      "confidence": 0.9,
+      "confirmationStatus": "confirmed",
+      "priority": "P0",
+      "prototypeCritical": true
+    },
+    {
+      "id": "REQ-007",
+      "title": "数据持久化",
+      "type": "rule",
+      "statement": "任务状态、子任务、评论、新建任务与素材收藏保存在案例专属本地存储中，刷新和跨页保持一致；初始数据固定，案例说明提供明确的重置方法，禁止与其他案例共用存储键。",
+      "sourceRefs": [
+        {
+          "documentId": "DOC-001",
+          "startLine": 17,
+          "endLine": 17,
+          "quote": "任务状态、子任务、评论、新建任务与素材收藏保存在案例专属本地存储中，刷新和跨页保持一致；初始数据固定，案例说明提供明确的重置方法，禁止与其他案例共用存储键。"
+        }
+      ],
+      "classification": "proposed",
+      "confidence": 0.9,
+      "confirmationStatus": "confirmed",
+      "priority": "P0",
+      "prototypeCritical": true
+    },
+    {
+      "id": "REQ-008",
+      "title": "异常与恢复",
+      "type": "state",
+      "statement": "页面支持正常态、筛选无结果、任务不存在、输入错误与本地保存失败反馈；保存失败保留当前输入并允许重试，不把失败操作显示为成功；本轮不制作独立异常态展示页。",
+      "sourceRefs": [
+        {
+          "documentId": "DOC-001",
+          "startLine": 18,
+          "endLine": 18,
+          "quote": "页面支持正常态、筛选无结果、任务不存在、输入错误与本地保存失败反馈；保存失败保留当前输入并允许重试，不把失败操作显示为成功；本轮不制作独立异常态展示页。"
+        }
+      ],
+      "classification": "proposed",
+      "confidence": 0.9,
+      "confirmationStatus": "confirmed",
+      "priority": "P0",
+      "prototypeCritical": true
+    },
+    {
+      "id": "REQ-009",
+      "title": "公开素材边界",
+      "type": "rule",
+      "statement": "案例采用原创虚构品牌、项目、昵称和本地素材，不使用真实客户资料、企业 UI Kit、个人联系方式、商业字体或在线资源；在 PRD、案例说明与标注披露虚构数据，业务画布只展示用户需要的内容。",
+      "sourceRefs": [
+        {
+          "documentId": "DOC-001",
+          "startLine": 19,
+          "endLine": 19,
+          "quote": "案例采用原创虚构品牌、项目、昵称和本地素材，不使用真实客户资料、企业 UI Kit、个人联系方式、商业字体或在线资源；在 PRD、案例说明与标注披露虚构数据，业务画布只展示用户需要的内容。"
+        }
+      ],
+      "classification": "proposed",
+      "confidence": 0.9,
+      "confirmationStatus": "confirmed",
+      "priority": "P0",
+      "prototypeCritical": true
+    },
+    {
+      "id": "REQ-010",
+      "title": "页面范围与非目标",
+      "type": "non-goal",
+      "statement": "本轮只实现 3 个桌面页面：工作总览、项目看板、项目素材库；任务详情、新建任务、素材预览属于页内层级，不增加独立页面；不实现登录、组织权限、真实上传、文件外发或多人同步。",
+      "sourceRefs": [
+        {
+          "documentId": "DOC-001",
+          "startLine": 20,
+          "endLine": 20,
+          "quote": "本轮只实现 3 个桌面页面：工作总览、项目看板、项目素材库；任务详情、新建任务、素材预览属于页内层级，不增加独立页面；不实现登录、组织权限、真实上传、文件外发或多人同步。"
+        }
+      ],
+      "classification": "proposed",
+      "confidence": 0.9,
+      "confirmationStatus": "confirmed",
+      "priority": "P1",
+      "prototypeCritical": false
+    }
+  ],
+  "openQuestions": []
+}

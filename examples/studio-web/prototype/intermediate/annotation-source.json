@@ -1,0 +1,299 @@
+{
+  "pages": [
+    {
+      "pageId": "overview",
+      "modules": [
+        {
+          "id": "navigation",
+          "title": "工作区导航",
+          "content": "显示栖木品牌、工作区与三页入口；项目列表为山屿咖啡、木间家居、向晚市集。",
+          "interaction": "总览无项目参数；项目看板与素材库携带当前项目 ID；不存在的项目显示恢复入口。",
+          "requirementRefs": [
+            "REQ-001",
+            "REQ-006"
+          ]
+        },
+        {
+          "id": "welcome",
+          "title": "欢迎区",
+          "content": "展示小林的问候与固定演示日期 2026-05-12，进入项目按钮指向主项目。",
+          "interaction": "点击进入项目打开山屿咖啡看板。",
+          "requirementRefs": [
+            "REQ-001"
+          ]
+        },
+        {
+          "id": "featured-project",
+          "title": "本周重点项目",
+          "content": "展示山屿咖啡封面、标题、介绍、成员、完成数与总数及进度。",
+          "interaction": "点击整张项目卡进入该项目看板。",
+          "data": "初始主项目完成 2/12；完成数为 done 数量，总数为当前所有任务数，新增任务和状态修改后重新计算。",
+          "requirementRefs": [
+            "REQ-001",
+            "REQ-003",
+            "REQ-007"
+          ]
+        },
+        {
+          "id": "other-projects",
+          "title": "进行中项目",
+          "content": "木间家居、向晚市集各有独立任务集合与可核对的进度。",
+          "interaction": "点击项目进入其独立看板。",
+          "requirementRefs": [
+            "REQ-001",
+            "REQ-007"
+          ]
+        },
+        {
+          "id": "today-tasks",
+          "title": "我的待办",
+          "content": "展示当前成员小林未完成任务，最多 4 项，包含标题、所属项目、状态和截止日期。",
+          "interaction": "点击待办进入对应项目，自动打开任务抽屉；没有待办保留标题并显示完成反馈。",
+          "requirementRefs": [
+            "REQ-001",
+            "REQ-003"
+          ]
+        },
+        {
+          "id": "activity",
+          "title": "团队动态",
+          "content": "展示最近三条团队动态，含成员头像代号、动作和时间。",
+          "interaction": "只有成功写入的任务状态、新建和评论进入动态，不把保存失败显示成已完成事件。",
+          "requirementRefs": [
+            "REQ-001",
+            "REQ-003",
+            "REQ-007"
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "project-board",
+      "modules": [
+        {
+          "id": "navigation",
+          "title": "工作区导航",
+          "content": "显示栖木品牌、工作区与三页入口；项目列表为山屿咖啡、木间家居、向晚市集。",
+          "interaction": "总览无项目参数；项目看板与素材库携带当前项目 ID；不存在的项目显示恢复入口。",
+          "requirementRefs": [
+            "REQ-001",
+            "REQ-006"
+          ]
+        },
+        {
+          "id": "project-heading",
+          "title": "项目信息",
+          "content": "展示当前项目名称、阶段、服务范围和团队成员，内容按项目 ID 读取。",
+          "requirementRefs": [
+            "REQ-006",
+            "REQ-009"
+          ]
+        },
+        {
+          "id": "project-navigation",
+          "title": "项目视图导航",
+          "content": "提供看板与素材库页签，选中当前视图。",
+          "interaction": "切换时携带项目 ID，返回看板恢复本项目筛选条件与已保存任务。",
+          "requirementRefs": [
+            "REQ-005",
+            "REQ-006"
+          ]
+        },
+        {
+          "id": "board-tools",
+          "title": "任务筛选与新建",
+          "content": "提供任务搜索、负责人筛选、清除筛选、匹配数量；标题区另有新建入口。",
+          "interaction": "输入即过滤；关键词匹配标题与说明，和负责人条件取交集；清除同时重置两条件。",
+          "data": "按项目分别保存条件，不跨项目串用。",
+          "requirementRefs": [
+            "REQ-002",
+            "REQ-004",
+            "REQ-006"
+          ]
+        },
+        {
+          "id": "column-todo",
+          "title": "待开始任务列",
+          "content": "待开始列只展示 status=todo 的匹配任务。卡片包含标签、标题、说明摘要或封面、优先级、截止日、评论/附件/子任务数量及负责人。",
+          "interaction": "点击或按 Enter/空格打开对应任务抽屉；列头加号打开新建任务。无结果保留列与数量，清除筛选可恢复。",
+          "data": "主项目初始四列 3/4/3/2；列计数是当前筛选结果数量，项目进度按全量任务计算。",
+          "requirementRefs": [
+            "REQ-002",
+            "REQ-003",
+            "REQ-004"
+          ]
+        },
+        {
+          "id": "column-doing",
+          "title": "进行中任务列",
+          "content": "进行中列只展示 status=doing 的匹配任务。卡片包含标签、标题、说明摘要或封面、优先级、截止日、评论/附件/子任务数量及负责人。",
+          "interaction": "点击或按 Enter/空格打开对应任务抽屉；列头加号打开新建任务。无结果保留列与数量，清除筛选可恢复。",
+          "data": "主项目初始四列 3/4/3/2；列计数是当前筛选结果数量，项目进度按全量任务计算。",
+          "requirementRefs": [
+            "REQ-002",
+            "REQ-003",
+            "REQ-004"
+          ]
+        },
+        {
+          "id": "column-review",
+          "title": "待确认任务列",
+          "content": "待确认列只展示 status=review 的匹配任务。卡片包含标签、标题、说明摘要或封面、优先级、截止日、评论/附件/子任务数量及负责人。",
+          "interaction": "点击或按 Enter/空格打开对应任务抽屉；列头加号打开新建任务。无结果保留列与数量，清除筛选可恢复。",
+          "data": "主项目初始四列 3/4/3/2；列计数是当前筛选结果数量，项目进度按全量任务计算。",
+          "requirementRefs": [
+            "REQ-002",
+            "REQ-003",
+            "REQ-004"
+          ]
+        },
+        {
+          "id": "column-done",
+          "title": "已完成任务列",
+          "content": "已完成列只展示 status=done 的匹配任务。卡片包含标签、标题、说明摘要或封面、优先级、截止日、评论/附件/子任务数量及负责人。",
+          "interaction": "点击或按 Enter/空格打开对应任务抽屉；列头加号打开新建任务。无结果保留列与数量，清除筛选可恢复。",
+          "data": "主项目初始四列 3/4/3/2；列计数是当前筛选结果数量，项目进度按全量任务计算。",
+          "requirementRefs": [
+            "REQ-002",
+            "REQ-003",
+            "REQ-004"
+          ]
+        },
+        {
+          "id": "task-summary",
+          "title": "任务摘要与属性",
+          "content": "显示任务标签、标题、状态、负责人、截止日与优先级；不存在的任务显示恢复说明。",
+          "interaction": "切换状态后成功保存才更新卡片归属、列计数与总览完成进度；保存失败恢复旧选项。",
+          "requirementRefs": [
+            "REQ-003"
+          ]
+        },
+        {
+          "id": "task-description",
+          "title": "任务说明",
+          "content": "展示这项任务的具体目标、背景和交付要求，不复制项目通用简介。",
+          "interaction": "关闭抽屉后保留看板位置和筛选；描述为当前任务独立数据。",
+          "requirementRefs": [
+            "REQ-003"
+          ]
+        },
+        {
+          "id": "task-checklist",
+          "title": "子任务清单",
+          "content": "展示任务内的子项与完成数。",
+          "interaction": "勾选成功后保存；失败恢复原勾选。只改变子项，不自动把主任务改成完成。",
+          "requirementRefs": [
+            "REQ-003"
+          ]
+        },
+        {
+          "id": "task-attachments",
+          "title": "相关附件",
+          "content": "显示本任务关联的素材名、缩略图、格式与版本；没有附件显示明确空态。",
+          "interaction": "点击附件进入当前项目素材库并打开对应预览。",
+          "requirementRefs": [
+            "REQ-003",
+            "REQ-005"
+          ]
+        },
+        {
+          "id": "task-comments",
+          "title": "任务讨论",
+          "content": "按本地记录顺序展示评论、作者和时间，提供评论输入与提交。",
+          "interaction": "评论去首尾空格后 1–500 字，空值就地提示；成功才追加评论、更新数量并清空输入，保存失败保留输入。",
+          "data": "本轮只有虚构昵称与当前用户小林，无真实消息发送。",
+          "requirementRefs": [
+            "REQ-003",
+            "REQ-007"
+          ]
+        },
+        {
+          "id": "new-task-form",
+          "title": "新建任务表单",
+          "content": "表单包含标题、负责人、截止日与优先级；默认小林、2026-05-15、普通。",
+          "interaction": "标题 trim 后必填且最多 60 字，日期必须有效；创建成功加入待开始列并更新总数。取消不保存，有输入时关闭需二次确认，保存失败保留输入。",
+          "data": "仅本地保存，不调用真实接口。",
+          "requirementRefs": [
+            "REQ-004",
+            "REQ-007"
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "asset-library",
+      "modules": [
+        {
+          "id": "navigation",
+          "title": "工作区导航",
+          "content": "显示栖木品牌、工作区与三页入口；项目列表为山屿咖啡、木间家居、向晚市集。",
+          "interaction": "总览无项目参数；项目看板与素材库携带当前项目 ID；不存在的项目显示恢复入口。",
+          "requirementRefs": [
+            "REQ-001",
+            "REQ-006"
+          ]
+        },
+        {
+          "id": "project-heading",
+          "title": "项目信息",
+          "content": "展示当前项目名称、阶段、服务范围和团队成员，内容按项目 ID 读取。",
+          "requirementRefs": [
+            "REQ-006",
+            "REQ-009"
+          ]
+        },
+        {
+          "id": "project-navigation",
+          "title": "项目视图导航",
+          "content": "提供看板与素材库页签，选中当前视图。",
+          "interaction": "切换时携带项目 ID，返回看板恢复本项目筛选条件与已保存任务。",
+          "requirementRefs": [
+            "REQ-005",
+            "REQ-006"
+          ]
+        },
+        {
+          "id": "asset-tools",
+          "title": "素材搜索与分类",
+          "content": "搜索项目素材名称，分类为全部/品牌/包装/摄影，默认全部。",
+          "interaction": "搜索与分类取交集，条件按项目保存；无结果提供清除入口。",
+          "requirementRefs": [
+            "REQ-005",
+            "REQ-006"
+          ]
+        },
+        {
+          "id": "asset-grid",
+          "title": "项目素材网格",
+          "content": "主项目 8 份素材，两个配套项目暂为空且不跨用主项目素材，卡片显示封面、名称、格式、版本、更新人、更新时间和收藏状态。",
+          "interaction": "点击封面打开本素材预览；收藏是独立按钮，不同时打开预览；保存失败保持旧状态。",
+          "data": "初始按更新时间降序；图片与预览同源，全部本地离线资源。",
+          "requirementRefs": [
+            "REQ-005",
+            "REQ-007",
+            "REQ-009"
+          ]
+        },
+        {
+          "id": "asset-preview",
+          "title": "素材大图",
+          "content": "按原始比例展示选中素材，限制在弹层可见区域内，不拉伸。",
+          "interaction": "关闭按钮、遮罩或 ESC 关闭并返回原网格位置；图片失败保留名称与重试入口。",
+          "requirementRefs": [
+            "REQ-005"
+          ]
+        },
+        {
+          "id": "asset-metadata",
+          "title": "素材信息",
+          "content": "显示选中素材的名称、格式、版本、更新人和时间，提供收藏操作。",
+          "interaction": "收藏与网格即时同步；失败保持旧值。",
+          "requirementRefs": [
+            "REQ-005",
+            "REQ-007"
+          ]
+        }
+      ]
+    }
+  ]
+}

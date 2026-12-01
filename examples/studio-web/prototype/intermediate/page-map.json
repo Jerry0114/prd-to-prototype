@@ -1,0 +1,177 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "studio-web-demo",
+  "requirementsPath": "requirements.json",
+  "requirementsSha256": "45a48fef58d4d6fa3f55def0df42e7f116b81315fef51223197835b142b2f415",
+  "confirmation": {
+    "status": "confirmed",
+    "confirmedBy": "user",
+    "confirmedAt": "2026-10-24",
+    "evidence": "用户对页面范围确认项答复：「确认这 7 页的范围」。PC 3 页、App 4 页，页内抽屉/弹层范围已明确。"
+  },
+  "pages": [
+    {
+      "id": "overview",
+      "title": "工作总览",
+      "module": "创意项目协作",
+      "kind": "web",
+      "parentPageId": null,
+      "requirementRefs": [
+        "REQ-001",
+        "REQ-003",
+        "REQ-006",
+        "REQ-007",
+        "REQ-008",
+        "REQ-009",
+        "REQ-010"
+      ],
+      "states": [
+        "normal",
+        "empty",
+        "error"
+      ],
+      "implementationStatus": "built",
+      "targetVersion": "demo-v2",
+      "reason": "用户于2026-10-24确认后制作的原创公开案例"
+    },
+    {
+      "id": "project-board",
+      "title": "项目看板",
+      "module": "创意项目协作",
+      "kind": "web",
+      "parentPageId": null,
+      "requirementRefs": [
+        "REQ-002",
+        "REQ-003",
+        "REQ-004",
+        "REQ-006",
+        "REQ-007",
+        "REQ-008",
+        "REQ-009",
+        "REQ-010"
+      ],
+      "states": [
+        "normal",
+        "empty",
+        "error"
+      ],
+      "implementationStatus": "built",
+      "targetVersion": "demo-v2",
+      "reason": "用户于2026-10-24确认后制作的原创公开案例"
+    },
+    {
+      "id": "asset-library",
+      "title": "项目素材库",
+      "module": "创意项目协作",
+      "kind": "web",
+      "parentPageId": null,
+      "requirementRefs": [
+        "REQ-005",
+        "REQ-006",
+        "REQ-007",
+        "REQ-008",
+        "REQ-009",
+        "REQ-010"
+      ],
+      "states": [
+        "normal",
+        "empty",
+        "error"
+      ],
+      "implementationStatus": "built",
+      "targetVersion": "demo-v2",
+      "reason": "用户于2026-10-24确认后制作的原创公开案例"
+    }
+  ],
+  "navigation": [
+    {
+      "id": "studio-web",
+      "type": "folder",
+      "title": "创意项目协作",
+      "children": [
+        {
+          "id": "nav-overview",
+          "type": "page",
+          "title": "工作总览",
+          "pageId": "overview"
+        },
+        {
+          "id": "nav-project-board",
+          "type": "page",
+          "title": "项目看板",
+          "pageId": "project-board"
+        },
+        {
+          "id": "nav-asset-library",
+          "type": "page",
+          "title": "项目素材库",
+          "pageId": "asset-library"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "route-01",
+      "from": "overview",
+      "to": "project-board",
+      "trigger": "点击项目卡或待办；待办同时带任务 ID",
+      "requirementRefs": [
+        "REQ-001",
+        "REQ-003",
+        "REQ-006"
+      ]
+    },
+    {
+      "id": "route-02",
+      "from": "overview",
+      "to": "asset-library",
+      "trigger": "侧栏进入主项目素材库",
+      "requirementRefs": [
+        "REQ-005",
+        "REQ-006"
+      ]
+    },
+    {
+      "id": "route-03",
+      "from": "project-board",
+      "to": "overview",
+      "trigger": "侧栏回到工作总览",
+      "requirementRefs": [
+        "REQ-001",
+        "REQ-006"
+      ]
+    },
+    {
+      "id": "route-04",
+      "from": "project-board",
+      "to": "asset-library",
+      "trigger": "点击素材库并保留项目 ID",
+      "requirementRefs": [
+        "REQ-005",
+        "REQ-006"
+      ]
+    },
+    {
+      "id": "route-05",
+      "from": "asset-library",
+      "to": "project-board",
+      "trigger": "点击项目标题或看板页签",
+      "requirementRefs": [
+        "REQ-005",
+        "REQ-006"
+      ]
+    },
+    {
+      "id": "route-06",
+      "from": "asset-library",
+      "to": "overview",
+      "trigger": "侧栏回到工作总览",
+      "requirementRefs": [
+        "REQ-001",
+        "REQ-006"
+      ]
+    }
+  ],
+  "uncoveredRequirements": []
+}

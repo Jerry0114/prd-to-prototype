@@ -1,0 +1,26 @@
+[
+  {
+    "id": "creek",
+    "method": "built-in-imagegen",
+    "prompt": "Use case: photorealistic-natural. Asset type: original activity photography for a fictional premium Chinese weekend outdoor app. A wide editorial landscape photograph of a jade-green mountain creek winding through mossy rocks in a lush subtropical forest, distant tiny hikers seen from behind on a safe stone trail at the left, soft early summer morning light, deep forest green foliage, clear turquoise water, tranquil sophisticated outdoor magazine photography, honest natural texture, high dynamic range without artificial HDR. Landscape 3:2 composition, usable for both wide and portrait crops, hero subject centered. No words, no labels, no logos, no watermark, no interface, no collage.",
+    "license": "Original AI-generated asset for this fictional open-source example; no real brand or identifiable person."
+  },
+  {
+    "id": "lake",
+    "method": "built-in-imagegen",
+    "prompt": "Use case: photorealistic-natural. Asset type: original activity photography for a fictional premium Chinese weekend outdoor app. A lakeside picnic in gentle golden-hour light, green mountain ridgeline across calm lake, foreground a neutral linen picnic cloth with oranges, a ceramic mug and woven basket on grass, an empty low folding chair, restful warm editorial travel photography, believable scale, restrained cream and forest-green palette. Landscape 3:2 composition, clear subject in middle, usable portrait crop. No words, no logos, no people closeups, no watermark, no interface, no collage.",
+    "license": "Original AI-generated asset for this fictional open-source example; no real brand or identifiable person."
+  },
+  {
+    "id": "craft",
+    "method": "built-in-imagegen",
+    "prompt": "Use case: photorealistic-natural. Asset type: original activity photography for a fictional premium Chinese weekend outdoor app. Close editorial photograph of anonymous hands working with clay at a quiet woodland pottery workshop, rustic oak table with a few unglazed cream ceramic bowls, soft green trees out of focus through a large open window, morning natural light, tactile clay, sage green, terracotta, sophisticated organic lifestyle magazine style. Landscape 3:2 composition, centered hands and bowl usable in portrait crop. No words, no logos, no watermark, no identifiable faces, no interface, no collage.",
+    "license": "Original AI-generated asset for this fictional open-source example; no real brand or identifiable person."
+  },
+  {
+    "id": "coffee",
+    "method": "built-in-imagegen",
+    "prompt": "Use case: product-mockup. Asset type: original project photography for a fictional coffee branding collaboration workspace. Premium editorial still life for an invented coffee brand: sculptural rust-orange and cream coffee bags with simple large abstract dark-green curved geometric marks and no lettering, terracotta espresso cup, few coffee beans, folded warm-white paper, sunlit beige stone tabletop with sharp afternoon architectural shadow, warm minimal art direction, fine paper grain, refined not generic, orange graphite and oat palette. Landscape 3:2 composition with room around objects for cropping. No words at all, no real brand, no watermark, no interface, no collage.",
+    "license": "Original AI-generated asset for this fictional open-source example; no real brand or identifiable person."
+  }
+]

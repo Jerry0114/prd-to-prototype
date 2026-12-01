@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ant Design X 风格 · AI / Agent 工作台完整设计规范（antdx-ai）</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./tokens.css">
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--ax-font-sans);
+      color: var(--ax-text-1);
+      background: var(--ax-bg-canvas);
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .doc-shell { display: grid; grid-template-columns: 256px minmax(0, 1fr); min-height: 100vh; }
+
+    .doc-nav {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: #fff;
+      border-right: 1px solid var(--ax-border);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .back-link { font-size: 12px; color: var(--ax-text-2); text-decoration: none; font-weight: 500; }
+    .back-link:hover { color: var(--ax-primary); }
+    .nav-brand { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+    .nav-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--ax-ai-gradient);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+      box-shadow: 0 4px 12px rgba(91, 106, 240, 0.28);
+    }
+    .nav-title { font-size: 15px; font-weight: 700; line-height: 1.2; }
+    .nav-sub { font-size: 11.5px; color: var(--ax-text-3); font-family: var(--ax-font-mono); margin-top: 2px; }
+    .nav-group-label { font-size: 11px; font-weight: 600; color: var(--ax-text-3); padding: 8px 10px 4px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .nav-list { display: flex; flex-direction: column; gap: 2px; }
+    .nav-list a { display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; border-radius: 6px; color: var(--ax-text-2); text-decoration: none; font-size: 13px; }
+    .nav-list a:hover { background: var(--ax-bg-subtle); color: var(--ax-text-1); }
+    .nav-list a.active { background: var(--ax-primary-soft); color: var(--ax-primary); font-weight: 600; }
+    .nav-count { font-size: 11px; color: var(--ax-text-3); font-family: var(--ax-font-mono); }
+    .nav-meta { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--ax-border); font-size: 12px; color: var(--ax-text-3); line-height: 1.7; }
+
+    .doc-main { padding: 30px 40px 84px; max-width: 1240px; width: 100%; }
+
+    .spec-hero {
+      position: relative;
+      background: linear-gradient(135deg, #ffffff 0%, #f4f7ff 56%, #f0ecff 100%);
+      border: 1px solid #d9e2ff;
+      border-radius: 16px;
+      padding: 32px 34px;
+      margin-bottom: 30px;
+      box-shadow: var(--ax-shadow-sm);
+      overflow: hidden;
+    }
+    .spec-hero::after {
+      content: "";
+      position: absolute;
+      right: -30px;
+      top: -40px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(91, 106, 240, 0.16), transparent 70%);
+      pointer-events: none;
+    }
+    .hero-row { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; flex-wrap: wrap; }
+    .hero-eyebrow { display: inline-flex; padding: 3px 10px; border-radius: 999px; background: #fff; border: 1px solid #c7d6ff; color: var(--ax-ai-accent); font-size: 12px; font-weight: 600; margin-bottom: 10px; }
+    .spec-hero h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.02em; }
+    .spec-hero p { margin: 0; color: var(--ax-text-2); max-width: 740px; }
+    .hero-kpis { position: relative; z-index: 1; margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(91, 106, 240, 0.14); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .hero-kpi { font-size: 12px; color: var(--ax-text-3); }
+    .hero-kpi strong { display: block; font-size: 16px; color: var(--ax-text-1); margin-bottom: 2px; }
+
+    .section { margin-bottom: 36px; scroll-margin-top: 22px; }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--ax-border); }
+    .section-head h2 { margin: 0; font-size: 20px; letter-spacing: -0.015em; }
+    .section-head span { font-size: 12.5px; color: var(--ax-text-3); }
+
+    .swatch-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .swatch { background: #fff; border: 1px solid var(--ax-border); border-radius: 10px; overflow: hidden; cursor: pointer; transition: transform 140ms ease; }
+    .swatch:hover { transform: translateY(-2px); border-color: var(--ax-primary-border); }
+    .swatch-color { height: 48px; border-bottom: 1px solid var(--ax-border-subtle); }
+    .swatch-info { padding: 10px 12px; font-size: 12px; }
+    .swatch-name { font-weight: 600; }
+    .swatch-val { font-family: var(--ax-font-mono); color: var(--ax-text-3); margin-top: 2px; }
+
+    .icon-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+    .icon-tile { background: #fff; border: 1px solid var(--ax-border); border-radius: 9px; padding: 14px 8px 10px; display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; color: var(--ax-text-2); font-size: 11.5px; transition: border-color 140ms, color 140ms, background 140ms; }
+    .icon-tile:hover { border-color: var(--ax-ai-accent); color: var(--ax-ai-accent); background: var(--ax-ai-surface); }
+
+    .comp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .comp-card { background: #fff; border: 1px solid var(--ax-border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--ax-shadow-sm); }
+    .comp-head { padding: 12px 16px; border-bottom: 1px solid var(--ax-border-subtle); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .comp-title { font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+    .comp-en { font-family: var(--ax-font-mono); font-size: 11px; color: var(--ax-text-3); font-weight: 400; }
+    .comp-stage { padding: 18px 16px; background: #fafbfe; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+    .comp-code { display: none; margin: 0; padding: 12px 16px; background: #14171f; color: #e6edf3; font-family: var(--ax-font-mono); font-size: 11.5px; line-height: 1.6; overflow-x: auto; }
+    .comp-code.open { display: block; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    /* 3 AI Page Templates */
+    .mode-switch { display: inline-flex; padding: 4px; background: #fff; border: 1px solid var(--ax-border); border-radius: 10px; gap: 4px; margin-bottom: 14px; }
+    .mode-btn { border: 0; background: transparent; padding: 7px 14px; border-radius: 7px; font-size: 13px; color: var(--ax-text-2); cursor: pointer; }
+    .mode-btn.active { background: var(--ax-primary); color: #fff; font-weight: 600; }
+
+    .ai-stage {
+      background: #fff;
+      border: 1px solid var(--ax-border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      height: 610px;
+      display: grid;
+    }
+    .ai-stage.mode-split { grid-template-columns: 210px minmax(0, 1fr) 320px; }
+    .ai-stage.mode-cold { grid-template-columns: 210px minmax(0, 1fr); }
+    .ai-stage.mode-copilot { grid-template-columns: minmax(0, 1fr) 360px; }
+
+    .ai-convs { background: #fafbfc; border-right: 1px solid var(--ax-border); padding: 14px 10px; display: flex; flex-direction: column; gap: 8px; }
+    .conv-label { font-size: 11px; color: var(--ax-text-3); padding: 6px 8px 2px; }
+    .conv-item { border: 0; background: transparent; text-align: left; padding: 8px 10px; border-radius: 8px; font-size: 13px; color: var(--ax-text-2); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .conv-item:hover { background: #eef1f6; color: var(--ax-text-1); }
+    .conv-item.active { background: var(--ax-primary-soft); color: var(--ax-primary); font-weight: 600; }
+
+    .ai-chat { display: flex; flex-direction: column; background: var(--ax-bg-canvas); min-width: 0; height: 100%; }
+    .ai-chat-head { height: 48px; padding: 0 16px; background: #fff; border-bottom: 1px solid var(--ax-border-subtle); display: flex; align-items: center; justify-content: space-between; font-size: 13px; }
+    .ai-messages { flex: 1; overflow-y: auto; padding: 16px 18px; display: flex; flex-direction: column; gap: 14px; }
+    .ai-sender-wrap { padding: 10px 16px 14px; background: var(--ax-bg-canvas); }
+
+    .ai-artifact { background: #fff; border-left: 1px solid var(--ax-border); display: flex; flex-direction: column; min-width: 0; }
+    .artifact-head { height: 48px; padding: 0 14px; border-bottom: 1px solid var(--ax-border-subtle); display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 600; }
+    .artifact-body { flex: 1; overflow-y: auto; padding: 16px; font-size: 13px; color: var(--ax-text-2); display: flex; flex-direction: column; gap: 12px; }
+    .artifact-card { background: var(--ax-bg-subtle); border: 1px solid var(--ax-border); border-radius: 10px; padding: 14px; }
+    .artifact-card h4 { margin: 0 0 8px; color: var(--ax-text-1); font-size: 14px; }
+    .artifact-card ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+
+    /* Copilot host table */
+    .copilot-host { padding: 20px; background: #fff; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+    .host-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .host-table th, .host-table td { padding: 11px 12px; border-bottom: 1px solid var(--ax-border-subtle); text-align: left; }
+    .host-table th { background: var(--ax-bg-subtle); color: var(--ax-text-2); }
+    .host-table tr:hover td { background: var(--ax-ai-surface); }
+
+    pre.code-block { margin: 0; background: #14171f; color: #e6edf3; padding: 16px 18px; border-radius: 10px; overflow-x: auto; font-family: var(--ax-font-mono); font-size: 12px; line-height: 1.65; }
+    .toast { position: fixed; bottom: 24px; right: 24px; background: #111827; color: #fff; padding: 9px 14px; border-radius: 8px; font-size: 13px; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity 160ms ease, transform 160ms ease; z-index: 120; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 1120px) {
+      .doc-shell { grid-template-columns: 1fr; }
+      .doc-nav { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--ax-border); }
+      .doc-main { padding: 20px; }
+      .hero-kpis, .swatch-grid, .comp-grid { grid-template-columns: 1fr; }
+      .ai-stage, .ai-stage.mode-split, .ai-stage.mode-cold, .ai-stage.mode-copilot { grid-template-columns: 1fr; height: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="doc-shell">
+    <aside class="doc-nav">
+      <div>
+        <a class="back-link" href="../index.html">← 返回规范总览</a>
+        <div class="nav-brand">
+          <span class="nav-badge">AX</span>
+          <div>
+            <div class="nav-title">Ant Design X 风格</div>
+            <div class="nav-sub">preset: antdx-ai</div>
+          </div>
+        </div>
+      </div>
+
+      <input style="height:32px;padding:0 10px;border-radius:6px;border:1px solid var(--ax-border);font-size:13px;" id="comp-search" placeholder="筛选组件（如 Sender / Chain）">
+
+      <div>
+        <div class="nav-group-label">Foundation 基础</div>
+        <nav class="nav-list">
+          <a class="active" href="#foundation-color">AI 唤醒色与语义层 <span class="nav-count">8</span></a>
+          <a href="#foundation-icons">AI 专用线性 SVG 图标 <span class="nav-count">12</span></a>
+        </nav>
+
+        <div class="nav-group-label">官方 RICH 四阶段组件</div>
+        <nav class="nav-list">
+          <a href="#rich-awaken">唤醒 Awaken <span class="nav-count">3</span></a>
+          <a href="#rich-express">表达 Express <span class="nav-count">3</span></a>
+          <a href="#rich-confirm">确认 Confirm <span class="nav-count">3</span></a>
+          <a href="#rich-role">角色与协同 Role <span class="nav-count">4</span></a>
+        </nav>
+
+        <div class="nav-group-label">AI 范式与接入</div>
+        <nav class="nav-list">
+          <a href="#ai-templates">3 套 AI 场景范式 <span class="nav-count">Live</span></a>
+          <a href="#integration">AI 调用与契约文件</a>
+        </nav>
+      </div>
+
+      <div class="nav-meta">
+        对标：Ant Design X（MIT）<br>
+        推荐视口：1440px / 1280px<br>
+        配套：<code>tokens.css</code> · <code>tokens.json</code> · <code>AI_RULES.md</code>
+      </div>
+    </aside>
+
+    <main class="doc-main">
+      <header class="spec-hero">
+        <div class="hero-row">
+          <div>
+            <span class="hero-eyebrow">Official-Aligned Spec · RICH Paradigm (LUI + GUI)</span>
+            <h1>Ant Design X 风格 · AI / Agent 完整规范</h1>
+            <p>
+              严格按 Ant Design X 官方 <strong>RICH 四阶段交互范式</strong>（唤醒 / 表达 / 确认 / 角色与协同）沉淀 16 个 AI 专用组件，涵盖斜杠指令、附件挂载、思考与思维链折叠、工具调用状态、来源引用与右侧 Artifact 分屏。
+            </p>
+          </div>
+          <button class="ax-btn ax-btn-ai" type="button" id="copy-prompt-btn">复制 AI 调用提示词</button>
+        </div>
+        <div class="hero-kpis">
+          <div class="hero-kpi"><strong>RICH 4 阶段</strong>唤醒 / 表达 / 确认 / 协同</div>
+          <div class="hero-kpi"><strong>16 个 AI 专用组件</strong>覆盖对话、工具、引用与画布</div>
+          <div class="hero-kpi"><strong>可打断流式交互</strong>支持斜杠 / 指令与停止生成</div>
+          <div class="hero-kpi"><strong>3 套 AI 产品范式</strong>冷启动 / 分屏 Agent / Copilot</div>
+        </div>
+      </header>
+
+      <!-- Foundation Color -->
+      <section class="section" id="foundation-color">
+        <div class="section-head">
+          <h2>Foundation · AI 唤醒色板与语义层</h2>
+          <span>以 AntD 5 浅色办公面为底，克制叠加蓝紫智能强调</span>
+        </div>
+        <div class="swatch-grid">
+          <div class="swatch" data-token="var(--ax-primary)"><div class="swatch-color" style="background:#1677ff;"></div><div class="swatch-info"><div class="swatch-name">操作主色 Primary</div><div class="swatch-val">--ax-primary · #1677FF</div></div></div>
+          <div class="swatch" data-token="var(--ax-ai-gradient)"><div class="swatch-color" style="background:var(--ax-ai-gradient);"></div><div class="swatch-info"><div class="swatch-name">AI 唤醒渐变 Gradient</div><div class="swatch-val">--ax-ai-gradient</div></div></div>
+          <div class="swatch" data-token="var(--ax-ai-surface)"><div class="swatch-color" style="background:#f4f7ff;"></div><div class="swatch-info"><div class="swatch-name">智能浅底 AI Surface</div><div class="swatch-val">--ax-ai-surface · #F4F7FF</div></div></div>
+          <div class="swatch" data-token="var(--ax-bg-user-bubble)"><div class="swatch-color" style="background:#e6f4ff;"></div><div class="swatch-info"><div class="swatch-name">用户气泡 User Bubble</div><div class="swatch-val">--ax-bg-user-bubble · #E6F4FF</div></div></div>
+        </div>
+      </section>
+
+      <!-- Foundation Icons -->
+      <section class="section" id="foundation-icons">
+        <div class="section-head">
+          <h2>Foundation · AI 交互离线线性 SVG 图标</h2>
+          <span>点击复制 SVG 源码</span>
+        </div>
+        <div class="icon-grid" id="icon-grid"></div>
+      </section>
+
+      <!-- RICH 1: Awaken -->
+      <section class="section" id="rich-awaken">
+        <div class="section-head">
+          <h2>阶段一：唤醒 · Awaken（Welcome / Prompts / Conversations）</h2>
+          <span>消除空白输入焦虑，第一时间展示能力边界</span>
+        </div>
+        <div class="comp-grid">
+          <div class="comp-card" data-comp="welcome prompts 欢迎 提示词 引导">
+            <div class="comp-head">
+              <div class="comp-title">欢迎横幅与提示词引导 <span class="comp-en">Welcome &amp; Prompts</span></div>
+              <div class="row">
+                <button class="ax-btn ax-btn-sm" type="button" onclick="toggleCode(this)">代码</button>
+                <button class="ax-btn ax-btn-sm" type="button" onclick="copyCode(this)">复制</button>
+              </div>
+            </div>
+            <div class="comp-stage">
+              <div class="ax-welcome">
+                <span class="ax-welcome-mark">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>
+                </span>
+                <div>
+                  <strong style="font-size:15px;">你好，我是产品策略协作助手</strong>
+                  <div style="font-size:12.5px;color:var(--ax-text-2);margin-top:2px;">支持检索团队周报、拆解需求边界并自动生成可编辑简报。</div>
+                </div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <button class="ax-prompt-card" type="button" onclick="launchPrompt('帮我梳理 Q4 留存波动原因并输出 3 条改进动作')">
+                  <span class="ax-prompt-title">诊断业务指标</span>
+                  <span class="ax-prompt-desc">联动周报库定位关键流失环节</span>
+                </button>
+                <button class="ax-prompt-card" type="button" onclick="launchPrompt('起草一份会员改版灰度发布检查清单')">
+                  <span class="ax-prompt-title">起草发布清单</span>
+                  <span class="ax-prompt-desc">同步生成右侧 Artifact 文档</span>
+                </button>
+              </div>
+            </div>
+            <pre class="comp-code">&lt;div class="ax-welcome"&gt;...&lt;/div&gt;
+&lt;button class="ax-prompt-card"&gt;
+  &lt;span class="ax-prompt-title"&gt;诊断业务指标&lt;/span&gt;
+  &lt;span class="ax-prompt-desc"&gt;联动周报库定位流失环节&lt;/span&gt;
+&lt;/button&gt;</pre>
+          </div>
+
+          <!-- RICH 2: Express -->
+          <div class="comp-card" id="rich-express" data-comp="sender attachments suggestion 输入框 附件 斜杠指令">
+            <div class="comp-head">
+              <div class="comp-title">输入器、附件与斜杠指令 <span class="comp-en">Sender / Attachments / Suggestion</span></div>
+              <div class="row">
+                <button class="ax-btn ax-btn-sm" type="button" onclick="toggleCode(this)">代码</button>
+                <button class="ax-btn ax-btn-sm" type="button" onclick="copyCode(this)">复制</button>
+              </div>
+            </div>
+            <div class="comp-stage">
+              <div class="ax-attachments">
+                <span class="ax-attach-pill">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1677ff" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+                  Q4_渠道周报.md <span style="color:var(--ax-text-3);">42 KB</span>
+                </span>
+                <span class="ax-attach-pill">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5b6af0" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                  产品知识库（18 篇）
+                </span>
+              </div>
+              <div class="ax-sender">
+                <div class="ax-suggestion-pop" id="demo-suggest">
+                  <button class="ax-suggestion-item" type="button" onclick="applySuggest('/总结周报 提取本周关键数据变化')"><span><strong>/总结周报</strong></span><span style="color:var(--ax-text-3);">汇总要点</span></button>
+                  <button class="ax-suggestion-item" type="button" onclick="applySuggest('/生成检查表 列出上线前必查边界')"><span><strong>/生成检查表</strong></span><span style="color:var(--ax-text-3);">验收清单</span></button>
+                </div>
+                <textarea id="demo-sender" placeholder="输入 / 试试触发快捷指令联想…" style="min-height:36px;"></textarea>
+                <div class="ax-sender-foot">
+                  <div class="row">
+                    <span class="ax-chip ax-chip-ai">深度推理</span>
+                    <button class="ax-btn ax-btn-sm ax-btn-pill" type="button" onclick="document.getElementById('demo-suggest').classList.toggle('open')">/ 指令</button>
+                  </div>
+                  <div class="row">
+                    <button class="ax-btn ax-btn-stop ax-btn-sm ax-btn-pill" type="button" onclick="showToast('已演示：中断当前生成流')">停止</button>
+                    <button class="ax-btn ax-btn-primary ax-btn-sm ax-btn-pill" type="button" onclick="showToast('已演示：发送指令')">发送</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <pre class="comp-code">&lt;div class="ax-sender"&gt;
+  &lt;textarea placeholder="输入 / 触发快捷指令"&gt;&lt;/textarea&gt;
+  &lt;div class="ax-sender-foot"&gt;...&lt;/div&gt;
+&lt;/div&gt;</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- RICH 3 & 4: Confirm & Role -->
+      <section class="section" id="rich-confirm">
+        <div class="section-head">
+          <h2>阶段三 &amp; 四：确认与协同 · Confirm &amp; Role（Think / ThoughtChain / ToolCall / Bubble / Sources）</h2>
+          <span>透明交代思考与工具调用过程，给出可核验来源与操作反馈</span>
+        </div>
+        <div class="comp-grid" id="rich-role">
+          <div class="comp-card" data-comp="think thoughtchain toolcall 思考 思维链 工具调用">
+            <div class="comp-head">
+              <div class="comp-title">思考态、思维链与工具卡 <span class="comp-en">Think / ThoughtChain / ToolCall</span></div>
+              <div class="row">
+                <button class="ax-btn ax-btn-sm" type="button" onclick="toggleCode(this)">代码</button>
+                <button class="ax-btn ax-btn-sm" type="button" onclick="copyCode(this)">复制</button>
+              </div>
+            </div>
+            <div class="comp-stage">
+              <div><span class="ax-think-bar"><i class="ax-pulse"></i> 正在交叉核验 3 份经营周报口径…</span></div>
+              <details class="ax-thought" open>
+                <summary><span>已完成 3 步推理与工具调用 · 耗时 1.9s</span><span style="color:var(--ax-primary);">收起 ▾</span></summary>
+                <div class="ax-thought-steps">
+                  <div class="ax-thought-step"><span class="ax-step-dot">✓</span><span>拆解意图：对比 Q3 与 Q4 新客 7 日留存趋势</span></div>
+                  <div class="ax-thought-step"><span class="ax-step-dot">✓</span><span>调用检索工具并命中 2 份核心指标文档</span></div>
+                </div>
+              </details>
+              <div class="ax-tool-card">
+                <div class="ax-tool-head"><span>工具调用：query_retention_metrics</span><span class="ax-chip" style="color:var(--ax-success);background:var(--ax-success-bg);border-color:var(--ax-success-border);">成功 · 320ms</span></div>
+                <div class="ax-tool-code">{"quarter": "2026-Q4", "channel": "campaign", "metric": "d7_retention"}</div>
+              </div>
+            </div>
+            <pre class="comp-code">&lt;details class="ax-thought" open&gt;
+  &lt;summary&gt;&lt;span&gt;已完成推理 · 1.9s&lt;/span&gt;&lt;/summary&gt;
+  &lt;div class="ax-thought-steps"&gt;...&lt;/div&gt;
+&lt;/details&gt;</pre>
+          </div>
+
+          <div class="comp-card" data-comp="bubble sources actions artifact 气泡 引用 操作">
+            <div class="comp-head">
+              <div class="comp-title">角色气泡、引用角标与操作栏 <span class="comp-en">Bubble / Sources / Actions</span></div>
+              <div class="row">
+                <button class="ax-btn ax-btn-sm" type="button" onclick="toggleCode(this)">代码</button>
+                <button class="ax-btn ax-btn-sm" type="button" onclick="copyCode(this)">复制</button>
+              </div>
+            </div>
+            <div class="comp-stage">
+              <div class="ax-bubble ax-bubble-user" style="align-self:flex-end;">帮我核对新客流失最集中的步骤。</div>
+              <div class="ax-bubble ax-bubble-ai">
+                漏斗数据显示，活动拉新用户有 <strong>38%</strong> 在首次登录的第 3 步资料页流失<span class="ax-cite" onclick="showToast('来源 [1]：2026 Q4 增长复盘周报 · 第 3 节')">1</span>。建议将非必填偏好设置后置到首单完成后<span class="ax-cite" onclick="showToast('来源 [2]：新客引导 A/B 实验结论')">2</span>。
+                <div class="ax-actions">
+                  <button class="ax-btn ax-btn-sm" type="button" onclick="showToast('已复制回答')">复制</button>
+                  <button class="ax-btn ax-btn-sm" type="button" onclick="showToast('已重新生成')">重试</button>
+                  <button class="ax-btn ax-btn-sm" type="button" onclick="showToast('已采纳并写入右侧文档')">写入 Artifact</button>
+                </div>
+              </div>
+            </div>
+            <pre class="comp-code">&lt;div class="ax-bubble ax-bubble-ai"&gt;
+  结论正文&lt;span class="ax-cite"&gt;1&lt;/span&gt;
+  &lt;div class="ax-actions"&gt;...&lt;/div&gt;
+&lt;/div&gt;</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 Live AI Templates -->
+      <section class="section" id="ai-templates">
+        <div class="section-head">
+          <h2>3 套 AI 产品典型页面范式（可切换实景体验）</h2>
+          <span>支持真实输入、输入 / 触发快捷指令、模拟思考生成并实时更新右侧 Artifact</span>
+        </div>
+
+        <div class="mode-switch" role="tablist" aria-label="切换 AI 产品范式">
+          <button class="mode-btn" type="button" data-mode="cold">① 冷启动 Welcome + Prompts</button>
+          <button class="mode-btn active" type="button" data-mode="split">② Agent + Artifact 分屏协同</button>
+          <button class="mode-btn" type="button" data-mode="copilot">③ 业务系统 Copilot 侧边栏</button>
+        </div>
+
+        <div class="ai-stage mode-split" id="ai-stage"></div>
+      </section>
+
+      <section class="section" id="integration">
+        <div class="section-head">
+          <h2>AI 调用与契约文件</h2>
+          <span>配套 tokens.css + tokens.json + AI_RULES.md</span>
+        </div>
+        <pre class="code-block">&lt;!-- 1. 复制 assets/design-systems/antdx-ai/tokens.css 到 prototype/assets/design-tokens.css --&gt;
+&lt;link rel="stylesheet" href="../assets/design-tokens.css"&gt;
+
+&lt;!-- 2. 生成前读取 assets/design-systems/antdx-ai/AI_RULES.md 与 tokens.json --&gt;
+&lt;!-- 3. 在 page-specs/&lt;page-id&gt;.json 登记引用 --&gt;
+"designSystemRefs": ["assets/design-tokens.css (preset: antdx-ai)"]</pre>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const axIcons = [
+      ['sparkles', '<path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>'],
+      ['send', '<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>'],
+      ['stop', '<rect x="6" y="6" width="12" height="12" rx="2"/>'],
+      ['paperclip', '<path d="m21.4 11.1-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/>'],
+      ['terminal', '<path d="m4 17 6-6-6-6M12 19h8"/>'],
+      ['book', '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>'],
+      ['copy', '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>'],
+      ['refresh', '<path d="M3 12a9 9 0 0 1 15.5-6.3L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.3L3 16M3 21v-5h5"/>'],
+      ['thumbs-up', '<path d="M7 10v12M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88z"/>'],
+      ['split', '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/>'],
+      ['link', '<path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.5-1.5"/>'],
+      ['plus', '<path d="M12 5v14M5 12h14"/>']
+    ];
+    document.getElementById('icon-grid').innerHTML = axIcons.map(([name, path]) => {
+      const svg = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`;
+      return `<button class="icon-tile" type="button" data-svg="${svg.replace(/"/g, '&quot;')}">${svg}<span>${name}</span></button>`;
+    }).join('');
+
+    let currentMode = 'split';
+    let messages = [
+      { role: 'user', text: '帮我汇总 Q4 新客首周留存变化，并把改进动作写成一页简报。' },
+      {
+        role: 'ai',
+        thought: ['检索《10–11 月获客与留存周报》', '调用 query_retention_metrics 校验自然流量与活动渠道差异'],
+        text: 'Q4 新客 7 日留存较 Q3 下降 <strong>2.6%</strong>，主要集中在活动拉新渠道的首次任务流失<span class="ax-cite">1</span>。核心建议已同步整理至右侧简报画布：先压缩首次引导至 2 步<span class="ax-cite">2</span>，再补充次日 18:00 站内温和提醒。'
+      }
+    ];
+    let artifactTitle = 'Q4 新客留存改进简报（v1）';
+    let artifactPoints = [
+      '<strong>核心结论</strong>：7 日留存环比 -2.6%，流失集中于首次引导第 3 步。',
+      '<strong>动作一</strong>：合并资料填写与偏好设置，首屏直接展示可体验模板。',
+      '<strong>动作二</strong>：针对未完成首次创建的用户，次日推送轻量恢复卡片。',
+      '<strong>验收指标</strong>：上线 14 天观察活动渠道首日完成率与 7 日留存回升。'
+    ];
+
+    const toastEl = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2100);
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    window.toggleCode = (btn) => btn.closest('.comp-card').querySelector('.comp-code').classList.toggle('open');
+    window.copyCode = async (btn) => {
+      try { await navigator.clipboard.writeText(btn.closest('.comp-card').querySelector('.comp-code').textContent); } catch {}
+      showToast('已复制组件 HTML 代码片段');
+    };
+
+    const demoSender = document.getElementById('demo-sender');
+    const demoSuggest = document.getElementById('demo-suggest');
+    demoSender.addEventListener('input', () => {
+      demoSuggest.classList.toggle('open', demoSender.value.startsWith('/'));
+    });
+    window.applySuggest = (val) => {
+      demoSender.value = val;
+      demoSuggest.classList.remove('open');
+      demoSender.focus();
+    };
+
+    function renderStage() {
+      const stage = document.getElementById('ai-stage');
+      stage.className = `ai-stage mode-${currentMode}`;
+      document.querySelectorAll('.mode-btn').forEach((b) => b.classList.toggle('active', b.dataset.mode === currentMode));
+
+      const sidebarHtml = `
+        <aside class="ai-convs">
+          <button class="ax-btn ax-btn-ai" type="button" style="width:100%;" onclick="setMode('cold')">+ 新建对话</button>
+          <div class="conv-label">今天</div>
+          <button class="conv-item ${currentMode!=='cold'?'active':''}" type="button" onclick="setMode('split')">Q4 渠道留存分析与复盘</button>
+          <button class="conv-item" type="button" onclick="showToast('已切换历史会话')">会员改版 PRD 边界核对</button>
+          <div class="conv-label">近 7 天</div>
+          <button class="conv-item" type="button" onclick="showToast('已切换历史会话')">客服工单高频问题归因</button>
+          <div style="margin-top:auto;padding:10px;border-radius:8px;background:#fff;border:1px solid var(--ax-border);font-size:12px;color:var(--ax-text-2);">
+            已挂载：<strong style="color:var(--ax-text-1);">产品周报库 (18 篇)</strong>
+          </div>
+        </aside>
+      `;
+
+      const senderHtml = `
+        <div class="ai-sender-wrap">
+          <div class="ax-sender">
+            <div class="ax-suggestion-pop" id="stage-suggest">
+              <button class="ax-suggestion-item" type="button" onclick="sendStageMessage('按优先级拆分 3 个可执行迭代动作')"><span><strong>/拆分动作</strong></span><span style="color:var(--ax-text-3);">生成任务表</span></button>
+              <button class="ax-suggestion-item" type="button" onclick="sendStageMessage('补充上线前必须验证的异常兜底清单')"><span><strong>/异常检查</strong></span><span style="color:var(--ax-text-3);">边界审查</span></button>
+            </div>
+            <textarea id="stage-input" placeholder="输入指令或键入 / 呼出快捷命令，按 Enter 发送"></textarea>
+            <div class="ax-sender-foot">
+              <div class="row">
+                <span class="ax-chip ax-chip-ai">深度推理：开</span>
+                <button class="ax-btn ax-btn-sm ax-btn-pill" type="button" onclick="document.getElementById('stage-suggest').classList.toggle('open')">/ 指令</button>
+              </div>
+              <button class="ax-btn ax-btn-primary ax-btn-sm ax-btn-pill" type="button" id="stage-send-btn">发送 ↵</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      if (currentMode === 'cold') {
+        stage.innerHTML = `
+          ${sidebarHtml}
+          <section class="ai-chat">
+            <div class="ai-chat-head"><strong>新对话 · 冷启动引导态</strong><span class="ax-chip">Welcome + Prompts</span></div>
+            <div class="ai-messages" style="justify-content:center;align-items:center;">
+              <div style="max-width:560px;width:100%;display:flex;flex-direction:column;gap:14px;">
+                <div class="ax-welcome">
+                  <span class="ax-welcome-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span>
+                  <div>
+                    <strong style="font-size:16px;">你好，今天想一起推进哪项工作？</strong>
+                    <div style="font-size:12.5px;color:var(--ax-text-2);margin-top:2px;">点击下方任意场景卡片直接进入分屏协同，或在底部自由输入指令。</div>
+                  </div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                  <button class="ax-prompt-card" type="button" onclick="launchPrompt('整理一版灰度发布检查清单并标明回滚条件')"><span class="ax-prompt-title">灰度发布检查清单</span><span class="ax-prompt-desc">生成可勾选验收项与回滚条件</span></button>
+                  <button class="ax-prompt-card" type="button" onclick="launchPrompt('对比两套权限模型方案并输出决策矩阵')"><span class="ax-prompt-title">技术方案对比评估</span><span class="ax-prompt-desc">从成本、扩展性与风险横向对比</span></button>
+                  <button class="ax-prompt-card" type="button" onclick="launchPrompt('把这份用户访谈记录提炼成 4 条核心需求')"><span class="ax-prompt-title">提炼访谈需求</span><span class="ax-prompt-desc">区分真实事实、推断与待确认项</span></button>
+                  <button class="ax-prompt-card" type="button" onclick="launchPrompt('为新会员体系生成复盘指标看板结构')"><span class="ax-prompt-title">设计复盘指标结构</span><span class="ax-prompt-desc">输出北极星指标与拆分维度</span></button>
+                </div>
+              </div>
+            </div>
+            ${senderHtml}
+          </section>
+        `;
+      } else if (currentMode === 'split') {
+        stage.innerHTML = `
+          ${sidebarHtml}
+          <section class="ai-chat">
+            <div class="ai-chat-head">
+              <div class="row"><strong>Q4 渠道留存分析与复盘</strong><span class="ax-chip ax-chip-ai">LUI + Artifact</span></div>
+              <span style="font-size:12px;color:var(--ax-text-3);">上下文 ${messages.length} 条</span>
+            </div>
+            <div class="ai-messages" id="stage-messages">${renderMessagesHtml()}</div>
+            ${senderHtml}
+          </section>
+          <aside class="ai-artifact">
+            <div class="artifact-head">
+              <span>Artifact · 协同画布</span>
+              <button class="ax-btn ax-btn-sm" type="button" onclick="showToast('已复制 Artifact 全文')">复制</button>
+            </div>
+            <div class="artifact-body" id="stage-artifact">
+              <div class="artifact-card">
+                <h4>${artifactTitle}</h4>
+                <ul>${artifactPoints.map((p) => `<li>${p}</li>`).join('')}</ul>
+              </div>
+              <div style="font-size:12px;color:var(--ax-text-3);line-height:1.7;">
+                参考来源：<br>[1] 2026 Q4 增长复盘周报 · 第 3 节<br>[2] 新客引导漏斗实验数据表
+              </div>
+            </div>
+          </aside>
+        `;
+      } else {
+        stage.innerHTML = `
+          <div class="copilot-host">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div><strong style="font-size:16px;">业务主工作区 · 渠道转化明细</strong><div style="font-size:12px;color:var(--ax-text-3);">点击任意行“AI 诊断”即可联动右侧嵌入式 Copilot</div></div>
+              <span class="ax-chip">70% 业务面 + 30% Copilot</span>
+            </div>
+            <table class="host-table">
+              <thead><tr><th>渠道名称</th><th>新增用户</th><th>7 日留存</th><th>环比</th><th>操作</th></tr></thead>
+              <tbody>
+                <tr><td><strong>内容社区裂变</strong></td><td>12,480</td><td>41.2%</td><td style="color:var(--ax-success);">+3.1%</td><td><button class="ax-btn ax-btn-sm" type="button" onclick="sendStageMessage('分析「内容社区裂变」留存提升 3.1% 的可复用原因')">AI 诊断</button></td></tr>
+                <tr><td><strong>限时活动拉新</strong></td><td>18,920</td><td>28.4%</td><td style="color:var(--ax-error);">-4.2%</td><td><button class="ax-btn ax-btn-sm" type="button" onclick="sendStageMessage('排查「限时活动拉新」7日留存下降 4.2% 的流失节点')">AI 诊断</button></td></tr>
+                <tr><td><strong>自然搜索注册</strong></td><td>8,610</td><td>46.8%</td><td style="color:var(--ax-success);">+0.8%</td><td><button class="ax-btn ax-btn-sm" type="button" onclick="sendStageMessage('评估「自然搜索注册」渠道的付费转化潜力')">AI 诊断</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <section class="ai-chat" style="border-left:1px solid var(--ax-border);">
+            <div class="ai-chat-head"><div class="row"><strong>嵌入式 Copilot 助手</strong><span class="ax-chip ax-chip-ai">已绑定当前表</span></div></div>
+            <div class="ai-messages" id="stage-messages">${renderMessagesHtml()}</div>
+            ${senderHtml}
+          </section>
+        `;
+      }
+
+      const input = document.getElementById('stage-input');
+      const sendBtn = document.getElementById('stage-send-btn');
+      if (input && sendBtn) {
+        input.addEventListener('input', () => {
+          const pop = document.getElementById('stage-suggest');
+          if (pop) pop.classList.toggle('open', input.value.startsWith('/'));
+        });
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendStageMessage(input.value); }
+        });
+        sendBtn.addEventListener('click', () => sendStageMessage(input.value));
+      }
+      const msgBox = document.getElementById('stage-messages');
+      if (msgBox) msgBox.scrollTop = msgBox.scrollHeight;
+    }
+
+    function renderMessagesHtml() {
+      return messages.map((m) => {
+        if (m.role === 'user') return `<div class="ax-bubble ax-bubble-user">${escapeHtml(m.text)}</div>`;
+        return `
+          <div class="ax-bubble ax-bubble-ai" style="display:flex;flex-direction:column;gap:8px;">
+            <details class="ax-thought">
+              <summary><span>已完成推理与知识库核验 · 1.4s</span><span style="color:var(--ax-primary);">展开 ▾</span></summary>
+              <div class="ax-thought-steps">
+                ${(m.thought || []).map((st) => `<div class="ax-thought-step"><span class="ax-step-dot">✓</span><span>${escapeHtml(st)}</span></div>`).join('')}
+              </div>
+            </details>
+            <div>${m.text}</div>
+            <div class="ax-actions">
+              <button class="ax-btn ax-btn-sm" type="button" onclick="showToast('已复制回复内容')">复制</button>
+              <button class="ax-btn ax-btn-sm" type="button" onclick="showToast('已反馈：回答有帮助')">有帮助</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.setMode = (m) => { currentMode = m; renderStage(); };
+
+    window.sendStageMessage = (raw) => {
+      const text = String(raw || '').trim();
+      if (!text) return;
+      if (currentMode === 'cold') currentMode = 'split';
+      messages.push({ role: 'user', text });
+      messages.push({
+        role: 'ai',
+        thought: ['识别当前任务目标并抽取约束口径', '检索关联业务数据并同步刷新右侧 Artifact 草稿'],
+        text: `已按你的指令处理“<strong>${escapeHtml(text)}</strong>”，结论摘要与可执行清单已更新至右侧 Artifact 画布<span class="ax-cite">1</span>，可继续追问细化指标。`
+      });
+      artifactTitle = '最新协同产物草稿';
+      artifactPoints = [
+        `<strong>指令主题</strong>：${escapeHtml(text)}`,
+        '<strong>核心结论</strong>：已按目标、执行步骤与异常回滚三层结构整理。',
+        '<strong>下一步</strong>：可直接复制 Markdown 或继续在左侧追问补充细节。'
+      ];
+      renderStage();
+    };
+
+    window.launchPrompt = (promptText) => {
+      document.getElementById('ai-templates').scrollIntoView({ behavior: 'smooth' });
+      sendStageMessage(promptText);
+    };
+
+    document.querySelectorAll('.mode-btn').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
+    document.getElementById('comp-search').addEventListener('input', (e) => {
+      const kw = e.target.value.trim().toLowerCase();
+      document.querySelectorAll('.comp-card').forEach((c) => {
+        const hay = (c.dataset.comp + ' ' + c.querySelector('.comp-title').textContent).toLowerCase();
+        c.style.display = !kw || hay.includes(kw) ? '' : 'none';
+      });
+    });
+    document.querySelectorAll('[data-token]').forEach((el) => el.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(el.dataset.token); } catch {}
+      showToast(`已复制 Token：${el.dataset.token}`);
+    }));
+    document.querySelectorAll('.icon-tile').forEach((el) => el.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(el.dataset.svg); } catch {}
+      showToast(`已复制 SVG 图标：${el.textContent.trim()}`);
+    }));
+    document.getElementById('copy-prompt-btn').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText('使用内置设计规范 antdx-ai（assets/design-systems/antdx-ai/spec.html 与 AI_RULES.md）制作 AI 对话与 Agent 协同工作台原型。'); } catch {}
+      showToast('已复制 AI 调用提示词');
+    });
+    document.querySelectorAll('.nav-list a').forEach((a) => a.addEventListener('click', () => {
+      document.querySelectorAll('.nav-list a').forEach((n) => n.classList.remove('active'));
+      a.classList.add('active');
+    }));
+
+    renderStage();
+  </script>
+</body>
+</html>

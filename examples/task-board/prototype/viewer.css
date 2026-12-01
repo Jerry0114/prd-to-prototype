@@ -172,6 +172,15 @@ kbd { padding: 2px 5px; border: 1px solid var(--line); border-radius: 4px; backg
 .state-summary:first-child, .delivery-row:first-child, .acceptance-row:first-child { padding-top: 0; }
 .state-summary > div, .delivery-row > div { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .state-summary strong, .delivery-row strong, .acceptance-row > strong, .transition-row > strong { font-size: 12px; font-weight: 600; }
+.state-summary strong { display: inline-flex; align-items: center; gap: 6px; }
+.state-dot { width: 6px; height: 6px; border-radius: 50%; background: #818a9e; flex: none; }
+.state-tone-loading .state-dot { background: var(--brand); }
+.state-tone-empty .state-dot { background: #74809b; }
+.state-tone-error .state-dot { background: #c43e4d; }
+.state-tone-forbidden .state-dot { background: #b07314; }
+.state-tone-expired .state-dot { background: #8d95a8; }
+.state-tone-normal .state-dot { background: var(--green); }
+.state-summary.is-inapplicable .state-dot { background: #c4cad8; }
 .state-summary em, .delivery-row em { flex: none; font-size: 10px; padding: 2px 6px; border-radius: 4px; color: var(--green); background: #edf7f1; font-style: normal; }
 .state-summary.is-inapplicable em { color: var(--muted); background: var(--panel-2); }
 .state-summary p, .delivery-row p, .transition-row p { margin: 6px 0 0; color: var(--muted); font-size: 12px; line-height: 1.75; overflow-wrap: anywhere; }
@@ -205,6 +214,8 @@ kbd { padding: 2px 5px; border: 1px solid var(--line); border-radius: 4px; backg
 .page-info-content .page-info-group > summary { min-height: 40px; padding: 9px 0; color: var(--muted); font-size: 12px; font-weight: 500; }
 .page-info-content .page-info-group[open] > summary { color: var(--text); font-weight: 600; }
 .page-info-content .page-info-content { padding: 6px 0 4px; }
+.page-info-group.is-secondary > summary { min-height: 44px; padding: 10px 0; color: var(--muted); font-size: 12px; font-weight: 500; }
+.page-info-group.is-secondary[open] > summary { color: var(--text); font-weight: 600; }
 .page-info-content .state-summary, .page-info-content .transition-row, .page-info-content .delivery-row, .page-info-content .acceptance-row { padding-top: 12px; padding-bottom: 12px; }
 .page-info-content .state-summary:first-child, .page-info-content .delivery-row:first-child, .page-info-content .acceptance-row:first-child { padding-top: 0; }
 .info-count { color: var(--muted); font-size: 10px; font-weight: 500; }
@@ -222,7 +233,10 @@ kbd { padding: 2px 5px; border: 1px solid var(--line); border-radius: 4px; backg
 .page-documents .handoff-docs { gap: 4px; }
 .page-documents .handoff-docs a { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border: 0; padding: 8px 0; border-radius: 0; }
 .annotation-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--line); }
-.annotation-count { font-size: 11px; color: var(--muted); font-style: normal; }
+.annotation-head-left { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.annotation-count { font-size: 11px; color: var(--muted); font-style: normal; white-space: nowrap; }
+.annotation-expand-all { border: 0; padding: 2px 6px; border-radius: 4px; background: transparent; color: var(--brand); font-size: 11px; font-weight: 500; white-space: nowrap; }
+.annotation-expand-all:hover { background: var(--brand-soft); }
 .annotation-controls { display: flex; align-items: center; gap: 14px; }
 .annotation-add-button { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 56px; height: 28px; padding: 0 8px; border: 0; border-radius: 5px; color: var(--brand); background: var(--brand-soft); }
 .annotation-add-button:hover, .annotation-add-button.is-active { color: #fff; background: var(--brand); }
@@ -235,7 +249,7 @@ kbd { padding: 2px 5px; border: 1px solid var(--line); border-radius: 4px; backg
 .marker-toggle input:checked + i::after { transform: translateX(10px); }
 .marker-toggle input:focus-visible + i { outline: 2px solid var(--brand); outline-offset: 3px; }
 .annotation-list { margin-top: 0; }
-.annotation-item { display: grid; grid-template-columns: 23px minmax(0, 1fr); gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--line); cursor: pointer; text-align: left; }
+.annotation-item { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--line); cursor: pointer; text-align: left; }
 .annotation-item.is-active { background: transparent; }
 .annotation-item.is-active .annotation-title-row strong { color: var(--brand); }
 .annotation-number { display: grid; place-items: center; width: 22px; height: 22px; margin-top: 3px; border-radius: 50%; background: var(--brand-soft); color: var(--brand); font-size: 11px; font-weight: 600; }
@@ -248,16 +262,23 @@ kbd { padding: 2px 5px; border: 1px solid var(--line); border-radius: 4px; backg
 .annotation-chevron { flex: none; width: 14px; height: 14px; margin-top: 4px; fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transform: rotate(-90deg); transition: transform .15s ease; }
 .annotation-disclosure[aria-expanded="true"] .annotation-chevron { transform: rotate(0); }
 .annotation-item-actions { display: inline-flex; align-items: center; gap: 3px; flex: none; }
-.annotation-item-actions button { width: 22px; height: 24px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 4px; color: var(--muted); background: transparent; font-size: 16px; }
+.annotation-item-actions button { width: 22px; height: 24px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 4px; color: var(--muted); background: transparent; font-size: 16px; opacity: .45; transition: opacity .15s ease, background-color .16s ease, color .16s ease; }
+.annotation-item:hover .annotation-item-actions button, .annotation-item.is-active .annotation-item-actions button, .annotation-item:focus-within .annotation-item-actions button { opacity: 1; }
+@media (hover: none) { .annotation-item-actions button { opacity: 1; } }
 .annotation-item-actions button:hover { color: var(--brand); background: var(--brand-soft); }
 .annotation-item-actions button[data-marker-action="delete"]:hover { color: #b13645; background: #fdefef; }
 .annotation-source { font-size: 9px; border-radius: 3px; padding: 2px 4px; color: var(--muted); background: #ebedf3; font-style: normal; white-space: nowrap; }
 .annotation-source.is-manual { color: #675019; background: #faf0d9; }
 .annotation-source.is-modified { color: var(--brand); background: var(--brand-soft); }
-.annotation-description { display: flex; flex-direction: column; gap: 14px; margin-top: 12px; padding: 0 0 2px 12px; border-left: 2px solid var(--brand-soft); color: var(--text); font-size: 12px; line-height: 1.75; overflow-wrap: anywhere; }
+.annotation-description { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; margin-left: -22px; padding: 2px 0 2px 14px; border-left: 2px solid var(--brand-soft); color: var(--text); font-size: 12px; line-height: 1.75; overflow-wrap: anywhere; }
 .annotation-section, .annotation-prose { display: block; }
 .annotation-section-heading { display: block; margin-bottom: 4px; color: var(--muted); font-size: 11px; font-weight: 600; line-height: 20px; }
-.annotation-section-body, .annotation-prose { white-space: pre-wrap; }
+.annotation-section-body { display: flex; flex-direction: column; gap: 5px; }
+.annotation-body-lines, .annotation-prose { display: block; white-space: pre-wrap; }
+.annotation-bullet-list { display: flex; flex-direction: column; gap: 5px; }
+.annotation-bullet-item { display: block; position: relative; padding-left: 11px; }
+.annotation-bullet-item::before { content: ""; position: absolute; left: 1px; top: 8px; width: 4px; height: 4px; border-radius: 50%; background: #9aa3b8; }
+.annotation-lead { font-weight: 600; color: var(--text); }
 .annotation-editor { grid-template-columns: 22px minmax(0, 1fr); cursor: default; }
 .annotation-edit-form { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
 .annotation-edit-form label { display: flex; flex-direction: column; gap: 7px; font-size: 11px; color: var(--muted); }
@@ -367,7 +388,8 @@ kbd { padding: 2px 5px; border: 1px solid var(--line); border-radius: 4px; backg
   .preview-actions > button:not(.icon-button) { font-size: 11px; padding: 0 7px; }
   .is-mobile-preview .preview-viewport { padding: 12px 0; }
   .annotation-item-actions button { width: 30px; height: 32px; }
-  .handoff-panel > .page-info-group > summary { min-height: 60px; }
+  .handoff-panel > .page-info-group:not(.is-secondary) > summary { min-height: 60px; }
+  .handoff-panel > .page-info-group.is-secondary > summary { min-height: 46px; }
   .handoff-tabs button { height: 44px; }
   .nav-item { min-height: 42px; }
   .annotation-add-button { height: 34px; }

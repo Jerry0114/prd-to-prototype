@@ -1,0 +1,322 @@
+{
+  "pages": [
+    {
+      "pageId": "discover",
+      "modules": [
+        {
+          "id": "app-brand",
+          "title": "品牌与问候",
+          "content": "展示拾野品牌与周末短句，不请求实时定位或天气。",
+          "requirementRefs": [
+            "REQ-001",
+            "REQ-009"
+          ]
+        },
+        {
+          "id": "discover-search",
+          "title": "体验搜索",
+          "content": "输入体验标题关键词，空值表示全部。",
+          "interaction": "输入后即时更新体验列表，保留当前分类；返回恢复条件与滚动。",
+          "requirementRefs": [
+            "REQ-001",
+            "REQ-006"
+          ]
+        },
+        {
+          "id": "featured-experience",
+          "title": "周末推荐",
+          "content": "固定推荐溪谷徒步，展示大图、栏目标签、主题短句和入口。",
+          "interaction": "整张卡片进入溪谷徒步详情，图片与文字分层。",
+          "data": "固定 1 项，无自动轮播。",
+          "requirementRefs": [
+            "REQ-001",
+            "REQ-002"
+          ]
+        },
+        {
+          "id": "experience-categories",
+          "title": "活动分类",
+          "content": "分类为全部/徒步/露营/手作；默认全部，当前项高亮。",
+          "interaction": "点击后与关键词取交集，结果区更新；推荐位保持。",
+          "requirementRefs": [
+            "REQ-001"
+          ]
+        },
+        {
+          "id": "experience-list",
+          "title": "体验列表",
+          "content": "初始化 6 项体验，卡片含本地场景图、名称、时长、难度、单价和收藏。",
+          "interaction": "卡片进入自己的活动详情，收藏独立操作且跨页同步；无结果可清除条件，保存失败保持原值。",
+          "data": "图像为 3 张原创场景照片的构图复用，不代表真实活动。",
+          "requirementRefs": [
+            "REQ-001",
+            "REQ-007",
+            "REQ-009"
+          ]
+        },
+        {
+          "id": "bottom-navigation",
+          "title": "底部导航",
+          "content": "固定发现与行程双入口，当前页面高亮。",
+          "interaction": "切换页面保留搜索筛选、收藏和预约。",
+          "requirementRefs": [
+            "REQ-006"
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "experience-detail",
+      "modules": [
+        {
+          "id": "experience-gallery",
+          "title": "活动图片与顶部操作",
+          "content": "3 个手动取景构图，原图为本活动原创场景照片；展示图片计数、返回和收藏。",
+          "interaction": "不自动轮播，点击切换图片构图；返回恢复发现页条件与位置，收藏与列表同步。",
+          "requirementRefs": [
+            "REQ-002",
+            "REQ-006"
+          ]
+        },
+        {
+          "id": "experience-summary",
+          "title": "活动摘要",
+          "content": "按 ID 展示活动标题、短说明、单价、时长、活动范围与难度；与发现卡片同源。",
+          "requirementRefs": [
+            "REQ-002"
+          ]
+        },
+        {
+          "id": "experience-intro",
+          "title": "活动介绍",
+          "content": "展示该活动的独立内容，说明活动体验与适用节奏。",
+          "requirementRefs": [
+            "REQ-002"
+          ]
+        },
+        {
+          "id": "experience-itinerary",
+          "title": "行程安排",
+          "content": "以时间线展示集合、活动、休息与返程，各活动使用自己的时间与内容。",
+          "requirementRefs": [
+            "REQ-002"
+          ]
+        },
+        {
+          "id": "experience-inclusions",
+          "title": "费用包含",
+          "content": "展示组织领队、公共装备/手作工具及基础保险等虚构方案内容，单价为每人费用。",
+          "requirementRefs": [
+            "REQ-002"
+          ]
+        },
+        {
+          "id": "experience-equipment",
+          "title": "装备建议",
+          "content": "展示该活动独立装备清单，按准备需求逐项阅读。",
+          "requirementRefs": [
+            "REQ-002"
+          ]
+        },
+        {
+          "id": "experience-notice",
+          "title": "预约与出行须知",
+          "content": "展示虚构集合点、自身情况评估、领队安排与天气调整提醒；不提供真实地图或对真实活动的承诺。",
+          "requirementRefs": [
+            "REQ-002",
+            "REQ-009"
+          ]
+        },
+        {
+          "id": "reserve-actions",
+          "title": "预约操作栏",
+          "content": "底部固定单价和预约入口；所有场次满额时显示暂无可约场次并禁用。",
+          "interaction": "有名额进入当前活动预约表单；无有效活动 ID 不提供预约。",
+          "requirementRefs": [
+            "REQ-002",
+            "REQ-008"
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "booking",
+      "modules": [
+        {
+          "id": "booking-header",
+          "title": "预约页头部",
+          "content": "显示确认预约与返回按钮。",
+          "interaction": "返回当前活动详情；保留场次和人数。",
+          "requirementRefs": [
+            "REQ-006"
+          ]
+        },
+        {
+          "id": "booking-summary",
+          "title": "预约活动摘要",
+          "content": "展示当前活动缩略图、标题、时长、难度与每人单价。",
+          "requirementRefs": [
+            "REQ-003"
+          ]
+        },
+        {
+          "id": "booking-slots",
+          "title": "场次选择",
+          "content": "默认第一个有名额场次，日期卡展示星期、日期、时间和剩余量；满额项禁用。",
+          "interaction": "切换后保留人数，若超过剩余量则降低至上限并提示。",
+          "data": "主活动日期 2026-05-16/17/23，初始剩余 6/2/0；本地演示日期不随系统时间失效。",
+          "requirementRefs": [
+            "REQ-003",
+            "REQ-007"
+          ]
+        },
+        {
+          "id": "booking-people",
+          "title": "出行人数",
+          "content": "展示人数与加减按钮，默认 1 人，最多 4 人并受剩余名额约束。",
+          "interaction": "边界按钮禁用；变化后明细和底部金额即时同步。",
+          "requirementRefs": [
+            "REQ-003"
+          ]
+        },
+        {
+          "id": "booking-prices",
+          "title": "费用明细",
+          "content": "显示每人价格、人数、其他费用 0 与合计，无隐藏费用。",
+          "interaction": "随场次人数实时计算；单价 168 元时两人为 336 元。",
+          "data": "以整数元计算；总额为单价乘人数，不存在支付结果。",
+          "requirementRefs": [
+            "REQ-003"
+          ]
+        },
+        {
+          "id": "booking-agreement",
+          "title": "预约须知与确认",
+          "content": "提供须知摘要、未预勾选的同意框及完整须知入口。",
+          "interaction": "缺少同意时就地提示；打开须知后不自动勾选。",
+          "requirementRefs": [
+            "REQ-004",
+            "REQ-009"
+          ]
+        },
+        {
+          "id": "notice-detail",
+          "title": "完整预约须知",
+          "content": "说明出行准备、取消方式与天气调整；信息为虚构产品方案，不代表真实服务。",
+          "interaction": "关闭返回表单，保留已选日期人数与勾选。",
+          "requirementRefs": [
+            "REQ-004",
+            "REQ-009"
+          ]
+        },
+        {
+          "id": "booking-actions",
+          "title": "提交预约",
+          "content": "底部展示人数总额与提交预约按钮；无场次或提交中禁用。",
+          "interaction": "校验须知与名额；350ms 本地处理期间防重复。成功原子扣名额并写唯一预约，再进入行程；失败不扣名额、不跳转且保留输入。",
+          "requirementRefs": [
+            "REQ-003",
+            "REQ-004",
+            "REQ-007",
+            "REQ-008"
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "trips",
+      "modules": [
+        {
+          "id": "trips-heading",
+          "title": "行程页头部",
+          "content": "展示我的小小出走与短说明。",
+          "requirementRefs": [
+            "REQ-005"
+          ]
+        },
+        {
+          "id": "trip-filters",
+          "title": "行程筛选",
+          "content": "固定全部/待出发/已取消；待出发对应 reserved。",
+          "interaction": "点击筛选列表并保存；无结果保留筛选与去发现入口。",
+          "requirementRefs": [
+            "REQ-005"
+          ]
+        },
+        {
+          "id": "booking-success",
+          "title": "预约成功反馈",
+          "content": "从成功提交进入时定位新记录并展示一次确认反馈。",
+          "interaction": "同一会话刷新不重复显示；不声称已支付或已发送消息。",
+          "requirementRefs": [
+            "REQ-004"
+          ]
+        },
+        {
+          "id": "trip-list",
+          "title": "预约行程列表",
+          "content": "按创建时间降序，卡片展示活动图、日期、人数、金额、状态和编号；初始化一条湖畔预约。",
+          "interaction": "查看行程打开对应详情；搜索状态无记录可去发现。",
+          "requirementRefs": [
+            "REQ-005",
+            "REQ-007"
+          ]
+        },
+        {
+          "id": "bottom-navigation",
+          "title": "底部导航",
+          "content": "发现与行程双入口，当前为行程。",
+          "interaction": "回发现恢复原搜索、分类和滚动。",
+          "requirementRefs": [
+            "REQ-006"
+          ]
+        },
+        {
+          "id": "trip-information",
+          "title": "预约信息",
+          "content": "展示预约状态、活动、日期、集合时间、人数、金额和唯一编号。",
+          "interaction": "不存在的预约显示回到行程入口，不回退展示错误对象。",
+          "requirementRefs": [
+            "REQ-005"
+          ]
+        },
+        {
+          "id": "trip-meeting",
+          "title": "集合安排",
+          "content": "展示本活动虚构集合点和提前到达提醒，不含真实地点坐标或联系人。",
+          "requirementRefs": [
+            "REQ-005"
+          ]
+        },
+        {
+          "id": "trip-equipment",
+          "title": "行程装备清单",
+          "content": "按活动读取独立准备清单，方便出发前核对。",
+          "requirementRefs": [
+            "REQ-005"
+          ]
+        },
+        {
+          "id": "trip-cancel",
+          "title": "取消预约入口",
+          "content": "仅已预约记录显示取消按钮，已取消保留记录且无再次取消入口。",
+          "interaction": "点击打开二次确认，不直接取消。",
+          "requirementRefs": [
+            "REQ-005"
+          ]
+        },
+        {
+          "id": "cancel-confirm",
+          "title": "取消确认",
+          "content": "说明活动、日期、人数与取消结果，提供保留预约和确定取消。",
+          "interaction": "保留关闭不修改；确定后一次性更新为 cancelled 并归还同场次人数，重复操作不重复归还；保存失败保持旧状态。",
+          "requirementRefs": [
+            "REQ-005",
+            "REQ-007",
+            "REQ-008"
+          ]
+        }
+      ]
+    }
+  ]
+}

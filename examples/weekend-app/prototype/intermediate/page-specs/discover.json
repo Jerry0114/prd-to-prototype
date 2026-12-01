@@ -1,0 +1,634 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "weekend-app-demo",
+  "pageId": "discover",
+  "title": "发现",
+  "purpose": "面向想在周末走进自然的用户，以有吸引力的场景图与清楚的活动信息帮助选择体验，作为 App 首屏和录屏起点。",
+  "requirementRefs": [
+    "REQ-001",
+    "REQ-006",
+    "REQ-007",
+    "REQ-008",
+    "REQ-009",
+    "REQ-010"
+  ],
+  "viewport": {
+    "kind": "mobile",
+    "width": 390,
+    "height": 844
+  },
+  "informationPriority": [
+    "品牌与问候",
+    "体验搜索",
+    "周末推荐",
+    "活动分类",
+    "体验列表",
+    "底部导航"
+  ],
+  "sections": [
+    {
+      "id": "app-brand",
+      "title": "品牌与问候",
+      "component": "section",
+      "contentRule": "展示拾野品牌与周末短句，不请求实时定位或天气。"
+    },
+    {
+      "id": "discover-search",
+      "title": "体验搜索",
+      "component": "section",
+      "contentRule": "输入体验标题关键词，空值表示全部。"
+    },
+    {
+      "id": "featured-experience",
+      "title": "周末推荐",
+      "component": "section",
+      "contentRule": "固定推荐溪谷徒步，展示大图、栏目标签、主题短句和入口。"
+    },
+    {
+      "id": "experience-categories",
+      "title": "活动分类",
+      "component": "section",
+      "contentRule": "分类为全部/徒步/露营/手作；默认全部，当前项高亮。"
+    },
+    {
+      "id": "experience-list",
+      "title": "体验列表",
+      "component": "section",
+      "contentRule": "初始化 6 项体验，卡片含本地场景图、名称、时长、难度、单价和收藏。"
+    },
+    {
+      "id": "bottom-navigation",
+      "title": "底部导航",
+      "component": "section",
+      "contentRule": "固定发现与行程双入口，当前页面高亮。"
+    }
+  ],
+  "fields": [
+    {
+      "id": "discover-keyword",
+      "label": "搜索体验",
+      "dataRule": "按标题包含匹配，默认空。",
+      "controlType": "text",
+      "requirementRefs": [
+        "REQ-001"
+      ],
+      "moduleId": "discover-search"
+    },
+    {
+      "id": "category",
+      "label": "活动分类",
+      "dataRule": "固定四项，默认全部。",
+      "controlType": "select",
+      "requirementRefs": [
+        "REQ-001"
+      ],
+      "options": [
+        {
+          "value": "全部",
+          "label": "全部"
+        },
+        {
+          "value": "徒步",
+          "label": "徒步"
+        },
+        {
+          "value": "露营",
+          "label": "露营"
+        },
+        {
+          "value": "手作",
+          "label": "手作"
+        }
+      ],
+      "moduleId": "experience-categories"
+    }
+  ],
+  "actions": [
+    {
+      "id": "search-experience",
+      "label": "搜索体验",
+      "trigger": "点击搜索体验",
+      "result": "刷新标题匹配结果。",
+      "failure": "保持当前内容与输入，提示原因并允许重试。",
+      "logic": [
+        "刷新标题匹配结果。",
+        "本地读取或原子写入，保存成功后才更新结果；不请求外部服务。"
+      ],
+      "requirementRefs": [
+        "REQ-001"
+      ],
+      "targetPageId": null,
+      "moduleId": "discover-search"
+    },
+    {
+      "id": "open-featured",
+      "label": "周末推荐",
+      "trigger": "点击周末推荐",
+      "result": "进入 creek 活动详情。",
+      "failure": "保持当前内容与输入，提示原因并允许重试。",
+      "logic": [
+        "进入 creek 活动详情。",
+        "本地读取或原子写入，保存成功后才更新结果；不请求外部服务。"
+      ],
+      "requirementRefs": [
+        "REQ-001"
+      ],
+      "targetPageId": "experience-detail",
+      "moduleId": "featured-experience"
+    },
+    {
+      "id": "switch-category",
+      "label": "活动分类",
+      "trigger": "点击活动分类",
+      "result": "筛选体验列表并保存条件。",
+      "failure": "保持当前内容与输入，提示原因并允许重试。",
+      "logic": [
+        "筛选体验列表并保存条件。",
+        "本地读取或原子写入，保存成功后才更新结果；不请求外部服务。"
+      ],
+      "requirementRefs": [
+        "REQ-001"
+      ],
+      "targetPageId": null,
+      "moduleId": "experience-categories"
+    },
+    {
+      "id": "open-experience",
+      "label": "体验卡",
+      "trigger": "点击体验卡",
+      "result": "携带活动 ID 进入对应详情。",
+      "failure": "保持当前内容与输入，提示原因并允许重试。",
+      "logic": [
+        "携带活动 ID 进入对应详情。",
+        "本地读取或原子写入，保存成功后才更新结果；不请求外部服务。"
+      ],
+      "requirementRefs": [
+        "REQ-001"
+      ],
+      "targetPageId": "experience-detail",
+      "moduleId": "experience-list"
+    },
+    {
+      "id": "favorite",
+      "label": "收藏体验",
+      "trigger": "点击收藏体验",
+      "result": "保存当前活动收藏。",
+      "failure": "保持当前内容与输入，提示原因并允许重试。",
+      "logic": [
+        "保存当前活动收藏。",
+        "本地读取或原子写入，保存成功后才更新结果；不请求外部服务。"
+      ],
+      "requirementRefs": [
+        "REQ-001",
+        "REQ-007"
+      ],
+      "targetPageId": null,
+      "moduleId": "experience-list"
+    },
+    {
+      "id": "nav-trips",
+      "label": "行程",
+      "trigger": "点击行程",
+      "result": "进入我的行程。",
+      "failure": "保持当前内容与输入，提示原因并允许重试。",
+      "logic": [
+        "进入我的行程。",
+        "本地读取或原子写入，保存成功后才更新结果；不请求外部服务。"
+      ],
+      "requirementRefs": [
+        "REQ-006"
+      ],
+      "targetPageId": "trips",
+      "moduleId": "bottom-navigation"
+    }
+  ],
+  "states": [
+    {
+      "id": "normal",
+      "applicable": true,
+      "description": "显示当前页面的业务内容与主要操作。"
+    },
+    {
+      "id": "empty",
+      "applicable": true,
+      "description": "无匹配体验、有效活动、可用场次或行程记录时保留导航和恢复入口。"
+    },
+    {
+      "id": "error",
+      "applicable": true,
+      "description": "本地读取或保存失败时提示重试；失败不产生成功结果，不丢失当前输入。"
+    },
+    {
+      "id": "loading",
+      "applicable": false,
+      "description": "本地同步读取，不单独展示加载状态。"
+    },
+    {
+      "id": "forbidden",
+      "applicable": false,
+      "description": "虚构公开案例不包含登录权限模型。"
+    },
+    {
+      "id": "expired",
+      "applicable": false,
+      "description": "固定演示时间线，不根据系统日期失效。"
+    }
+  ],
+  "annotations": [
+    {
+      "id": "discover-note-1",
+      "title": "品牌与问候",
+      "scope": "module",
+      "moduleId": "app-brand",
+      "content": "展示内容\n展示拾野品牌与周末短句，不请求实时定位或天气。",
+      "requirementRefs": [
+        "REQ-001",
+        "REQ-009"
+      ],
+      "covers": [
+        "section:app-brand"
+      ],
+      "requiredDimensions": [
+        "content"
+      ],
+      "ruleSources": [
+        {
+          "dimension": "content",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-001",
+            "REQ-009"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        }
+      ],
+      "anchor": {
+        "anchorId": "app-brand",
+        "offset": {
+          "x": 8,
+          "y": 8
+        },
+        "fallback": {
+          "x": 8,
+          "y": 10,
+          "coordinateSpace": "reference-viewport-percent"
+        },
+        "bindingStatus": "bound"
+      }
+    },
+    {
+      "id": "discover-note-2",
+      "title": "体验搜索",
+      "scope": "module",
+      "moduleId": "discover-search",
+      "content": "展示内容\n输入体验标题关键词，空值表示全部。\n\n交互逻辑\n输入后即时更新体验列表，保留当前分类；返回恢复条件与滚动。",
+      "requirementRefs": [
+        "REQ-001",
+        "REQ-006"
+      ],
+      "covers": [
+        "section:discover-search",
+        "field:discover-keyword",
+        "action:search-experience"
+      ],
+      "requiredDimensions": [
+        "content",
+        "interaction"
+      ],
+      "ruleSources": [
+        {
+          "dimension": "content",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-001",
+            "REQ-006"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "interaction",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-001",
+            "REQ-006"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        }
+      ],
+      "anchor": {
+        "anchorId": "discover-search",
+        "offset": {
+          "x": 8,
+          "y": 8
+        },
+        "fallback": {
+          "x": 8,
+          "y": 16,
+          "coordinateSpace": "reference-viewport-percent"
+        },
+        "bindingStatus": "bound"
+      }
+    },
+    {
+      "id": "discover-note-3",
+      "title": "周末推荐",
+      "scope": "module",
+      "moduleId": "featured-experience",
+      "content": "展示内容\n固定推荐溪谷徒步，展示大图、栏目标签、主题短句和入口。\n\n数据规则\n固定 1 项，无自动轮播。\n\n交互逻辑\n整张卡片进入溪谷徒步详情，图片与文字分层。",
+      "requirementRefs": [
+        "REQ-001",
+        "REQ-002"
+      ],
+      "covers": [
+        "section:featured-experience",
+        "action:open-featured"
+      ],
+      "requiredDimensions": [
+        "content",
+        "data",
+        "interaction"
+      ],
+      "ruleSources": [
+        {
+          "dimension": "content",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-001",
+            "REQ-002"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "data",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-001",
+            "REQ-002"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "interaction",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-001",
+            "REQ-002"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        }
+      ],
+      "anchor": {
+        "anchorId": "featured-experience",
+        "offset": {
+          "x": 8,
+          "y": 8
+        },
+        "fallback": {
+          "x": 8,
+          "y": 22,
+          "coordinateSpace": "reference-viewport-percent"
+        },
+        "bindingStatus": "bound"
+      }
+    },
+    {
+      "id": "discover-note-4",
+      "title": "活动分类",
+      "scope": "module",
+      "moduleId": "experience-categories",
+      "content": "展示内容\n分类为全部/徒步/露营/手作；默认全部，当前项高亮。\n\n交互逻辑\n点击后与关键词取交集，结果区更新；推荐位保持。",
+      "requirementRefs": [
+        "REQ-001"
+      ],
+      "covers": [
+        "section:experience-categories",
+        "field:category",
+        "action:switch-category"
+      ],
+      "requiredDimensions": [
+        "content",
+        "interaction"
+      ],
+      "ruleSources": [
+        {
+          "dimension": "content",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-001"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "interaction",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-001"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        }
+      ],
+      "anchor": {
+        "anchorId": "experience-categories",
+        "offset": {
+          "x": 8,
+          "y": 8
+        },
+        "fallback": {
+          "x": 8,
+          "y": 28,
+          "coordinateSpace": "reference-viewport-percent"
+        },
+        "bindingStatus": "bound"
+      }
+    },
+    {
+      "id": "discover-note-5",
+      "title": "体验列表",
+      "scope": "module",
+      "moduleId": "experience-list",
+      "content": "展示内容\n初始化 6 项体验，卡片含本地场景图、名称、时长、难度、单价和收藏。\n\n数据规则\n图像为 3 张原创场景照片的构图复用，不代表真实活动。\n\n交互逻辑\n卡片进入自己的活动详情，收藏独立操作且跨页同步；无结果可清除条件，保存失败保持原值。",
+      "requirementRefs": [
+        "REQ-001",
+        "REQ-007",
+        "REQ-009"
+      ],
+      "covers": [
+        "section:experience-list",
+        "action:open-experience",
+        "action:favorite"
+      ],
+      "requiredDimensions": [
+        "content",
+        "data",
+        "interaction"
+      ],
+      "ruleSources": [
+        {
+          "dimension": "content",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-001",
+            "REQ-007",
+            "REQ-009"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "data",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-001",
+            "REQ-007",
+            "REQ-009"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "interaction",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-001",
+            "REQ-007",
+            "REQ-009"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        }
+      ],
+      "anchor": {
+        "anchorId": "experience-list",
+        "offset": {
+          "x": 8,
+          "y": 8
+        },
+        "fallback": {
+          "x": 8,
+          "y": 34,
+          "coordinateSpace": "reference-viewport-percent"
+        },
+        "bindingStatus": "bound"
+      }
+    },
+    {
+      "id": "discover-note-6",
+      "title": "底部导航",
+      "scope": "module",
+      "moduleId": "bottom-navigation",
+      "content": "展示内容\n固定发现与行程双入口，当前页面高亮。\n\n交互逻辑\n切换页面保留搜索筛选、收藏和预约。",
+      "requirementRefs": [
+        "REQ-006"
+      ],
+      "covers": [
+        "section:bottom-navigation",
+        "action:nav-trips"
+      ],
+      "requiredDimensions": [
+        "content",
+        "interaction"
+      ],
+      "ruleSources": [
+        {
+          "dimension": "content",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-006"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        },
+        {
+          "dimension": "interaction",
+          "classification": "explicit",
+          "requirementRefs": [
+            "REQ-006"
+          ],
+          "note": "依据已确认 PRD 与本页逐页定义；图像构图等实现细节在本页说明内明确。"
+        }
+      ],
+      "anchor": {
+        "anchorId": "bottom-navigation",
+        "offset": {
+          "x": 8,
+          "y": 8
+        },
+        "fallback": {
+          "x": 8,
+          "y": 40,
+          "coordinateSpace": "reference-viewport-percent"
+        },
+        "bindingStatus": "bound"
+      }
+    }
+  ],
+  "handoff": {
+    "version": "2.2",
+    "audience": "frontend-development",
+    "completenessTarget": "implement-without-opening-prd",
+    "annotationPolicy": {
+      "strategy": "module-complete",
+      "moduleSource": "sections",
+      "coverageScope": "full-page",
+      "requiredDimensions": [],
+      "minimumApplicableDimensions": 1
+    },
+    "coverageDimensions": [
+      "fields",
+      "content",
+      "actions",
+      "states",
+      "navigation",
+      "acceptance"
+    ],
+    "pageOverview": {},
+    "statusTransitions": [],
+    "acceptanceCriteria": [
+      {
+        "id": "AC-discover-1",
+        "title": "筛选与恢复",
+        "given": "列表有 6 个体验",
+        "when": "选择徒步并输入不匹配词后清除",
+        "then": "出现无结果，清除后全部恢复。",
+        "requirementRefs": [
+          "REQ-001"
+        ]
+      },
+      {
+        "id": "AC-discover-2",
+        "title": "收藏同步",
+        "given": "某活动未收藏",
+        "when": "收藏后进入其详情并返回",
+        "then": "收藏一致，条件与位置保留。",
+        "requirementRefs": [
+          "REQ-001",
+          "REQ-006",
+          "REQ-007"
+        ]
+      },
+      {
+        "id": "AC-discover-3",
+        "title": "全部卡片可用",
+        "given": "初始体验列表",
+        "when": "逐个打开活动并预约",
+        "then": "标题、价格和场次属于所选活动。",
+        "requirementRefs": [
+          "REQ-001",
+          "REQ-002",
+          "REQ-003"
+        ]
+      }
+    ],
+    "relatedDocs": [
+      {
+        "label": "案例 PRD 与模拟边界",
+        "path": "docs/PRD.md"
+      },
+      {
+        "label": "本页已确认定义",
+        "path": "intermediate/page-briefs/discover.md"
+      }
+    ]
+  },
+  "designSystemRefs": [
+    "assets/weekend.css",
+    "select-controls.css"
+  ],
+  "openQuestions": []
+}
