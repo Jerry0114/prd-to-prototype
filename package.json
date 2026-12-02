@@ -3,6 +3,12 @@
   "version": "1.0.0",
   "private": true,
   "description": "Traceable PRD-to-HTML prototypes with annotations and a local viewer",
+  "author": "老邵 (邵聊职场AI)",
+  "homepage": "https://github.com/Jerry0114/prd-to-prototype",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Jerry0114/prd-to-prototype.git"
+  },
   "license": "MIT",
   "engines": { "node": ">=22" },
   "scripts": {
@@ -14,6 +20,7 @@
     "test:demos": "node tests/demos.browser.test.cjs",
     "validate:demo": "node scripts/validate-examples.mjs",
     "audit:public": "node scripts/audit-public.mjs",
+    "pack:skill": "node scripts/pack-skill.mjs",
     "check": "npm test && npm run validate:demo && npm run audit:public"
   }
 }

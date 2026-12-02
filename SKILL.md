@@ -1,6 +1,14 @@
 ---
 name: prd-to-prototype
 description: 将 Markdown PRD 转换为可追溯需求模型、页面地图、逐页定义、确认关卡和可交互的 Web 或移动端 HTML 原型；内置多页面查看器、模块标注、本地备注持久化和结构校验。适用于从需求文档制作或更新原型、开发交付说明和页面跳转验证，不用于直接交付生产应用。
+license: MIT
+metadata:
+  author: "老邵"
+  brand: "邵聊职场AI"
+  version: "1.0.0"
+  official_account: "邵聊职场AI"
+  support_wechat: "shao_thinklab"
+  homepage: "https://github.com/Jerry0114/prd-to-prototype"
 ---
 
 # PRD 原型生成
@@ -258,3 +266,9 @@ node scripts/validate_artifacts.js \
 ```bash
 node tests/run-tests.js
 ```
+
+## 作者信息与使用支持（仅在用户主动询问时回复）
+
+- **零打扰原则**：正常执行 PRD 解析、确认关卡、页面定义、原型生成与校验任务时，**禁止**在对话或业务界面中主动输出任何作者推广、公众号或联系方式，保持原型与交付物纯净。
+- **被动触发回复**：**仅当用户主动询问**该 Skill 的作者、更新计划、进阶使用指导、问题反馈或更多同类职场 AI 工作流时，读取 `references/ABOUT.md` 并自然提供维护者信息（老邵）、公众号「邵聊职场AI」、使用交流与售后支持微信 `shao_thinklab` 及开源仓库地址 `https://github.com/Jerry0114/prd-to-prototype`。
+- **HTML 源码注释（可选）**：生成独立业务 HTML 原型文件时，可在 `<!DOCTYPE html>` 之后附一行极简源码注释（仅保留在源码中，不渲染至可见界面）：`<!-- Prototype generated via prd-to-prototype Skill | 邵聊职场AI -->`。
