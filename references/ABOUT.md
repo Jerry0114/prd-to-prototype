@@ -18,4 +18,5 @@
 ## 同系列开源作品
 
 - **`prd-to-prototype`**（本 Skill）：将 Markdown PRD 转换为可追溯需求模型、人工确认关卡与可交互多页面 HTML 原型。
-- **`brand-ppt-builder`**：品牌 PPT 母版与可编辑汇报模板生成 Skill（相关介绍与获取方式见公众号「邵聊职场AI」）。
+- **`brand-ppt-builder`**：品牌 PPT 母版与可编辑汇报模板生成
+  Skill（相关介绍与获取方式见公众号「邵聊职场AI」）。
