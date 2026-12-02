@@ -20,7 +20,6 @@
     "test:demos": "node tests/demos.browser.test.cjs",
     "validate:demo": "node scripts/validate-examples.mjs",
     "audit:public": "node scripts/audit-public.mjs",
-    "pack:skill": "node scripts/pack-skill.mjs",
     "check": "npm test && npm run validate:demo && npm run audit:public"
   }
 }
