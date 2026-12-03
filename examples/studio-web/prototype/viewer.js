@@ -1635,8 +1635,9 @@ function updateSizer() {
 
 function fitCanvas(animate = true) {
   if (!els.canvas.scrollWidth || !state.manifest) return;
-  const widthZoom = Math.max(80, els.workspace.clientWidth - 24) / els.canvas.scrollWidth;
-  const heightZoom = Math.max(80, els.workspace.clientHeight - 24) / els.canvas.scrollHeight;
+  const edgeGap = state.mode === "page" ? 4 : 24;
+  const widthZoom = Math.max(80, els.workspace.clientWidth - edgeGap) / els.canvas.scrollWidth;
+  const heightZoom = Math.max(80, els.workspace.clientHeight - edgeGap) / els.canvas.scrollHeight;
   const limit = state.mode === "page" ? 1 : 0.8;
   setZoom(Math.min(limit, widthZoom, heightZoom), true);
   els.workspace.scrollTo({ left: 0, top: 0, behavior: animate ? "smooth" : "auto" });

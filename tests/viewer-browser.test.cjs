@@ -506,11 +506,20 @@ async function main() {
     await page.goto(base);
     await expect(page.locator('#activePageTitle')).toHaveText('任务列表');
   });
-  await test('移动端业务视口保持 375px，运行设备缩放适应手机工作台', async () => {
+  await test('移动端业务视口保持 375px，默认画布留白紧凑，运行设备缩放适应手机工作台', async () => {
     const manifestPath = path.join(fixture, 'prototype.json');
     const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
     manifest.pages[0].viewport = { kind: 'mobile', width: 375, height: 812 };
     fs.writeFileSync(manifestPath, JSON.stringify(manifest));
+    await page.setViewportSize({ width: 1440, height: 830 });
+    await page.reload();
+    await expect(canvasFrame().locator('#keyword')).toBeVisible();
+    const desktopWorkspace = await page.locator('#workspace').boundingBox();
+    const stage = await page.locator('.screen-stage').boundingBox();
+    const topGap = stage.y - desktopWorkspace.y;
+    const bottomGap = (desktopWorkspace.y + desktopWorkspace.height) - (stage.y + stage.height);
+    assert(topGap >= 6 && topGap <= 20, `移动端默认画布顶部留白应紧凑（实际 ${topGap.toFixed(1)}px）`);
+    assert(bottomGap >= 6 && bottomGap <= 20, `移动端默认画布底部留白应紧凑（实际 ${bottomGap.toFixed(1)}px）`);
     await page.setViewportSize({ width: 390, height: 844 });
     await page.reload();
     await expect(canvasFrame().locator('#keyword')).toBeVisible();

@@ -8,7 +8,7 @@
 
 面向产品经理与协作团队的 AI Skill。AI 负责整理资料、拆解需求、定义页面和生成代码；你确认页面范围、功能结构与业务逻辑。
 
-[安装 Skill](#安装-skill) · [运行完整案例](#快速体验) · [查看工作流](#从需求到交付)
+[安装 Skill](#安装-skill) · [运行完整案例](#快速体验) · [查看工作流](#从需求到交付) · [更新日志](CHANGELOG.md)
 
 <a id="从需求到交付"></a>
 <p align="center">
@@ -175,4 +175,4 @@ docs/                    发布说明及来源文件哈希
   <a href="https://github.com/oil-oil/beautify-github-readme"><img src="assets/readme/made-with-beautify.svg" width="300" alt="README made with beautify-github-readme"></a>
 </p>
 
-本项目采用 [MIT](LICENSE) 许可；随包 Markdown 解析器的版权与许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。首次发布步骤与脱敏范围见 [发布说明](docs/RELEASING.md)。
+本项目采用 [MIT](LICENSE) 许可；随包 Markdown 解析器的版权与许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。版本迭代记录见 [更新日志](CHANGELOG.md)，首次发布步骤与脱敏范围见 [发布说明](docs/RELEASING.md)。

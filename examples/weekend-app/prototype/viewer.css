@@ -98,6 +98,7 @@ kbd { padding: 2px 5px; border: 1px solid var(--line); border-radius: 4px; backg
 .workspace.is-panning { cursor: grabbing; user-select: none; }
 .canvas-sizer { position: relative; min-width: 100%; min-height: 100%; }
 .canvas { position: absolute; left: 0; top: 0; width: max-content; padding: 48px; transform-origin: 0 0; }
+.canvas.is-page-canvas { padding: 12px 20px; }
 .flow { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 140px; }
 .rank-row { display: flex; align-items: flex-start; justify-content: center; gap: 100px; min-width: max-content; }
 .page-node { position: relative; width: max-content; background: white; border-radius: 7px; }
