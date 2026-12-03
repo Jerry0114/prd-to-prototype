@@ -4,9 +4,9 @@
 
 # PRD → Prototype
 
-**从 Markdown PRD 到可交互的多页面 HTML 原型，连同页面标注和开发说明一起交付。**
+**从零散需求资料或已有 Markdown PRD 出发，生成可交互的多页面 HTML 原型，连同页面标注和开发说明一起交付。**
 
-面向产品经理与协作团队的 AI Skill。AI 负责拆解需求、定义页面和生成代码；你确认页面范围、功能结构与业务逻辑。
+面向产品经理与协作团队的 AI Skill。AI 负责整理资料、拆解需求、定义页面和生成代码；你确认页面范围、功能结构与业务逻辑。
 
 [安装 Skill](#安装-skill) · [运行完整案例](#快速体验) · [查看工作流](#从需求到交付)
 
@@ -14,6 +14,8 @@
 <p align="center">
   <img src="assets/readme/section-workflow.svg" width="100%" alt="01 从需求到交付：原文有据、两次人工确认、模块标注随附">
 </p>
+
+把需求工单、会议纪要、截图、旧文档或口述直接交给 Skill，附上已定的范围和仍有争议的问题。AI 会根据[资料整理指南](references/prd-authoring-guide.md)和[PRD Markdown 模板](references/prd-template.md)输出可评审的 PRD；已有完整 PRD 可直接进入页面拆解。
 
 - **需求有据可查**：保留原文位置和文件指纹，区分需求事实、推断与待确认项。
 - **两次人工确认**：先确认“做哪些页面”，再确认“每个页面怎么做”；上游变更会使相关确认失效。
@@ -87,6 +89,8 @@ node scripts/serve_prototype_project.js --project examples/task-board/prototype 
 
 示例请求：
 
+> 使用 $prd-to-prototype，把这份会议纪要、需求工单和现状截图整理成 PRD.md。保留每条关键需求的出处，列出影响本期范围的待确认项。本轮只交付 PRD。
+
 > 使用 $prd-to-prototype，读取我的 PRD.md，先给出页面地图和逐页定义供我确认；确认后制作桌面 Web 原型，使用项目现有设计系统，并交付页面标注与验证报告。
 
 本 Skill 不附带企业私有 UI Kit，但内置了 **4 套离线可用的主流开源风格 HTML 设计规范与 CSS Token 资产**（均参考 MIT 许可设计体系，零外部依赖），方便开箱即用：
@@ -134,7 +138,7 @@ SKILL.md                 AI 工作流入口
 agents/                  助手展示信息
 assets/prototype-viewer/  查看器与通用图标
 assets/design-systems/    内置 4 套离线开源风格 HTML 设计规范与 CSS Tokens
-references/              需求解读、模型、标注、设计规范与开源扩展清单
+references/              PRD 整理模板、需求解读、模型、标注、设计规范与开源扩展清单
 schemas/                 中间产物 JSON Schema
 scripts/                 初始化、同步、预览、校验与标注迁移
 tests/                   回归与独立包验证

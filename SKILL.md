@@ -1,6 +1,6 @@
 ---
 name: prd-to-prototype
-description: 将 Markdown PRD 转换为可追溯需求模型、页面地图、逐页定义、确认关卡和可交互的 Web 或移动端 HTML 原型；内置多页面查看器、模块标注、本地备注持久化和结构校验。适用于从需求文档制作或更新原型、开发交付说明和页面跳转验证，不用于直接交付生产应用。
+description: 将会议纪要、需求工单、截图、旧版 PRD 等零散资料整理为标准 PRD Markdown，或将已有 Markdown PRD 转换为可追溯需求模型、页面地图、逐页定义、确认关卡和可交互的 Web 或移动端 HTML 原型；内置多页面查看器、模块标注、本地备注持久化和结构校验。适用于为原型准备 PRD、制作或更新原型、开发交付说明和页面跳转验证，不用于直接交付生产应用。
 license: MIT
 metadata:
   author: "老邵"
@@ -19,6 +19,12 @@ metadata:
 
 始终保留原文来源，明确区分需求事实与智能体推断。页面范围和逐页定义必须分别确认；默认只有两道确认关卡均通过后，才开始逐页实现。
 
+## 准备 PRD
+
+- 已有能说明目标用户、本轮范围、主要流程与关键业务规则的 PRD，直接使用原文。旧文档可保留其章节和编号。
+- 只有零散资料，或用户要求整理、补写 PRD 时，按 [资料整理指南](references/prd-authoring-guide.md) 处理资料并用 [PRD Markdown 模板](references/prd-template.md) 成稿。保留原始材料和权威 PRD，给明确需求、方案建议和待确认事项分别标记依据。
+- 用户只要求交付 PRD 时，在交付 Markdown 和高影响待确认项后结束，不初始化原型目录。用户同时要求制作原型时，用整理后的 PRD 和可读取的原始依据进入下方工作流。资料不足时可先给草稿及有依据的页面候选，将受未决项影响的页面或流程标明为待确认或阻塞。
+
 ## 项目目录隔离
 
 新项目必须区分“业务项目根目录”和“原型产物目录”：
@@ -27,7 +33,7 @@ metadata:
 - 原型产物统一放在业务项目根目录下的 `prototype/` 目录；
 - `prototype/` 是所有原型命令的工作目录，后文命令中的 `<原型目录>` 均指向它；
 - `intermediate/`、`prototype.json`、`pages/`、`assets/`、`annotations/`、查看器文件等生成文件不得散落在业务项目根目录；
-- 新项目开始时先运行 `scripts/init-prototype-project.mjs --project <项目根目录>` 创建 `prototype/`，再把生成、校验和预览命令的 `--project` / `--target` 指向该目录；
+- 新项目进入原型工作流后，先运行 `scripts/init-prototype-project.mjs --project <项目根目录>` 创建 `prototype/`，再把生成、校验和预览命令的 `--project` / `--target` 指向该目录；
 - 已有把原型文件直接放在项目根目录的案例继续兼容，不自动移动、覆盖或删除；新一轮改造优先使用 `prototype/`，如需迁移必须由用户明确授权。
 
 原型目录初始化示例：
